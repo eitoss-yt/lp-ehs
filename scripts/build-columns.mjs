@@ -265,7 +265,6 @@ footer .copy{font-size:12.5px;color:rgba(255,255,255,.55);text-align:center;marg
 `;
 
 const MARK = `<svg width="28" height="28" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8 a42 42 0 1 0 29.7 12.3 l-12.7 12.7 a24 24 0 1 1 -17 -7 z" fill="#106878"/></svg>`;
-const FAVICON = `data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"%3E%3Cpath d="M50 8 a42 42 0 1 0 29.7 12.3 l-12.7 12.7 a24 24 0 1 1 -17 -7 z" fill="%23106878"/%3E%3C/svg%3E`;
 
 // depth: サイトルートまでの相対パス（一覧=1階層, 記事=2階層）
 function chrome(depth, bodyHtml, { title, description, canonicalPath, ogType = 'website' }) {
@@ -297,7 +296,10 @@ function chrome(depth, bodyHtml, { title, description, canonicalPath, ogType = '
 <meta property="og:type" content="${ogType}">
 <link rel="canonical" href="${ORIGIN}${canonicalPath}">
 <meta property="og:url" content="${ORIGIN}${canonicalPath}">
-<link rel="icon" type="image/svg+xml" href='${FAVICON}'>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
