@@ -159,6 +159,7 @@ EU規制ページと資料の比較
 
 新しいものを上に追記する。
 
+- 2026-12-02 PR #149 をマージし本番反映。Google検索結果でファビコンが出ていなかった（data URIのSVGのみでGoogleが取得できず、/favicon.ico も404）ため、/favicon.ico・/favicon.svg・/icon-192.png・/apple-touch-icon.png を追加し、全ページとコラムのビルドテンプレートの指定をファイル参照に変更。Search Consoleでトップの再クロールをリクエストし、検索結果への反映（数日〜数週間）を後日確認する（Web/LP）
 - 2026-11-30 Meta（ビジネスマネージャ）で eitoss.com のドメイン認証が完了。PR #116 でトップページに追加した facebook-domain-verification の metaタグによるもの。認証が続くよう、このタグは削除しない（Web/LP・Adplanners）
 - 2026-11-30 PR #146 をマージし本番反映。SEOキーワード「ppwr 罰則」向けのコラム「PPWRの罰則とは？罰金は国ごとに決定、販売禁止・回収のリスクと日本企業の備え」を公開（https://eitoss.com/column/ppwr-penalties/）。68条（罰金額は加盟国が2027年2月12日までに決定）、市場監視による是正命令・販売禁止・回収、形式的不適合（62条）、生産者登録（44条）を解説。ドイツの罰金額は旧包装法の公式情報を参考として記載。残り：Search Consoleでインデックス登録をリクエスト。Notion「マーケ実行」にタスクあり（Web/LP）
 - 2026-11-26 PR #147 をマージ。PPWR適合宣言書 作成ガイドのMeta広告について、クリエイティブの元データ（採用6案：cr2・cr2p・cr3・cr3p・cr4p・cr6flat_black と検討用パターン）、書き出したJPG、文字を編集できるSVGへの書き出しツール（marketing/ppwr-declaration-of-conformity/meta-ads/svg-export/）を追加。作成ガイドの表紙を「PPWR／適合宣言書／作成ガイド」の3行タイトルに変更（資料PDFはPR #138で反映済み）。Coworkからpushできなかったため、gitバンドル経由で取り込んだ。Meta広告マネージャに入稿した画像は別途調整した版（ファイル名の末尾が _v4）で、リポジトリのJPGとは細部が異なる（Adplanners）
