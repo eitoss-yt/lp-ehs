@@ -1,11 +1,12 @@
 import "server-only";
-import type { Article, ListResponse, Regulation } from "./types";
+import type { Article, Country, ListResponse, Regulation } from "./types";
 import seedArticles from "@/content/seed/articles.json";
 import seedRegulations from "@/content/seed/regulations.json";
+import seedCountries from "@/content/seed/countries.json";
 
 const DOMAIN = process.env.MICROCMS_SERVICE_DOMAIN || "eitoss";
 const API_KEY = process.env.MICROCMS_API_KEY || "";
-export const ENDPOINTS = { articles: "ovs-articles", regulations: "ovs-regulations" } as const;
+export const ENDPOINTS = { articles: "ovs-articles", regulations: "ovs-regulations", countries: "ovs-countries" } as const;
 const REVALIDATE = 600; // 10分ごとに再生成（Webhookで即時反映も可）
 
 /**
@@ -60,4 +61,13 @@ export async function getRegulations(): Promise<Regulation[]> {
 
 export async function getRegulation(id: string) {
   return (await getRegulations()).find((r) => r.id === id);
+}
+
+export async function getCountries(): Promise<Country[]> {
+  const { items } = await getAll<Country>(ENDPOINTS.countries, seedCountries as unknown as Country[]);
+  return items.sort((a, b) => (a.sortOrder ?? 999) - (b.sortOrder ?? 999));
+}
+
+export async function getCountry(id: string) {
+  return (await getCountries()).find((c) => c.id === id);
 }

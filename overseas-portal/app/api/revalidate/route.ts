@@ -10,6 +10,7 @@ export async function POST(req: Request) {
   }
   revalidateTag("ovs-articles");
   revalidateTag("ovs-regulations");
+  revalidateTag("ovs-countries");
   revalidatePath("/", "layout");
   return NextResponse.json({ ok: true });
 }

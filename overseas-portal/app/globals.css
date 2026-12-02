@@ -250,3 +250,30 @@ img{max-width:100%;height:auto}
   .ph{height:160px}
   .cover{height:200px}
 }
+
+/* country（国のページ）：サンプル資料DL。区切りは背景色で表す */
+.reg-off{box-shadow:none;background:var(--bg-soft);cursor:default}
+.reg-off:hover{transform:none;box-shadow:none}
+.reg-off strong{color:var(--muted-2)}
+.muted{color:var(--muted);font-weight:400}
+.side-p{margin:0 0 var(--s2);font-size:12px;line-height:1.8;color:var(--muted-2)}
+.reg-hero .actions{margin:var(--s3) 0 0}
+.prose .diff th{width:auto}
+.prose .diff td:first-child{white-space:nowrap;color:var(--navy);font-weight:600;background:var(--bg-soft)}
+.sample{display:grid;grid-template-columns:160px minmax(0,1fr);gap:var(--s3);background:var(--bg-tint-2);border-radius:var(--r);padding:var(--s3)}
+.sample-doc{display:flex;flex-direction:column;gap:var(--s1);height:224px;padding:var(--s2);border-radius:var(--r-sm);background:linear-gradient(160deg,var(--navy),var(--teal-2));color:#fff;box-shadow:var(--shadow)}
+.sample-doc small{font-size:10px;line-height:16px;letter-spacing:.08em;opacity:.8}
+.sample-doc b{font-size:15px;line-height:1.6}
+.sample-doc span{margin-top:auto;align-self:flex-start;font-size:11px;line-height:24px;font-weight:700;padding:0 var(--s1);border-radius:4px;background:var(--accent)}
+.sample-b h3{margin-top:0}
+.sample-b p{font-size:14px;line-height:1.9}
+.sample-in{font-size:14px;line-height:1.9}
+.sample-in p{font-size:13px;color:var(--muted-2)}
+.sample-f{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s2);align-items:center;margin-top:var(--s2)}
+.sample-v{font-size:12px;line-height:24px;color:var(--muted)}
+@media (max-width:640px){
+  .sample{grid-template-columns:1fr}
+  .sample-doc{height:160px}
+  .sample-f .btn{width:100%}
+}
+.prose section[id]{scroll-margin-top:144px}

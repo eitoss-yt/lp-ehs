@@ -24,6 +24,8 @@
 | `/regulations` | 規制一覧（地域別） |
 | `/regulations/[id]` | 規制詳細（概要／主な要件／誰に何が求められるか／当社の支援／関連記事） |
 | `/seminars` | ウェビナー・セミナー（開催予定／過去の開催） |
+| `/countries` | 国から探す（エリア別。準備中の国は名前だけ表示） |
+| `/countries/[id]` | 国のページ（概要／押さえるべき点／法律の仕組み／日本との違い／サンプル資料DL／関連記事） |
 | `/api/revalidate` | microCMS Webhook 用（即時反映） |
 
 ## セットアップ
@@ -36,6 +38,7 @@ API の作成は管理画面からのみ可能です。**規制 → 記事の順
 |---|---|---|---|---|
 | 1 | 海外法規制：規制 | `ovs-regulations` | リスト形式 | `microcms/api-schema-ovs-regulations.json` |
 | 2 | 海外法規制：記事 | `ovs-articles` | リスト形式 | `microcms/api-schema-ovs-articles.json` |
+| 3 | 海外法規制：国 | `ovs-countries` | リスト形式 | `microcms/api-schema-ovs-countries.json` |
 
 API作成画面の「スキーマのインポート」で上記JSONを読み込めます。
 インポート後、記事APIの「関連する規制（regulations）」フィールドの参照先が `ovs-regulations` になっているか確認してください。
@@ -82,3 +85,9 @@ microCMS の「API設定 → Webhook → カスタム通知」に `https://<サ�
 
 規制7件（PPWR / EUDR / CBAM / REACH / CSRD・CSDDD / 電池規則 / POPs規則）、記事14件（法改正情報5・解説コラム3・ウェビナー2・資料1・ウォッチ2・お知らせ1）。
 公開前に `docs/content-review.md` のチェック項目を確認してください。
+
+## 国のページのサンプル資料DL
+
+- 各国のページに「サンプル資料ダウンロード」の欄（本文）と、サイドバーのDLボタンを置いています。
+- サンプル版のファイル（Word の解説のうち、法令の概要の部分だけ）ができたら、microCMS「海外法規制：国」の **サンプル資料：ダウンロード・フォームのURL**（`sampleUrl`）に、HubSpot フォームのページのURLを入れます。空のあいだは「準備中」と表示し、お問い合わせへ案内します。
+- 提供状況が「公開中」「一部公開」の国だけページを作ります。「準備中」「ご依頼に応じて作成」の国は、一覧に名前だけ出します。

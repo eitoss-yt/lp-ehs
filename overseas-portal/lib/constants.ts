@@ -26,6 +26,25 @@ export const FIELDS = [
   "環境・通商",
 ] as const;
 
+// 国のページ（地域軸）。エリアは Notion「海外法規制ポータル 構成とページのひな形」と同じ
+export const AREAS = [
+  { value: "東アジア", type: "主要" },
+  { value: "ASEAN", type: "主要" },
+  { value: "南アジア", type: "主要" },
+  { value: "欧州（EU）", type: "主要" },
+  { value: "北米", type: "主要" },
+  { value: "中南米", type: "主要" },
+  { value: "欧州（EU域外）", type: "通常" },
+  { value: "中東", type: "通常" },
+  { value: "アフリカ", type: "通常" },
+  { value: "オセアニア", type: "通常" },
+  { value: "中央アジア", type: "通常" },
+] as const;
+
+export const COUNTRY_STATUSES = ["公開中", "一部公開", "準備中", "ご依頼に応じて作成"] as const;
+/** 国のページを開けるか（準備中・ご依頼に応じて作成の国は一覧に名前だけ出す） */
+export const hasCountryPage = (status?: string) => status === "公開中" || status === "一部公開";
+
 export const REG_STATUSES = ["適用中", "適用予定", "審議中", "改正中"] as const;
 
 export const typeBySlug = (slug?: string) => ARTICLE_TYPES.find((t) => t.slug === slug);

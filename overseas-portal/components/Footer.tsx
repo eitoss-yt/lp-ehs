@@ -38,6 +38,7 @@ export default function Footer() {
               <li><Link href="/seminars">ウェビナー・セミナー</Link></li>
               <li><Link href="/articles?type=download">お役立ち資料</Link></li>
               <li><Link href="/regulations">規制一覧</Link></li>
+              <li><Link href="/countries">国から探す</Link></li>
             </ul>
           </div>
           <div>

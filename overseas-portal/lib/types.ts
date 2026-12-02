@@ -47,6 +47,28 @@ export type Article = MicroCMSMeta & {
   sourceUrl?: string;
 };
 
+/** API: ovs-countries（海外法規制：国） */
+export type Country = MicroCMSMeta & {
+  name: string; // 韓国
+  nameEn?: string; // Republic of Korea
+  region?: string[]; // 記事・規制の「地域」と同じ値（例：韓国）。関連記事の表示に使う
+  area: string[]; // 東アジア／ASEAN／欧州（EU）など
+  status: string[]; // 公開中／一部公開／準備中／ご依頼に応じて作成
+  scope?: string; // 掲載の範囲
+  baseDate?: string; // 基準日（YYYY-MM-DD）
+  overview?: string; // 概要（3〜5行）
+  points?: string; // リッチエディタ：押さえるべき点
+  structure?: string; // リッチエディタ：法律の仕組み
+  japanDiff?: string; // リッチエディタ：日本との違い（表）
+  sampleTitle?: string; // サンプル資料の名前
+  sampleSummary?: string; // サンプル資料の説明
+  sampleContents?: string; // リッチエディタ：サンプル版に入っているもの
+  sampleVersion?: string; // 例：v0.2（2026-11-19）
+  sampleUrl?: string; // ダウンロード・フォームのURL。空のときは「準備中」と表示
+  image?: MicroCMSImage;
+  sortOrder?: number;
+};
+
 export type ListResponse<T> = {
   contents: T[];
   totalCount: number;

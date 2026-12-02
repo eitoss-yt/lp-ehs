@@ -1,0 +1,217 @@
+{
+  "apiFields": [
+    {
+      "fieldId": "name",
+      "name": "国名（日本語）",
+      "kind": "text",
+      "required": true
+    },
+    {
+      "fieldId": "nameEn",
+      "name": "英語名",
+      "kind": "text",
+      "required": false
+    },
+    {
+      "fieldId": "region",
+      "name": "記事・規制の地域（関連記事の表示用）",
+      "kind": "select",
+      "selectItems": [
+        {
+          "id": "xte2t1x6fq",
+          "value": "EU"
+        },
+        {
+          "id": "edb7ipip63",
+          "value": "英国"
+        },
+        {
+          "id": "4pcb5lrikh",
+          "value": "米国"
+        },
+        {
+          "id": "bptfq1vksh",
+          "value": "中国"
+        },
+        {
+          "id": "rr6xr5akw2",
+          "value": "韓国"
+        },
+        {
+          "id": "2s15cw0s44",
+          "value": "台湾"
+        },
+        {
+          "id": "nnn7uxkg8i",
+          "value": "ASEAN"
+        },
+        {
+          "id": "2q7jxsbbif",
+          "value": "国際"
+        }
+      ],
+      "selectInitialValue": [],
+      "multipleSelect": false,
+      "required": false
+    },
+    {
+      "fieldId": "area",
+      "name": "エリア",
+      "kind": "select",
+      "selectItems": [
+        {
+          "id": "557dw6rl2y",
+          "value": "東アジア"
+        },
+        {
+          "id": "n5id2saf6q",
+          "value": "ASEAN"
+        },
+        {
+          "id": "xxveqxzorl",
+          "value": "南アジア"
+        },
+        {
+          "id": "gj3nkajdw0",
+          "value": "欧州（EU）"
+        },
+        {
+          "id": "xmscvpvdkd",
+          "value": "北米"
+        },
+        {
+          "id": "c1g4fxlrz6",
+          "value": "中南米"
+        },
+        {
+          "id": "y41d3xulhi",
+          "value": "欧州（EU域外）"
+        },
+        {
+          "id": "1hxdc0gbgj",
+          "value": "中東"
+        },
+        {
+          "id": "1fwfbzi3nj",
+          "value": "アフリカ"
+        },
+        {
+          "id": "eewp4caum4",
+          "value": "オセアニア"
+        },
+        {
+          "id": "fxsxy44msh",
+          "value": "中央アジア"
+        }
+      ],
+      "selectInitialValue": [],
+      "multipleSelect": false,
+      "required": true
+    },
+    {
+      "fieldId": "status",
+      "name": "提供状況",
+      "kind": "select",
+      "selectItems": [
+        {
+          "id": "ekvin59olw",
+          "value": "公開中"
+        },
+        {
+          "id": "teg47mcmnq",
+          "value": "一部公開"
+        },
+        {
+          "id": "11bdgrufax",
+          "value": "準備中"
+        },
+        {
+          "id": "0z8skggjq5",
+          "value": "ご依頼に応じて作成"
+        }
+      ],
+      "selectInitialValue": [],
+      "multipleSelect": false,
+      "required": true
+    },
+    {
+      "fieldId": "scope",
+      "name": "掲載の範囲",
+      "kind": "text",
+      "required": false
+    },
+    {
+      "fieldId": "baseDate",
+      "name": "基準日（YYYY-MM-DD）",
+      "kind": "text",
+      "required": false
+    },
+    {
+      "fieldId": "overview",
+      "name": "概要（3〜5行）",
+      "kind": "textArea",
+      "required": false
+    },
+    {
+      "fieldId": "points",
+      "name": "押さえるべき点",
+      "kind": "richEditorV2",
+      "required": false
+    },
+    {
+      "fieldId": "structure",
+      "name": "法律の仕組み",
+      "kind": "richEditorV2",
+      "required": false
+    },
+    {
+      "fieldId": "japanDiff",
+      "name": "日本との違い（表）",
+      "kind": "richEditorV2",
+      "required": false
+    },
+    {
+      "fieldId": "sampleTitle",
+      "name": "サンプル資料：資料名",
+      "kind": "text",
+      "required": false
+    },
+    {
+      "fieldId": "sampleSummary",
+      "name": "サンプル資料：説明",
+      "kind": "textArea",
+      "required": false
+    },
+    {
+      "fieldId": "sampleContents",
+      "name": "サンプル資料：入っているもの",
+      "kind": "richEditorV2",
+      "required": false
+    },
+    {
+      "fieldId": "sampleVersion",
+      "name": "サンプル資料：基準日・版",
+      "kind": "text",
+      "required": false
+    },
+    {
+      "fieldId": "sampleUrl",
+      "name": "サンプル資料：ダウンロード・フォームのURL（空なら準備中と表示）",
+      "kind": "text",
+      "required": false
+    },
+    {
+      "fieldId": "image",
+      "name": "画像",
+      "kind": "media",
+      "required": false
+    },
+    {
+      "fieldId": "sortOrder",
+      "name": "並び順",
+      "kind": "number",
+      "required": false
+    }
+  ],
+  "customFields": []
+}

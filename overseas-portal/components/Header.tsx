@@ -47,6 +47,7 @@ export default function Header({ regulations }: { regulations: Pick<Regulation, 
         </div>
         <nav className="nav" aria-label="グローバル">
           <Link href="/" aria-current={pathname === "/" ? "page" : undefined}>新着情報</Link>
+          <Link href="/countries" aria-current={pathname.startsWith("/countries") ? "page" : undefined}>国から探す</Link>
           <details ref={ref}>
             <summary>地域・規制から探す</summary>
             <div className="mega">
@@ -58,6 +59,7 @@ export default function Header({ regulations }: { regulations: Pick<Regulation, 
                       <li key={r.id}><Link href={`/regulations/${r.id}`}>{r.name}</Link></li>
                     ))}
                     <li><Link href="/regulations">規制一覧 →</Link></li>
+                    <li><Link href="/countries">国から探す（サンプル資料） →</Link></li>
                   </ul>
                 </div>
                 {groups.slice(0, 3).map((g) => (
