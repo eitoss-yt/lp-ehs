@@ -159,6 +159,7 @@ EU規制ページと資料の比較
 
 新しいものを上に追記する。
 
+- 2026-12-05 PR #150 をマージし本番反映。お役立ち資料に「韓国 EHS 法令の解説」サンプル版（/document/korea-ehs-sample/、PDF 10ページ）を公開。HubSpot フォーム「資料DL_韓国EHS法令サンプル」（029cead7-038d-4bfe-bda8-5527923a160e）、お礼メール公開済み。PDF は PR #151・#152 で先行公開（フォント修正済み）。海外法規制ポータルの韓国ページ・解説記事・お役立ち資料からこのページへ誘導（Web/LP）
 - 2026-12-03 PR #150 を作成。お役立ち資料に「韓国 EHS 法令の解説」サンプル版の資料DLページ（/document/korea-ehs-sample/）を追加し、海外法規制ポータルの韓国のページ（/countries/kr）からの導線先にする。残り：HubSpotのフォーム・お礼メール作成とフォームIDの設定、サンプル版PDFの追加とサムネイルの差し替え、マージ後にポータルの sampleUrl を設定（Web/LP）
 - 2026-12-02 PR #149 をマージし本番反映。Google検索結果でファビコンが出ていなかった（data URIのSVGのみでGoogleが取得できず、/favicon.ico も404）ため、/favicon.ico・/favicon.svg・/icon-192.png・/apple-touch-icon.png を追加し、全ページとコラムのビルドテンプレートの指定をファイル参照に変更。Search Consoleでトップの再クロールをリクエストし、検索結果への反映（数日〜数週間）を後日確認する（Web/LP）
 - 2026-11-30 Meta（ビジネスマネージャ）で eitoss.com のドメイン認証が完了。PR #116 でトップページに追加した facebook-domain-verification の metaタグによるもの。認証が続くよう、このタグは削除しない（Web/LP・Adplanners）
