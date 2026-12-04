@@ -159,6 +159,7 @@ EU規制ページと資料の比較
 
 新しいものを上に追記する。
 
+- 2026-12-04 PR #154 を作成（未マージ）。EU規制の「対応 要点まとめ」6資料（EUDR・EU電池規則・EU機械規則・CSRD・CBAM・WEEE指令）の資料DLページ6つ（/document/eudr/ ほか）、お役立ち資料のカード、お礼ページのダウンロード欄、コラム5本（EUDR・EU機械規則・CSRD・CBAM・WEEE指令）とアイキャッチ、記事内バナー6種（タイトルの規制名で自動選択）を追加。既存のコラム「EU電池規則とは？」はCTAを電池規則の資料に変え、カーボンフットプリントの適用時期（産業用・LMT電池は委任法の発効から18か月後）などを修正。EUDRの資料は表紙写真を差し替え（対象外になったゴムのOリングを写さない）。残り：HubSpotで6資料のフォーム・お礼メール・自動送信を作成（指示書 marketing/hubspot-form-eu-regulation-guides.md）、フォームIDの設定、マージ（Web/LP・HubSpot clone）
 - 2026-12-02 PR #149 をマージし本番反映。Google検索結果でファビコンが出ていなかった（data URIのSVGのみでGoogleが取得できず、/favicon.ico も404）ため、/favicon.ico・/favicon.svg・/icon-192.png・/apple-touch-icon.png を追加し、全ページとコラムのビルドテンプレートの指定をファイル参照に変更。Search Consoleでトップの再クロールをリクエストし、検索結果への反映（数日〜数週間）を後日確認する（Web/LP）
 - 2026-11-30 Meta（ビジネスマネージャ）で eitoss.com のドメイン認証が完了。PR #116 でトップページに追加した facebook-domain-verification の metaタグによるもの。認証が続くよう、このタグは削除しない（Web/LP・Adplanners）
 - 2026-11-30 PR #146 をマージし本番反映。SEOキーワード「ppwr 罰則」向けのコラム「PPWRの罰則とは？罰金は国ごとに決定、販売禁止・回収のリスクと日本企業の備え」を公開（https://eitoss.com/column/ppwr-penalties/）。68条（罰金額は加盟国が2027年2月12日までに決定）、市場監視による是正命令・販売禁止・回収、形式的不適合（62条）、生産者登録（44条）を解説。ドイツの罰金額は旧包装法の公式情報を参考として記載。残り：Search Consoleでインデックス登録をリクエスト。Notion「マーケ実行」にタスクあり（Web/LP）

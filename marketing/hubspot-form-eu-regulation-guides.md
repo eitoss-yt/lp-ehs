@@ -4,7 +4,7 @@
 資料ごとに `marketing/hubspot-form-<slug>.md` を分けず、1回の貼り付けで順に作れるようにしている。
 「---」より下を、そのまま Claude in Chrome に貼り付けて使う。
 
-関連PR：ブランチ `claude/add-wp-eu-regulations`（PR番号は作成後に下の表へ追記）
+関連PR：https://github.com/eitoss-yt/lp-ehs/pull/154 （ブランチ `claude/add-wp-eu-regulations`）
 
 LP側の差し替え箇所（フォームIDを受け取ったら Web/LP スレッドが対応）：
 
