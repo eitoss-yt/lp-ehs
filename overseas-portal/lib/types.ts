@@ -44,6 +44,9 @@ export type Article = MicroCMSMeta & {
   eventPlace?: string;
   eventUrl?: string;
   downloadUrl?: string;
+  downloadTitle?: string; // ダウンロード資料の名前（記事内の案内の枠に表示）
+  downloadText?: string; // ダウンロード資料の説明
+  downloadImage?: MicroCMSImage; // ダウンロード資料のサムネイル
   sourceUrl?: string;
 };
 

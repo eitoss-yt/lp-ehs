@@ -8,6 +8,7 @@ import { ArticleTags, StatusTag } from "@/components/Tags";
 import { ArticleList } from "@/components/ArticleList";
 import Sidebar from "@/components/Sidebar";
 import { ContactBand } from "@/components/Footer";
+import { ArticleDownloadBox, ArticleDownloadLead } from "@/components/ArticleDownload";
 import { SITE, typeByValue } from "@/lib/constants";
 
 export const revalidate = 600;
@@ -59,6 +60,8 @@ export default async function ArticlePage({ params }: { params: P }) {
             <Image className="cover" src={a.eyecatch.url} alt="" width={a.eyecatch.width || 1200} height={a.eyecatch.height || 630} sizes="(max-width:960px) 100vw, 800px" priority />
           )}
 
+          {!isWatch && <ArticleDownloadLead a={a} />}
+
           {a.eventDate && (
             <div className="event">
               <dl>
@@ -86,9 +89,7 @@ export default async function ArticlePage({ params }: { params: P }) {
             <div className="prose" dangerouslySetInnerHTML={{ __html: a.body || "" }} />
           )}
 
-          {a.downloadUrl && (
-            <p className="actions"><a className="btn btn-accent" href={a.downloadUrl}>資料をダウンロードする（無料）</a></p>
-          )}
+          <ArticleDownloadBox a={a} />
           {a.sourceUrl && (
             <p className="src">一次情報：<a href={a.sourceUrl} target="_blank" rel="noopener noreferrer">{a.sourceUrl}</a></p>
           )}

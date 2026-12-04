@@ -177,6 +177,24 @@
       "required": false
     },
     {
+      "fieldId": "downloadTitle",
+      "name": "ダウンロード資料：資料名",
+      "kind": "text",
+      "required": false
+    },
+    {
+      "fieldId": "downloadText",
+      "name": "ダウンロード資料：説明",
+      "kind": "textArea",
+      "required": false
+    },
+    {
+      "fieldId": "downloadImage",
+      "name": "ダウンロード資料：サムネイル",
+      "kind": "media",
+      "required": false
+    },
+    {
       "fieldId": "sourceUrl",
       "name": "一次情報のURL",
       "kind": "text",
