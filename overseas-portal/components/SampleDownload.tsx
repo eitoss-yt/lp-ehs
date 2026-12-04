@@ -30,7 +30,7 @@ export function SampleDownload({ c, compact = false }: { c: Country; compact?: b
         {c.sampleSummary && <p>{c.sampleSummary}</p>}
         {c.sampleContents && <div className="sample-in" dangerouslySetInnerHTML={{ __html: c.sampleContents }} />}
         <div className="sample-f">
-          <span className="sample-v">形式：Word（PDF）{c.sampleVersion ? `／${c.sampleVersion}` : ""}</span>
+          <span className="sample-v">形式：PDF{c.sampleVersion ? `／${c.sampleVersion}` : ""}</span>
           {ready ? (
             <a className="btn btn-accent" href={c.sampleUrl}>サンプル版を無料ダウンロード</a>
           ) : (
