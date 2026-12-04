@@ -85,9 +85,9 @@ export default async function CountryPage({ params }: { params: P }) {
             </div>
           </div>
           <div className="box">
-            <h3>全体版・チェック表について</h3>
+            <h3>完全版・チェック表について</h3>
             <div className="box-b">
-              <p className="side-p">分野ごとの解説を含む全体版と、条文ごとに該当・非該当を判定できるチェック表（Excel）は、拠点の状況に合わせてご提供しています。</p>
+              <p className="side-p">分野ごとの解説を含む完全版と、条文ごとに該当・非該当を判定できるチェック表（Excel）は、拠点の状況に合わせてご提供しています。</p>
               <a className="btn btn-primary btn-sm" href={SITE.contactUrl}>相談する</a>
             </div>
           </div>
