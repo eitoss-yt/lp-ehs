@@ -38,6 +38,22 @@ const bodyOf = a => a.body || a.content || '';
 // 絵文字はサイト上に表示しない方針（入稿データに含まれていてもビルド時に除去）
 const EMOJI_RE = /[\u{1F000}-\u{1FAFF}\u{1F1E6}-\u{1F1FF}\u{2600}-\u{27BF}\u{2B50}\u{2B55}\u{FE0F}\u{203C}\u{2049}]/gu;
 const stripEmoji = s => String(s ?? '').replace(EMOJI_RE, '').replace(/(<p>|<li>|<h[1-6][^>]*>)[ \t]+/g, '$1');
+// 本文内のサイト内リンクを今のURLに直す（旧サイトのURL・末尾スラッシュなしは転送が挟まるため）
+// microCMSの入稿データはそのままにして、ビルド時に置き換える
+const OLD_LINKS = {
+  '/service/cayzen-ai/ehs-reseach': '/cayzen/ehsresearch/',
+  '/service': '/',
+  '/seminar/20250213': '/seminar/20250213_cp/',
+};
+const fixLinks = html => String(html ?? '').replace(/href="(?:https?:\/\/eitoss\.com)?(\/[^"#?]*)([#?][^"]*)?"/g, (all, p, rest = '') => {
+  const key = p.replace(/\/$/, '');
+  let to = OLD_LINKS[key];
+  if (!to) {
+    if (p.endsWith('/') || /\.[a-z0-9]+$/i.test(p)) return all; // 正しい形・ファイルへのリンクはそのまま
+    to = p + '/';
+  }
+  return `href="${ORIGIN}${to}${rest}"`;
+});
 // 概要: descriptionフィールドがなければ本文から自動生成
 const descOf = a => {
   if (a.description) return stripEmoji(a.description);
@@ -505,7 +521,7 @@ function articlePage(a) {
     <article class="post">
       ${a.eyecatch?.url && !bodyOf(a).trimStart().startsWith('<img') ? `<div class="post-eyecatch"><img src="${esc(a.eyecatch.url)}?w=1280&fm=webp" alt=""></div>` : ''}
       <div class="article-body">
-${insertMidBanner(stripEmoji(bodyOf(a)), ctaBanner(a))}
+${insertMidBanner(fixLinks(stripEmoji(bodyOf(a))), ctaBanner(a))}
       </div>
       ${ctaBanner(a)}
       <a class="back-link" href="../">← コラム一覧へ戻る</a>
@@ -553,7 +569,7 @@ ${rows || '      <p class="empty">お知らせは準備中です。</p>'}
 
 function newsPage(n) {
   // link はhttp(s)の完全なURLのみ採用（CMSに相対パス等の不正値が入っていても無視）
-  const linkBtn = n.link && /^https?:\/\//.test(n.link) ? `<p style="margin-top:28px"><a class="btn btn-primary" href="${esc(n.link)}" target="_blank" rel="noopener">関連リンクはこちら</a></p>` : '';
+  const linkBtn = n.link && /^https?:\/\//.test(n.link) ? `<p style="margin-top:28px"><a class="btn btn-primary" ${fixLinks(`href="${esc(n.link)}"`)} target="_blank" rel="noopener">関連リンクはこちら</a></p>` : '';
   const body = `<div class="page-head">
   <div class="container">
     <article class="post" style="max-width:760px;margin:0 auto">
@@ -567,7 +583,7 @@ function newsPage(n) {
   <div class="container">
     <article class="post">
       <div class="article-body">
-${stripEmoji(bodyOf(n))}
+${fixLinks(stripEmoji(bodyOf(n)))}
       </div>
       ${linkBtn}
       <a class="back-link" href="../">← ニュース一覧へ戻る</a>
@@ -684,7 +700,7 @@ function seminarPage(s) {
       ${s.info ? `<div class="sem-info">${s.info}</div>` : ''}
       ${apply}
       <div class="article-body">
-${stripEmoji(bodyOf(s))}
+${fixLinks(stripEmoji(bodyOf(s)))}
       </div>
       ${apply}
       <div class="post-cta">
