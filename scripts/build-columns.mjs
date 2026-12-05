@@ -426,6 +426,16 @@ ${articles.length ? `    <div class="col-grid">\n${cards}\n    </div>` : '    <p
 // 記事テーマ別のCTAバナー（タイトルにPPWRを含む記事はPPWR資料、ISOを含む記事はISO資料、それ以外はEHS調査代行）
 // タイトルに「適合宣言書」を含むPPWR記事は、適合宣言書 作成ガイド（Wordテンプレート付き）の資料
 // バナー画像: assets/column_bnr_ppwr_doc.jpg ／ assets/column_bnr_ppwr.jpg ／ assets/column_bnr_iso14001.jpg ／ assets/column_bnr_ehs.jpg
+// EU規制の要点まとめ資料（EUDR・電池規則・機械規則・CSRD・CBAM・WEEE指令）は、タイトルの規制名で選ぶ。
+// EPRの解説記事（タイトルに「電池」「WEEE」を含む）は対象にしないため、「電池規則」「WEEE指令」のように規則名・指令名で判定する
+const EU_DOC_BANNERS = [
+  { re: /EUDR|森林破壊/, slug: 'eudr', img: 'column_bnr_eudr.jpg', alt: 'EUDR、12月30日に適用開始。いま確認すべきこと｜対象品目・役割ごとの義務・部門別チェックリストを1冊に｜無料で資料をダウンロード' },
+  { re: /電池規則/, slug: 'eu-battery-regulation', img: 'column_bnr_battery.jpg', alt: 'EU電池規則、2027年が山場。いま確認すべきこと｜役割と電池区分・期限一覧・部門別チェックリストを1冊に｜無料で資料をダウンロード' },
+  { re: /機械規則/, slug: 'eu-machinery-regulation', img: 'column_bnr_machinery.jpg', alt: 'EU機械規則、2027年1月に適用。いま確認すべきこと｜役割と製品の分類・期限一覧・部門別チェックリストを1冊に｜無料で資料をダウンロード' },
+  { re: /CSRD/, slug: 'csrd', img: 'column_bnr_csrd.jpg', alt: 'CSRD、対象が大きく変わった。いま確認すべきこと｜対象の判定・日本の親会社の報告・部門別チェックリストを1冊に｜無料で資料をダウンロード' },
+  { re: /CBAM|炭素国境/, slug: 'cbam', img: 'column_bnr_cbam.jpg', alt: 'CBAM、支払いは2027年から。いま確認すべきこと｜対象品・排出量データ・部門別チェックリストを1冊に｜無料で資料をダウンロード' },
+  { re: /WEEE指令/, slug: 'weee', img: 'column_bnr_weee.jpg', alt: 'WEEE指令、登録は国ごとに。いま確認すべきこと｜生産者の判定・主要4か国・部門別チェックリストを1冊に｜無料で資料をダウンロード' },
+];
 function ctaBanner(a) {
   if (/PPWR/i.test(a.title || '') && /適合宣言書/.test(a.title || '')) {
     return `<a class="cta-banner-img" href="../../document/ppwr-declaration-of-conformity/">
@@ -435,6 +445,12 @@ function ctaBanner(a) {
   if (/PPWR/i.test(a.title || '')) {
     return `<a class="cta-banner-img" href="../../document/ppwr/">
         <img src="../../assets/column_bnr_ppwr.jpg" alt="PPWR、施行済み。いま確認すべきこと｜役割ごとの義務・期限一覧・部門別チェックリストを1冊に｜無料で資料をダウンロード" loading="lazy" width="1080" height="300">
+      </a>`;
+  }
+  const eu = EU_DOC_BANNERS.find(d => d.re.test(a.title || ''));
+  if (eu) {
+    return `<a class="cta-banner-img" href="../../document/${eu.slug}/">
+        <img src="../../assets/${eu.img}" alt="${eu.alt}" loading="lazy" width="1080" height="300">
       </a>`;
   }
   if (/iso/i.test(a.title || '')) {

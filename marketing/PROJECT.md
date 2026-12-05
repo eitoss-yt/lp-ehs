@@ -160,6 +160,7 @@ EU規制ページと資料の比較
 新しいものを上に追記する。
 
 - 2026-12-05 PR #150 をマージし本番反映。お役立ち資料に「韓国 EHS 法令の解説」サンプル版（/document/korea-ehs-sample/、PDF 10ページ）を公開。HubSpot フォーム「資料DL_韓国EHS法令サンプル」（029cead7-038d-4bfe-bda8-5527923a160e）、お礼メール公開済み。PDF は PR #151・#152 で先行公開（フォント修正済み）。海外法規制ポータルの韓国ページ・解説記事・お役立ち資料からこのページへ誘導（Web/LP）
+- 2026-12-04 PR #154 を作成（未マージ）。EU規制の「対応 要点まとめ」6資料（EUDR・EU電池規則・EU機械規則・CSRD・CBAM・WEEE指令）の資料DLページ6つ（/document/eudr/ ほか）、お役立ち資料のカード、お礼ページのダウンロード欄、コラム5本（EUDR・EU機械規則・CSRD・CBAM・WEEE指令）とアイキャッチ、記事内バナー6種（タイトルの規制名で自動選択）を追加。既存のコラム「EU電池規則とは？」はCTAを電池規則の資料に変え、カーボンフットプリントの適用時期（産業用・LMT電池は委任法の発効から18か月後）などを修正。EUDRの資料は表紙写真を差し替え（対象外になったゴムのOリングを写さない）。残り：HubSpotで6資料のフォーム・お礼メール・自動送信を作成（指示書 marketing/hubspot-form-eu-regulation-guides.md）、フォームIDの設定、マージ（Web/LP・HubSpot clone）
 - 2026-12-03 PR #150 を作成。お役立ち資料に「韓国 EHS 法令の解説」サンプル版の資料DLページ（/document/korea-ehs-sample/）を追加し、海外法規制ポータルの韓国のページ（/countries/kr）からの導線先にする。残り：HubSpotのフォーム・お礼メール作成とフォームIDの設定、サンプル版PDFの追加とサムネイルの差し替え、マージ後にポータルの sampleUrl を設定（Web/LP）
 - 2026-12-02 PR #149 をマージし本番反映。Google検索結果でファビコンが出ていなかった（data URIのSVGのみでGoogleが取得できず、/favicon.ico も404）ため、/favicon.ico・/favicon.svg・/icon-192.png・/apple-touch-icon.png を追加し、全ページとコラムのビルドテンプレートの指定をファイル参照に変更。Search Consoleでトップの再クロールをリクエストし、検索結果への反映（数日〜数週間）を後日確認する（Web/LP）
 - 2026-11-30 Meta（ビジネスマネージャ）で eitoss.com のドメイン認証が完了。PR #116 でトップページに追加した facebook-domain-verification の metaタグによるもの。認証が続くよう、このタグは削除しない（Web/LP・Adplanners）
