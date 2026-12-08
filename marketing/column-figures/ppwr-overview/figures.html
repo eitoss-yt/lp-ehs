@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<!-- コラム「PPWRとは」の本文に入れる図。render.mjs で1枚ずつJPGにしてし、assets/column/ppwr-overview/ に置く -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--t9:#0b4e5b;--t7:#106878;--t5:#308098;--t3:#58a0b0;--t1:#80c0c8;--t05:#eef6f7;--ink:#2b3338;--gray:#505050;--acc:#e8a13d;--accbg:#fdf3e4}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Noto Sans JP",sans-serif;color:var(--ink);background:#fff}
+.fig{width:1280px;padding:56px 64px;background:#fff}
+.ttl{font-size:34px;font-weight:700;color:var(--t9);margin-bottom:10px;letter-spacing:.02em}
+.sub{font-size:21px;color:var(--gray);margin-bottom:40px}
+/* 図1 指令と規則 */
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.col{background:var(--t05);border-radius:20px;padding:34px 36px 38px}
+.col.new{background:#e2f0f2}
+.col h3{font-size:30px;font-weight:700;color:var(--t9);text-align:center;margin-bottom:6px}
+.col .en{font-size:18px;color:var(--t5);text-align:center;margin-bottom:28px;font-family:Poppins,sans-serif}
+.flow{display:flex;flex-direction:column;align-items:center;gap:0}
+.node{width:100%;border-radius:14px;padding:18px 20px;text-align:center;font-size:24px;font-weight:700;background:#fff;color:var(--t9)}
+.node small{display:block;font-size:18px;font-weight:400;color:var(--gray);margin-top:4px}
+.node.eu{background:var(--t7);color:#fff}.node.eu small{color:#d8eef1}
+.node.co{background:var(--t9);color:#fff}.node.co small{color:#d8eef1}
+.node.mid{background:#fff;color:var(--ink)}
+.arr{width:0;height:0;border-left:16px solid transparent;border-right:16px solid transparent;border-top:20px solid var(--t3);margin:10px 0}
+.stem{width:6px;height:22px;background:var(--t3);margin-top:10px}
+.stem+.arr{margin-top:0}
+.note{margin-top:26px;border-radius:12px;padding:16px 20px;font-size:21px;line-height:1.6;background:#fff}
+.note b{color:var(--t7)}
+.col.new .note{background:var(--accbg)}
+.col.new .note b{color:#b26b00}
+/* 図2 4つの階層 */
+.layers{display:flex;flex-direction:column;gap:14px}
+.ly{display:grid;grid-template-columns:90px 1fr 210px;align-items:center;border-radius:16px;padding:22px 28px;gap:24px}
+.ly .no{font-family:Poppins,sans-serif;font-size:40px;font-weight:700;text-align:center}
+.ly .nm{font-size:26px;font-weight:700}
+.ly .ds{font-size:19px;margin-top:4px;line-height:1.55}
+.ly .bd{border-radius:999px;padding:10px 0;text-align:center;font-size:20px;font-weight:700}
+.l1{background:var(--t9);color:#fff}.l1 .ds{color:#d8eef1}.l1 .bd{background:#fff;color:var(--t9)}
+.l2{background:var(--t7);color:#fff}.l2 .ds{color:#e0f1f3}.l2 .bd{background:#fff;color:var(--t7)}
+.l3{background:var(--t05);color:var(--ink)}.l3 .no{color:var(--t5)}.l3 .nm{color:var(--t9)}.l3 .ds{color:var(--gray)}.l3 .bd{background:#fff;color:var(--gray)}
+.l4{background:var(--accbg);color:var(--ink)}.l4 .no{color:#c98419}.l4 .nm{color:#8a5200}.l4 .ds{color:var(--gray)}.l4 .bd{background:#fff;color:#b26b00}
+.foot{margin-top:22px;font-size:19px;color:var(--gray)}
+/* 図3 スケジュール */
+.tl{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:14px;padding-top:4px}
+.bar{position:absolute;left:0;right:0;top:63px;height:8px;border-radius:4px;background:linear-gradient(90deg,var(--t7) 0 33%,var(--t1) 33% 100%)}
+.ev{position:relative;display:flex;flex-direction:column;align-items:center}
+.ev .y{font-family:Poppins,sans-serif;font-size:26px;font-weight:700;color:var(--t9);height:44px}
+.ev .dot{width:30px;height:30px;border-radius:50%;background:#fff;border:7px solid var(--t5);margin:2px 0 20px;z-index:1}
+.ev.now .dot{border-color:var(--acc);width:36px;height:36px;margin-top:-1px;margin-bottom:17px}
+.ev .card{width:100%;flex:1;min-height:250px;border-radius:14px;padding:16px 12px;background:var(--t05)}
+.ev.now .card{background:var(--accbg)}
+.ev .d{font-size:17px;white-space:nowrap;font-weight:700;color:var(--t7);margin-bottom:8px}
+.ev.now .d{color:#b26b00}
+.ev .c{font-size:18px;line-height:1.55;word-break:auto-phrase}
+.ev .c li{list-style:none;margin-bottom:6px}
+.lg{display:flex;gap:28px;margin-top:24px;font-size:18px;color:var(--gray)}
+.lg span{display:inline-flex;align-items:center;gap:8px}
+.lg i{display:inline-block;width:18px;height:18px;border-radius:50%}
+/* スマホ用（body.sp、幅720pxで書き出す） */
+.sp .fig{width:720px;padding:40px 32px}
+.sp .ttl{font-size:36px;line-height:1.4;word-break:auto-phrase}
+.sp .sub{font-size:24px;line-height:1.55;margin-bottom:30px;word-break:auto-phrase}
+.sp .cmp{gap:18px}
+.sp .col{padding:26px 16px 24px}
+.sp .col h3{font-size:27px;line-height:1.35;word-break:auto-phrase}
+.sp .col .en{font-size:17px;margin-bottom:20px}
+.sp .node{padding:16px 10px;font-size:26px}
+.sp .node small{font-size:20px;line-height:1.45;word-break:auto-phrase}
+.sp .note{font-size:22px;padding:14px 14px;word-break:auto-phrase}
+.sp .ly{grid-template-columns:56px 1fr;gap:14px;padding:22px 20px}
+.sp .ly .no{font-size:38px}
+.sp .ly .nm{font-size:27px;line-height:1.4}
+.sp .ly .ds{font-size:22px}
+.sp .ly .bd{grid-column:2;justify-self:start;padding:8px 22px;font-size:21px}
+.sp .foot{font-size:22px;line-height:1.55}
+.sp .tl{grid-template-columns:1fr;gap:16px}
+.sp .bar{left:52px;right:auto;top:20px;bottom:20px;width:8px;height:auto;background:linear-gradient(180deg,var(--t7) 0 30%,var(--t1) 30% 100%)}
+.sp .ev{display:grid;grid-template-columns:112px 1fr;align-items:start}
+.sp .ev .y{grid-column:1;grid-row:1;font-size:24px;height:auto;margin-top:46px;text-align:left;padding-left:0;display:none}
+.sp .ev .dot{grid-column:1;grid-row:1;justify-self:start;margin:22px 0 0 41px}
+.sp .ev.now .dot{margin:19px 0 0 38px}
+.sp .ev .card{grid-column:2;grid-row:1;min-height:0;padding:18px 20px}
+.sp .ev .d{font-size:23px;white-space:normal}
+.sp .ev .d::before{content:attr(data-y)"年 ";font-family:Poppins,sans-serif}
+.sp .ev .c{font-size:23px}
+.sp .ev .c li{margin-bottom:4px}
+.sp .lg{flex-direction:column;gap:10px;font-size:22px;line-height:1.55}
+</style></head><body>
+
+<section class="fig" id="fig-directive-regulation">
+  <div class="ttl">「指令」から「規則」へ：何が変わったのか</div>
+  <div class="sub">PPWRは加盟国の国内法化を待たずに、EU全体へ同じルールがそのまま適用される</div>
+  <div class="cmp">
+    <div class="col">
+      <h3>これまで：包装指令</h3><div class="en">Directive 94/62/EC</div>
+      <div class="flow">
+        <div class="node eu">EU<small>目標を示す</small></div>
+        <div class="stem"></div><div class="arr"></div>
+        <div class="node mid">各加盟国の国内法<small>具体的なルールは国ごとに決める</small></div>
+        <div class="stem"></div><div class="arr"></div>
+        <div class="node co">企業<small>国ごとに異なるルールに対応</small></div>
+      </div>
+      <div class="note">国内法ができるまで<b>様子を見る</b>ことができた</div>
+    </div>
+    <div class="col new">
+      <h3>いま：PPWR（規則）</h3><div class="en">Regulation (EU) 2025/40</div>
+      <div class="flow">
+        <div class="node eu">EU<small>ルールそのものを定める</small></div>
+        <div class="stem" style="height:154px"></div><div class="arr"></div>
+        <div class="node co">企業<small>EU全体で同じルールに直接従う</small></div>
+      </div>
+      <div class="note">国内法を待たずに<b>そのまま効力</b>を持つ（罰則・EPRの手続などは国ごと）</div>
+    </div>
+  </div>
+</section>
+
+<section class="fig" id="fig-four-layers">
+  <div class="ttl">PPWRは4つの階層で読む</div>
+  <div class="sub">義務の本体は規則本文。数値の計算方法などの細かいルールは下の階層で決まる</div>
+  <div class="layers">
+    <div class="ly l1"><div class="no">1</div><div><div class="nm">規則本文（Regulation (EU) 2025/40）</div><div class="ds">義務の本体。加盟国の国内法化を待たずに直接適用される</div></div><div class="bd">拘束力あり</div></div>
+    <div class="ly l2"><div class="no">2</div><div><div class="nm">委任法令・実施法令</div><div class="ds">リサイクル設計の基準、再生材の算定方法、ラベル仕様など。2027〜2028年に順次制定</div></div><div class="bd">拘束力あり</div></div>
+    <div class="ly l3"><div class="no">3</div><div><div class="nm">欧州委員会のガイダンス・FAQ</div><div class="ds">条文の読み方を示す。2026年に公表され、以後も更新され得る</div></div><div class="bd">参考（拘束力なし）</div></div>
+    <div class="ly l4"><div class="no">4</div><div><div class="nm">加盟国の国内措置</div><div class="ds">罰則額、EPR登録の手続、EPR料金など</div></div><div class="bd">国ごとに異なる</div></div>
+  </div>
+  <div class="foot">期限に「〇年、または実施法令の発効から〇か月後のいずれか遅い方」が多いのは、2の階層がまだ出そろっていないため</div>
+</section>
+
+<section class="fig" id="fig-schedule">
+  <div class="ttl">PPWRの主なスケジュール</div>
+  <div class="sub">書類・登録の義務はすでに始まっている。重い要件は2030年前後に集中する</div>
+  <div class="tl">
+    <div class="bar"></div>
+    <div class="ev"><div class="y">2025</div><div class="dot"></div><div class="card"><div class="d" data-y="2025">2月11日</div><ul class="c"><li>規則が発効</li></ul></div></div>
+    <div class="ev now"><div class="y">2026</div><div class="dot"></div><div class="card"><div class="d" data-y="2026">8月12日 適用開始</div><ul class="c"><li>技術文書・EU適合宣言書</li><li>producerの登録とEPR</li><li>食品接触包装のPFAS制限</li></ul></div></div>
+    <div class="ev"><div class="y">2027</div><div class="dot"></div><div class="card"><div class="d" data-y="2027">2月12日</div><ul class="c"><li>加盟国の罰則の整備期限</li></ul></div></div>
+    <div class="ev"><div class="y">2030</div><div class="dot"></div><div class="card"><div class="d" data-y="2030">1月前後</div><ul class="c"><li>リサイクル等級の判定</li><li>プラ包装の再生材35%</li><li>空隙率50%以下</li><li>輸送包装の再使用40%</li></ul></div></div>
+    <div class="ev"><div class="y">2038</div><div class="dot"></div><div class="card"><div class="d" data-y="2038">&nbsp;</div><ul class="c"><li>等級Cの包装は上市できない</li></ul></div></div>
+    <div class="ev"><div class="y">2040</div><div class="dot"></div><div class="card"><div class="d" data-y="2040">&nbsp;</div><ul class="c"><li>プラ包装の再生材65%</li></ul></div></div>
+  </div>
+  <div class="lg"><span><i style="background:var(--acc)"></i>すでに適用中</span><span>材料の変更や顧客の承認を考えると、2030年の要件の実質的な準備期限は2029年末</span></div>
+</section>
+</body></html>
