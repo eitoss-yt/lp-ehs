@@ -1,0 +1,32 @@
+[
+ {
+  "after": "屋内作業場（工場建屋、倉庫、実験室など）で行っている</li></ul>",
+  "src": "/assets/column/202610-kojin-bakuro-sokutei-anei-law-revision/flow.jpg",
+  "width": 1280,
+  "height": 693,
+  "srcSp": "/assets/column/202610-kojin-bakuro-sokutei-anei-law-revision/flow-sp.jpg",
+  "widthSp": 720,
+  "heightSp": 1636,
+  "alt": "確認測定が必要かの判断フロー。前提として、濃度基準値設定物質を屋内作業場で製造・取り扱っているかの3条件を確認する。Step1でCREATE-SIMPLEなど3つの方法で推定ばく露濃度を算出し、Step2で濃度基準値の1/2と比較する。超えたら確認測定が法的義務。Step3でSEGごとに呼吸域で8h-TWAを算出する確認測定を行い、Step4で濃度基準値（100％）と比較する。Step2で1/2以下なら確認測定は義務ではないが、一度は実測して確認することが強く推奨される。Step4で超過したら、発散源の密閉化、局所排気装置、全体換気、作業方法の変更、呼吸用保護具（最後の手段）の順に措置を検討し、少なくとも6月に1回の測定を継続して衛生委員会で審議する。",
+  "caption": "図1　確認測定が必要かの判断フロー"
+ },
+ {
+  "after": "8時間加重平均濃度（8h-TWA）を算出）の順で進めます。</p>",
+  "src": "/assets/column/202610-kojin-bakuro-sokutei-anei-law-revision/sampling-photo.jpg",
+  "width": 1280,
+  "height": 800,
+  "alt": "工場の作業台に置かれた個人ばく露測定用の小型サンプリングポンプと捕集管。奥に局所排気装置のフードがある。",
+  "caption": "個人ばく露測定に使うサンプリング機器（写真はイメージ）"
+ },
+ {
+  "after": "分析担当者の登録区分が用いる分析方法に対応しているかの確認が必要です。</p>",
+  "src": "/assets/column/202610-kojin-bakuro-sokutei-anei-law-revision/qualification.jpg",
+  "width": 1280,
+  "height": 753,
+  "srcSp": "/assets/column/202610-kojin-bakuro-sokutei-anei-law-revision/qualification-sp.jpg",
+  "widthSp": 720,
+  "heightSp": 1292,
+  "alt": "令和8年10月以降に個人ばく露測定を行う資格者。デザインとサンプリングは、個人ばく露測定の登録を受けた第一種または第二種作業環境測定士。サンプリングでは登録講習（サンプリング補助者講習）修了者が測定士の指定する方法の範囲内で補助できる。分析は分析方法に対応する登録区分の第一種作業環境測定士で、一級化学分析技能士が補助者になれる（所属事業場の試料に限る）。委託前に、登録証が個人ばく露測定実施可に書換え済みか、分析担当者の登録区分が分析方法に対応しているかを確認する。",
+  "caption": "図2　個人ばく露測定の工程ごとの資格者"
+ }
+]

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<!-- コラム「CBAMとは」の本文に入れる図。render.mjs で1枚ずつJPGにして assets/column/eu-cbam-carbon-border-adjustment/ に置く -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../base.css">
+<style>
+.sub,.st p,.memo,.tm small{word-break:auto-phrase}
+/* 図1 データの流れ */
+.st{text-align:left;display:flex;flex-direction:column}
+.st .who{font-size:16px;font-weight:700;color:var(--t5);margin-bottom:4px}
+.st h4{font-size:23px;line-height:1.4}
+.st p{font-size:18px;line-height:1.6}
+.st.jp{background:var(--accbg)}.st.jp h4{color:#8a5200}.st.jp .who{color:#c98419}
+.st.hl{background:var(--t7)}.st.hl h4,.st.hl p{color:#fff}.st.hl .who{color:#d8eef1}
+.alt{margin-top:22px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;background:var(--t05);border-radius:16px;padding:20px 26px}
+.alt .tx{font-size:20px;line-height:1.6;word-break:auto-phrase}
+.alt .tx b{color:#8a5200}
+.alt .ys{display:flex;gap:10px}
+.alt .y{background:#fff;border-radius:12px;padding:10px 16px;text-align:center;min-width:110px}
+.alt .y .a{font-size:16px;color:var(--gray)}
+.alt .y .v{font-family:Poppins,sans-serif;font-size:28px;font-weight:700;color:#c98419;line-height:1.2}
+/* 図2 コストの式 */
+.eq{display:flex;align-items:stretch;gap:12px;margin-bottom:16px}
+.tm{flex:1;word-break:auto-phrase;background:var(--t05);border-radius:16px;padding:18px 14px;text-align:center;display:flex;flex-direction:column;justify-content:center;font-size:22px;font-weight:700;color:var(--t9);line-height:1.4}
+.tm small{display:block;font-size:16px;font-weight:400;color:var(--gray);margin-top:4px}
+.tm.res{flex:.7;background:var(--t7);color:#fff}.tm.res small{color:#d8eef1}
+.tm.cost{background:var(--t9);color:#fff}.tm.cost small{color:#d8eef1}
+.op{flex:0 0 26px;display:flex;align-items:center;justify-content:center;font-family:Poppins,sans-serif;font-size:36px;font-weight:700;color:var(--t3)}
+.lbl{font-size:19px;font-weight:700;color:var(--t5);margin:6px 0 10px}
+.prices{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:6px}
+.pr{background:var(--t05);border-radius:14px;padding:14px 12px;text-align:center}
+.pr .q{font-size:17px;color:var(--gray)}
+.pr .v{font-family:Poppins,sans-serif;font-size:30px;font-weight:700;color:var(--t7);line-height:1.3}
+.pr .v small{font-family:"Noto Sans JP",sans-serif;font-size:16px;margin-left:2px}
+.pr.tbd .v{font-family:"Noto Sans JP",sans-serif;font-size:18px;color:var(--gray);line-height:1.5;padding-top:4px}
+.memo{margin-top:22px;background:var(--accbg);border-radius:14px;padding:16px 22px;font-size:20px;line-height:1.6}
+.memo b{color:#8a5200}
+/* スマホ */
+.sp .st h4{font-size:26px}.sp .st p{font-size:22px}.sp .st .who{font-size:19px}
+.sp .alt{grid-template-columns:1fr;padding:20px}
+.sp .alt .tx{font-size:22px}
+.sp .alt .ys{justify-content:space-between}
+.sp .alt .y{flex:1;min-width:0}.sp .alt .y .a{font-size:18px}
+.sp .eq{flex-direction:column;gap:6px;margin-bottom:28px}
+.sp .tm.res{flex:1}
+.sp .op{flex:0 0 auto;font-size:34px;line-height:1}
+.sp .tm{font-size:25px;padding:16px}
+.sp .tm small{font-size:19px}
+.sp .lbl{font-size:22px}
+.sp .prices{grid-template-columns:1fr 1fr}
+.sp .pr .q{font-size:20px}.sp .pr.tbd .v{font-size:20px}
+.sp .memo{font-size:22px;word-break:auto-phrase}
+</style></head><body>
+
+<section class="fig" id="fig-data-flow">
+  <div class="ttl">排出量データはどう渡るか</div>
+  <div class="sub">義務を負うのはEUの認定申告者でも、実測値のデータを出せるのは製品を作った日本の工場だけ</div>
+  <div class="steps">
+    <div class="st jp"><div class="who">第三国の施設の運営者</div><h4>日本の工場</h4><p>前駆体の排出量に自社の工程の排出を足し、製品別の埋込排出量を算定する</p></div>
+    <div class="sa"></div>
+    <div class="st"><div class="who">認定・登録を受けた機関</div><h4>検証機関</h4><p>実測値を検証し、検証報告を作成する</p></div>
+    <div class="sa"></div>
+    <div class="st"><div class="who">8条・10条</div><h4>CBAM登録簿</h4><p>施設を登録し、検証済みの情報を開示する</p></div>
+    <div class="sa"></div>
+    <div class="st hl"><div class="who">認定CBAM申告者</div><h4>EUの顧客</h4><p>情報を年次申告に使い、CBAM証書を購入・引き渡す</p></div>
+  </div>
+  <div class="alt">
+    <div class="tx">実測値を出せないと、<b>輸出国の平均に上乗せをした既定値</b>が使われる<span style="display:block">鉄鋼・アルミの上乗せは、段階的に増える</span></div>
+    <div class="ys"><div class="y"><div class="a">2026年</div><div class="v">10%</div></div><div class="y"><div class="a">2027年</div><div class="v">20%</div></div><div class="y"><div class="a">2028年以降</div><div class="v">30%</div></div></div>
+  </div>
+</section>
+
+<section class="fig" id="fig-certificate-cost">
+  <div class="ttl">EUの顧客が負担するコスト</div>
+  <div class="sub">証書1枚は埋込排出量1トン（CO2換算）。「証書の数」に「証書の価格」を掛けたものがコストになる</div>
+  <div class="eq">
+    <div class="tm">埋込排出量<small>製品の製造時の排出</small></div>
+    <div class="op">−</div>
+    <div class="tm">無償割当に相当する分<small>EU域内の工場への無償割当</small></div>
+    <div class="op">−</div>
+    <div class="tm">第三国で支払った炭素価格<small>控除には要件がある</small></div>
+    <div class="op">=</div>
+    <div class="tm res">証書の数</div>
+  </div>
+  <div class="eq">
+    <div class="tm res">証書の数</div>
+    <div class="op">×</div>
+    <div class="tm">証書の価格<small>EU ETSに連動</small></div>
+    <div class="op">=</div>
+    <div class="tm cost">EUの顧客のコスト</div>
+  </div>
+  <div class="lbl">2026年の輸入分の証書の価格（輸入した四半期ごと、1枚あたり）</div>
+  <div class="prices">
+    <div class="pr"><div class="q">第1四半期</div><div class="v">75.36<small>ユーロ</small></div></div>
+    <div class="pr"><div class="q">第2四半期</div><div class="v">75.28<small>ユーロ</small></div></div>
+    <div class="pr"><div class="q">第3四半期</div><div class="v">82.32<small>ユーロ</small></div></div>
+    <div class="pr tbd"><div class="q">第4四半期</div><div class="v">2027年1月に<br>公表予定</div></div>
+  </div>
+  <div class="memo">2026年の輸入分は、<b>2027年2月1日</b>から証書を購入し、<b>2027年9月30日</b>までに初回の申告と引渡しを行う</div>
+</section>
+</body></html>
