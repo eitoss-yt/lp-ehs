@@ -163,8 +163,8 @@ article.post{max-width:760px;margin:0 auto}
 .post-eyecatch{border-radius:14px;overflow:hidden;box-shadow:0 14px 34px rgba(16,104,120,.14);margin:26px 0 36px}
 .article-body{font-size:17px;overflow-wrap:break-word}
 .article-body a{word-break:break-all}
-.article-body h1,.article-body h2{font-size:25.5px;font-weight:500;line-height:1.5;margin:46px 0 16px;padding:12px 18px;background:var(--teal-050);border-radius:10px}
-.article-body h3{font-size:20.5px;font-weight:700;color:var(--teal-900);margin:36px 0 12px}
+.article-body h1,.article-body h2{word-break:auto-phrase;text-wrap:balance;font-size:25.5px;font-weight:500;line-height:1.5;margin:46px 0 16px;padding:12px 18px;background:var(--teal-050);border-radius:10px}
+.article-body h3{word-break:auto-phrase;text-wrap:balance;font-size:20.5px;font-weight:700;color:var(--teal-900);margin:36px 0 12px}
 .article-body h4{font-size:18px;font-weight:500;margin:28px 0 10px}
 .article-body p{margin:0 0 1.3em}
 .article-body ul,.article-body ol{margin:0 0 1.3em;padding-left:1.5em}
