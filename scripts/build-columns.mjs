@@ -177,7 +177,8 @@ article.post{max-width:760px;margin:0 auto}
 .article-body figcaption{font-size:14.5px;color:var(--gray);text-align:center;margin-top:10px;line-height:1.6}
 .article-body blockquote{background:var(--teal-050);border-radius:10px;padding:16px 20px;margin:0 0 1.3em;color:var(--gray)}
 .article-body blockquote p:last-child{margin-bottom:0}
-.article-body table{border-collapse:collapse;width:100%;margin:0 0 1.3em;font-size:15.5px}
+.article-body .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 1.3em}
+.article-body table{border-collapse:collapse;width:100%;margin:0;font-size:15.5px}
 .article-body th,.article-body td{border:1px solid var(--line);padding:10px 12px;text-align:left}
 .article-body th{background:var(--teal-050);font-weight:500}
 .article-body pre{background:#0f2e33;color:#e8f2f4;border-radius:10px;padding:16px 18px;overflow-x:auto;font-size:14.5px;margin:0 0 1.3em}
@@ -475,6 +476,10 @@ function figureHtml(f) {
   const pic = f.srcSp ? `<picture><source media="(max-width: 600px)" srcset="${esc(f.srcSp)}" width="${f.widthSp}" height="${f.heightSp}">${img}</picture>` : img;
   return `<figure>${pic}${f.caption ? `<figcaption>${esc(f.caption)}</figcaption>` : ''}</figure>`;
 }
+// 表がスマホで画面からはみ出さないよう、横スクロールできる枠で囲む
+function wrapTables(html) {
+  return html.replace(/<table[\s>]/g, m => `<div class="table-wrap">${m}`).replace(/<\/table>/g, '</table></div>');
+}
 function insertFigures(a, html) {
   const file = path.join(ROOT, 'data', 'column-figures', `${a.id}.json`);
   if (!existsSync(file)) return html;
@@ -548,7 +553,7 @@ function articlePage(a) {
     <article class="post">
       ${a.eyecatch?.url && !bodyOf(a).trimStart().startsWith('<img') ? `<div class="post-eyecatch"><img src="${esc(a.eyecatch.url)}?w=1280&fm=webp" alt=""></div>` : ''}
       <div class="article-body">
-${insertFigures(a, insertMidBanner(stripEmoji(bodyOf(a)), ctaBanner(a)))}
+${wrapTables(insertFigures(a, insertMidBanner(stripEmoji(bodyOf(a)), ctaBanner(a))))}
       </div>
       ${ctaBanner(a)}
       <a class="back-link" href="../">← コラム一覧へ戻る</a>
