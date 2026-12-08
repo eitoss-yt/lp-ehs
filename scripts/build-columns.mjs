@@ -171,6 +171,9 @@ article.post{max-width:760px;margin:0 auto}
 .article-body li{margin-bottom:.4em}
 .article-body a{text-decoration:underline;text-underline-offset:3px}
 .article-body img{border-radius:10px;margin:8px 0 20px;box-shadow:0 8px 22px rgba(16,104,120,.12)}
+.article-body figure{margin:28px 0 32px}
+.article-body figure img{display:block;width:100%;height:auto;margin:0}
+.article-body figcaption{font-size:14.5px;color:var(--gray);text-align:center;margin-top:10px;line-height:1.6}
 .article-body blockquote{background:var(--teal-050);border-radius:10px;padding:16px 20px;margin:0 0 1.3em;color:var(--gray)}
 .article-body blockquote p:last-child{margin-bottom:0}
 .article-body table{border-collapse:collapse;width:100%;margin:0 0 1.3em;font-size:15.5px}
