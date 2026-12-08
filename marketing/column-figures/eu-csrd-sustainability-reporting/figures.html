@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<!-- コラム「CSRDとは」の本文に入れる図。render.mjs で1枚ずつJPGにして assets/column/eu-csrd-sustainability-reporting/ に置く -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../base.css">
+<style>
+.sub,.card p,.card li,.memo,.cell p{word-break:auto-phrase}
+/* 図1 2×2 */
+.mx{display:grid;grid-template-columns:240px 1fr 1fr;gap:14px}
+.mx .h{border-radius:14px;background:var(--t05);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px 12px;font-size:21px;font-weight:700;color:var(--t9);line-height:1.4}
+.mx .h small{font-size:16px;font-weight:400;color:var(--gray)}
+.mx .corner{background:none;font-size:17px;font-weight:400;color:var(--gray)}
+.cell{border-radius:16px;padding:24px 24px;background:#f4f7f8;display:flex;flex-direction:column;justify-content:center;min-height:170px}
+.cell .r{font-size:28px;font-weight:700;color:var(--gray)}
+.cell p{font-size:18px;line-height:1.6;color:var(--gray);margin-top:6px}
+.cell.on{background:var(--t7)}.cell.on .r,.cell.on p{color:#fff}
+.cell.ex{background:var(--accbg)}.cell.ex .r{color:#8a5200}
+.memo{margin-top:22px;background:var(--t05);border-radius:14px;padding:18px 22px;font-size:20px;line-height:1.6}
+.memo b{color:var(--t7)}
+/* 図2 */
+.top{background:var(--t9);color:#fff;border-radius:16px;padding:20px 24px;text-align:center;font-size:24px;font-weight:700;width:640px;margin:0 auto}
+.top small{display:block;font-size:18px;font-weight:400;color:#d8eef1;margin-top:4px}
+.fork{position:relative;height:56px;margin:0 auto;width:560px}
+.fork i{position:absolute;background:var(--t3)}
+.fork .v{left:calc(50% - 3px);top:0;width:6px;height:22px}
+.fork .h{left:0;right:0;top:22px;height:6px;border-radius:3px}
+.fork .l,.fork .r{top:22px;width:6px;height:34px}.fork .l{left:0}.fork .r{right:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.two .card{padding:26px 28px 28px}
+.two .card .k{font-family:"Noto Sans JP",sans-serif;font-size:19px}
+.two .card h4{font-size:26px}
+.two .card li{margin-bottom:6px}
+.out{margin-top:22px;display:flex;align-items:center;flex-wrap:wrap;gap:12px;background:var(--t05);border-radius:16px;padding:18px 24px}
+.out .lb{font-size:20px;font-weight:700;color:var(--t9);margin-right:6px}
+.out span.b{background:#fff;border-radius:999px;padding:8px 18px;font-size:19px;color:var(--ink)}
+/* スマホ */
+.sp .mx{grid-template-columns:150px 1fr 1fr;gap:10px}
+.sp .mx .h{font-size:19px;padding:14px 8px;word-break:auto-phrase}
+.sp .mx .h small{font-size:17px}
+.sp .mx .corner{font-size:17px}
+.sp .cell{padding:18px 14px;min-height:150px}
+.sp .cell .r{font-size:26px}
+.sp .cell p{font-size:19px}
+.sp .memo{font-size:22px}
+.sp .top{width:auto;font-size:26px}.sp .top small{font-size:20px;word-break:auto-phrase}
+.sp .fork{width:auto;height:30px}.sp .fork .h,.sp .fork .l,.sp .fork .r{display:none}.sp .fork .v{height:30px}
+.sp .two{grid-template-columns:1fr;gap:18px}
+.sp .two .card .k{font-size:21px}.sp .two .card h4{font-size:28px}
+.sp .out{padding:20px}.sp .out .lb{width:100%;font-size:23px}.sp .out span.b{font-size:21px}
+</style></head><body>
+
+<section class="fig" id="fig-scope-matrix">
+  <div class="ttl">対象は「両方を超える」企業だけ</div>
+  <div class="sub">2027年度からは、純売上高4億5,000万ユーロ超と平均従業員1,000人超の両方を超える企業が対象</div>
+  <div class="mx">
+    <div class="h corner">子会社ごとの<br>単体の数値</div>
+    <div class="h">平均従業員<br>1,000人以下</div>
+    <div class="h">平均従業員<br>1,000人超</div>
+    <div class="h">純売上高<br>4.5億ユーロ超</div>
+    <div class="cell ex"><div class="r">対象外</div><p>例：売上は大きいが、従業員が1,000人以下の販売子会社</p></div>
+    <div class="cell on"><div class="r">対象</div><p>報告は2027年度から。<br>初回の公表は2028年</p></div>
+    <div class="h">純売上高<br>4.5億ユーロ以下</div>
+    <div class="cell"><div class="r">対象外</div></div>
+    <div class="cell"><div class="r">対象外</div><p>従業員だけ超えても対象にならない</p></div>
+  </div>
+  <div class="memo">EU内の統括会社が<b>連結で基準を超える</b>場合は連結報告を行い、その連結に含まれる子会社は単体の報告を免除され得る</div>
+</section>
+
+<section class="fig" id="fig-value-chain-cap">
+  <div class="ttl">value-chain capが守る範囲</div>
+  <div class="sub">2027年1月1日以後に始まる事業年度から、取引先への情報要請に上限が設けられる（19a条(3)）</div>
+  <div class="top">EUの報告企業（顧客）からの情報要請<small>CSRDの報告のためのバリューチェーンの情報</small></div>
+  <div class="fork"><i class="v"></i><i class="h"></i><i class="l"></i><i class="r"></i></div>
+  <div class="two">
+    <div class="card"><div class="k">直前期の平均従業員が1,000人以下</div><h4>capで守られる取引先</h4><ul><li>報告企業は、任意基準（2026/1560）を超える情報を求めてはならない</li><li>取引先は、超える部分の提供を拒める</li></ul></div>
+    <div class="card acc"><div class="k">従業員が1,000人超</div><h4>capの対象外の取引先</h4><ul><li>EUの顧客からの情報要請に応える準備が必要とみられる</li><li>日本の部品メーカーも該当し得る</li></ul></div>
+  </div>
+  <div class="out"><span class="lb">capとは別の枠組み</span><span class="b">CSDDDのデュー・ディリジェンス</span><span class="b">通常の取引上の要請</span><span class="b">CBAMの排出量データ</span></div>
+</section>
+</body></html>

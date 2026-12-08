@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<!-- コラム「PPWRの再生材含有率35%とは？」の本文に入れる図。render.mjs で1枚ずつJPGにし、assets/column/ppwr-recycled-content-article7/ に置く -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../base.css">
+<style>
+/* 図1 判定の流れ */
+.dq{display:grid;grid-template-columns:1fr 150px 1fr;align-items:center}
+.q{background:var(--t05);border-radius:16px;padding:20px 24px;font-size:23px;font-weight:700;color:var(--t9);line-height:1.45;word-break:auto-phrase}
+.q .qn{font-family:Poppins,sans-serif;color:var(--t5);margin-right:10px}
+.q small{display:block;font-size:17px;font-weight:400;color:var(--gray);margin-top:4px}
+.ra{display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 10px}
+.ra .lb,.da .lb{font-size:18px;font-weight:700;color:var(--t7)}
+.ra .ln{width:100%;height:6px;background:var(--t3);position:relative}
+.ra .ln::after{content:"";position:absolute;right:-4px;top:-9px;border-top:12px solid transparent;border-bottom:12px solid transparent;border-left:16px solid var(--t3)}
+.out{border-radius:16px;padding:18px 22px;font-size:21px;font-weight:700;line-height:1.5;background:#fff;color:var(--t9);box-shadow:inset 0 0 0 3px var(--t1);word-break:auto-phrase}
+.out small{display:block;font-size:17px;font-weight:400;color:var(--gray);margin-top:2px}
+.da{display:grid;grid-template-columns:1fr 150px 1fr;height:58px}
+.da>div{display:flex;align-items:center;justify-content:center;gap:12px}
+.da .dl{width:6px;height:100%;background:var(--t3);position:relative}
+.da .dl::after{content:"";position:absolute;left:-9px;bottom:-4px;border-left:12px solid transparent;border-right:12px solid transparent;border-top:16px solid var(--t3)}
+.fin{display:grid;grid-template-columns:1fr 150px 1fr;align-items:stretch;margin-top:4px}
+.res{background:var(--t7);border-radius:16px;padding:20px 24px;color:#fff}
+.res h4{font-size:24px;font-weight:700}
+.res p{font-size:19px;color:#d8eef1;margin-top:4px;line-height:1.5;word-break:auto-phrase}
+.res .big{color:#fff;font-size:40px;margin-top:6px}
+.ng{grid-column:3;background:var(--accbg);border-radius:16px;padding:18px 22px;font-size:20px;line-height:1.6;word-break:auto-phrase;display:flex;flex-direction:column;justify-content:center}
+.ng b{color:#8a5200;font-size:22px;display:block;margin-bottom:4px}
+/* 図2 3つの要件 */
+.tri{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
+.rq{border-radius:18px;padding:26px 24px;background:var(--t05)}
+.rq .ar{font-size:19px;font-weight:700;color:#fff;background:var(--t7);display:inline-block;border-radius:999px;padding:4px 16px;margin-bottom:12px}
+.rq h4{font-size:26px;font-weight:700;color:var(--t9);margin-bottom:14px}
+.rq li{list-style:none;background:#fff;border-radius:10px;padding:10px 14px;font-size:18px;line-height:1.5;margin-bottom:8px;word-break:auto-phrase}
+.rq li b{font-family:Poppins,sans-serif;color:var(--t7);margin-right:6px}
+.cen{margin-top:20px;background:var(--t9);color:#fff;border-radius:16px;padding:20px 26px;display:flex;align-items:center;gap:24px}
+.cen h4{font-size:24px;font-weight:700;flex:0 0 auto}
+.cen p{font-size:19px;line-height:1.6;color:#d8eef1;word-break:auto-phrase}
+/* スマホ */
+.sp .fin{grid-template-columns:1fr}
+.sp .dq{grid-template-columns:130px 1fr;row-gap:12px}
+.sp .q{grid-column:1/3;font-size:26px}.sp .q small{font-size:20px}
+.sp .ra{padding:0 18px 0 30px}
+.sp .ra .lb,.sp .da .lb{font-size:21px}
+.sp .out{font-size:24px}.sp .out small{font-size:20px}
+.sp .da{grid-template-columns:1fr;height:auto}
+.sp .da>div{justify-content:flex-start;padding:10px 0 10px 40px;height:68px}
+.sp .da>div:not(:first-child){display:none}
+.sp .res h4{font-size:26px}.sp .res p{font-size:21px}
+.sp .ng{grid-column:1;margin-top:16px;font-size:22px}.sp .ng b{font-size:24px}
+.sp .tri{grid-template-columns:1fr}
+.sp .rq h4{font-size:28px}.sp .rq li{font-size:22px}.sp .rq .ar{font-size:21px}
+.sp .cen{flex-direction:column;align-items:flex-start;gap:8px}
+.sp .cen h4{font-size:26px}.sp .cen p{font-size:22px}
+</style></head><body>
+
+<section class="fig" id="fig-exemption-check">
+  <div class="ttl">7条の35%がかかるかの判定</div>
+  <div class="sub">除外は特定の用途と小さな部品に限られる。判定には部品ごとの材質と重量が必要</div>
+  <div class="dq">
+    <div class="q"><span class="qn">Q1</span>プラスチック（樹脂製）の部品か<small>保持部品・シール・フィルター・緩衝材も含めて部品ごとに見る</small></div>
+    <div class="ra"><div class="lb">いいえ</div><div class="ln"></div></div>
+    <div class="out">7条は直接適用されない<small>段ボール・金属も6条・10条などは適用</small></div>
+  </div>
+  <div class="da"><div><div class="dl"></div><div class="lb">はい</div></div><div></div><div></div></div>
+  <div class="dq">
+    <div class="q"><span class="qn">Q2</span>包装ユニットの総重量の5%未満か</div>
+    <div class="ra"><div class="lb">はい</div><div class="ln"></div></div>
+    <div class="out">除外の対象（7条5項）</div>
+  </div>
+  <div class="da"><div><div class="dl"></div><div class="lb">いいえ</div></div><div></div><div></div></div>
+  <div class="dq">
+    <div class="q"><span class="qn">Q3</span>特定のEU法の対象製品に使う包装か<small>contact-sensitive packaging、医薬品、医療機器、危険物の輸送など</small></div>
+    <div class="ra"><div class="lb">はい</div><div class="ln"></div></div>
+    <div class="out">除外を使える可能性がある<small>危険物は実際の輸送構成ごとに確認</small></div>
+  </div>
+  <div class="da"><div><div class="dl"></div><div class="lb">いいえ</div></div><div></div><div></div></div>
+  <div class="fin">
+    <div class="res"><h4>一般的なプラスチック包装として対象</h4><div class="big">35%<small>2030年</small>　65%<small>2040年</small></div><p>使用済みプラスチック由来（PCR）の再生材。工場内の端材は原則含まれない</p></div>
+    <div class="ng"><b>除外にならない</b>工業用、高純度・クリーン用途であることだけを理由に、自社の判断で免除とすることはできない</div>
+  </div>
+</section>
+
+<section class="fig" id="fig-three-requirements">
+  <div class="ttl">専用容器に同時にかかる3つの要件</div>
+  <div class="sub">再生材を使えば済むわけではない。どれか1つを選べばよい関係ではない</div>
+  <div class="tri">
+    <div class="rq"><div class="ar">7条</div><h4>再生材</h4><ul><li><b>2030</b>一般のプラ包装で35%</li><li><b>2040</b>同じく65%</li></ul></div>
+    <div class="rq"><div class="ar">6条</div><h4>リサイクル設計</h4><ul><li><b>2030</b>重量比で等級を判定</li><li><b>2035</b>大規模に回収・選別・再生されていること</li><li><b>2038</b>等級Cは上市できない</li></ul></div>
+    <div class="rq"><div class="ar">11条・27条</div><h4>再使用</h4><ul><li>再生材・リサイクル設計と同時に満たす必要がある</li></ul></div>
+  </div>
+  <div class="cen"><h4>分かれ目になる部品</h4><p>多材質の構成、ESD材、フィルター、シールなど分別しにくい部品の扱いが等級を左右する</p></div>
+</section>
+</body></html>

@@ -1,0 +1,32 @@
+[
+ {
+  "after": "そのため、同じ連邦法の対象でも、実際の許可条件や手続は州ごとに異なります。</p>",
+  "src": "/assets/column/us-clean-air-act/three-tiers.jpg",
+  "width": 1280,
+  "height": 762,
+  "srcSp": "/assets/column/us-clean-air-act/three-tiers-sp.jpg",
+  "widthSp": 720,
+  "heightSp": 1041,
+  "alt": "米国大気浄化法の連邦・州・地域の3層の役割を示す図。1、連邦（EPA）はNAAQS、NSPS、NESHAPなど全国一律の基準を定める。2、州の環境部局は州実施計画（SIP）を作ってEPAの承認を受け、許可の発行や立入検査を行う（例：テキサス州TCEQ）。3、地域の大気管理区は塗料・溶剤のVOC含有量やボイラーのNOxなどの独自規則を持ち、連邦より厳しい場合もある（例：カリフォルニア州SCAQMD）。連邦の基準が緩和されても、州の規制、SIPの要件、発行済みの許可条件はそれだけでは変わらない。",
+  "caption": "図1　大気規制は連邦・州・地域の3層で確認する"
+ },
+ {
+  "after": "許可条件に残っている要件は許可の変更手続を経るまで守る必要があります。</p>",
+  "src": "/assets/column/us-clean-air-act/rule-stages.jpg",
+  "width": 1280,
+  "height": 515,
+  "srcSp": "/assets/column/us-clean-air-act/rule-stages-sp.jpg",
+  "widthSp": 720,
+  "heightSp": 1214,
+  "alt": "EPAの規制見直しの段階ごとの扱いを示す図。1、見直し案の公表：提案の段階では現行の基準が有効（例：EtO滅菌施設のNESHAP、GHGRP）。2、最終化・発効：最終規則が発効するまでは現行の基準が有効（例：危険性認定の撤回、2026年4月20日発効）。3、訴訟：取り消されれば元に戻る可能性がある（例：危険性認定の撤回は州や環境団体が提訴済み）。4、許可条件の変更：許可に残る要件は変更手続を経るまで守る。対応を緩めるのは、発効と訴訟、許可条件の変更を確かめてから。",
+  "caption": "図2　規制見直しの段階と、現行ルールが有効な期間"
+ },
+ {
+  "after": "排出量を一定以下に抑える条件付きの許可（Synthetic Minor）が必要になることがあります。</p>",
+  "src": "/assets/column/us-clean-air-act/stacks-photo.jpg",
+  "width": 1280,
+  "height": 800,
+  "alt": "工場の屋上に設置された排気筒、スクラバーなどの排ガス処理設備とダクト。排気筒には測定用の採取口がある",
+  "caption": "工場の排気筒と排ガス処理設備（写真はイメージ）"
+ }
+]

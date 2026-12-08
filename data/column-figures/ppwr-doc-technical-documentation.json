@@ -1,0 +1,32 @@
+[
+ {
+  "after": "DoCの作成義務を負うのは電子部品メーカー側になる可能性があります。</p>",
+  "src": "/assets/column/ppwr-doc-technical-documentation/doc-flow.jpg",
+  "width": 1280,
+  "height": 688,
+  "srcSp": "/assets/column/ppwr-doc-technical-documentation/doc-flow-sp.jpg",
+  "widthSp": 720,
+  "heightSp": 1284,
+  "alt": "技術文書とDoCをめぐる情報の流れ。容器メーカーや樹脂メーカーなどのサプライヤーが、樹脂グレード、再生材の比率、化学物質の情報をメーカーに提供する（16条）。仕様を決めて発注する会社であるメーカー（自社）が、適合性評価（Module A）、技術文書（15条・Annex VII）、DoC（39条・Annex VIII）を作成する。EUの輸入者は書類を確認してDoCを保管し（18条）、当局の要請から10日以内に提出する。第三者認証は不要だが、適合の根拠を自社で示す責任はメーカーが負う。17条の認定代理人を置いても、技術文書の作成は任せられない。",
+  "caption": "図1　技術文書とDoCをめぐる情報の流れ"
+ },
+ {
+  "before": "<h3>緩衝材で埋めた空間も「空きスペース」になる</h3>",
+  "src": "/assets/column/ppwr-doc-technical-documentation/droptest-photo.jpg",
+  "width": 1280,
+  "height": 800,
+  "alt": "包装の試験室で、落下試験機の台に置かれた段ボール箱と、作業台の上の緩衝フォームと防湿袋",
+  "caption": "包装の最小化の根拠になる落下試験（写真はイメージ）"
+ },
+ {
+  "after": "技術文書、DoC、再生材の判定、EPRの報告を同じ情報から作れるようになります。</p>",
+  "src": "/assets/column/ppwr-doc-technical-documentation/ledger.jpg",
+  "width": 1280,
+  "height": 733,
+  "srcSp": "/assets/column/ppwr-doc-technical-documentation/ledger-sp.jpg",
+  "widthSp": 720,
+  "heightSp": 1197,
+  "alt": "包装の台帳が書類づくりの土台になることを示す図。台帳の項目は、部品番号、材質、部品重量、サプライヤー、製造工場、再生材の比率、単回使用か再使用か、年間のEU投入数。この台帳から、技術文書、EU適合宣言書（単回使用は5年、再使用包装は10年保管）、再生材の判定（再生材35%、5%未満の部品の除外）、EPRの報告を作れる。台帳がないと、再生材35%の判定も5%未満の部品の除外判定もできない。",
+  "caption": "図2　包装の台帳から作れる書類と判定"
+ }
+]

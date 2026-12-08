@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<!-- コラム「ESPRとは」の本文に入れる図。render.mjs で1枚ずつJPGにし、assets/column/eu-espr-ecodesign/ に置く -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../base.css">
+<style>
+.top{display:flex;flex-direction:column;align-items:center}
+.top .node{max-width:820px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:0}
+.split .arw{display:flex;flex-direction:column;align-items:center}
+.col .lbl{font-size:19px;font-weight:700;color:var(--t5);text-align:center;margin-bottom:16px}
+.col.new .lbl{color:#b26b00}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+.chip{border-radius:12px;background:#fff;padding:14px 10px;text-align:center;font-size:20px;font-weight:700;color:var(--t9);line-height:1.4;word-break:auto-phrase}
+.chip small{display:block;font-size:17px;font-weight:400;color:var(--gray)}
+.note{word-break:auto-phrase}
+.note b,.ds b,.nw{white-space:nowrap}
+/* 図2 */
+.obl{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.ob{border-radius:20px;padding:30px 30px 32px;background:var(--t05)}
+.ob.acc{background:var(--accbg)}
+.ob h3{font-size:28px;font-weight:700;color:var(--t9);margin-bottom:4px}
+.ob.acc h3{color:#8a5200}
+.ob .tg{font-size:19px;color:var(--gray);margin-bottom:20px;word-break:auto-phrase}
+.rw{display:grid;grid-template-columns:150px 1fr;align-items:center;gap:14px;background:#fff;border-radius:12px;padding:14px 18px;margin-bottom:10px}
+.rw .sz{font-size:20px;font-weight:700;color:var(--t9)}
+.rw .wh{font-size:21px;font-weight:700;color:var(--t7)}
+.rw.ex .wh{color:var(--gray);font-weight:500}
+.rw.now .wh{color:#b26b00}
+.ob .ds{margin-top:16px;font-size:19px;line-height:1.6;word-break:auto-phrase}
+.ob .ds b{color:var(--t7)}
+.ob.acc .ds b{color:#8a5200}
+.sp .top .node{max-width:none}
+.sp .split{gap:18px}
+.sp .col .lbl{font-size:21px;word-break:auto-phrase}
+.sp .chips{grid-template-columns:1fr}
+.sp .chip{font-size:22px}.sp .chip small{font-size:19px}
+.sp .obl{grid-template-columns:1fr;gap:18px}
+.sp .ob{padding:26px 22px}
+.sp .ob h3{font-size:29px;word-break:auto-phrase}
+.sp .ob .tg{font-size:22px}
+.sp .rw{grid-template-columns:170px 1fr}
+.sp .rw .sz{font-size:22px}.sp .rw .wh{font-size:23px}
+.sp .ob .ds{font-size:22px}
+</style></head><body>
+
+<section class="fig" id="fig-framework">
+  <div class="ttl">ESPRの仕組み：本文と委任法</div>
+  <div class="sub">本文は枠組み。製品ごとの具体的な要件は、製品グループごとの委任法で初めて確定する</div>
+  <div class="top">
+    <div class="node eu">ESPR本文（Regulation (EU) 2024/1781）<small>2024年7月18日発効。EU全体に直接適用</small></div>
+  </div>
+  <div class="split">
+    <div class="arw"><div class="stem"></div><div class="arr"></div></div>
+    <div class="arw"><div class="stem"></div><div class="arr"></div></div>
+  </div>
+  <div class="cmp">
+    <div class="col new">
+      <h3>本文で直接定めた義務</h3><div class="lbl">委任法を待たずに適用</div>
+      <div class="flow">
+        <div class="node co">売れ残り消費者製品<small>衣料品・靴の廃棄禁止と、廃棄量の開示義務</small></div>
+      </div>
+      <div class="note">衣料品・靴の廃棄禁止は、大企業に<b>2026年7月19日</b>から</div>
+    </div>
+    <div class="col">
+      <h3>製品グループごとの委任法</h3><div class="lbl">作業計画に沿って順次採択</div>
+      <div class="chips">
+        <div class="chip">性能要件<small>最低基準や上限</small></div>
+        <div class="chip">情報要件<small>ラベルやDPP</small></div>
+      </div>
+      <div class="note">最初は鉄鋼。適用まで<b>原則18か月以上</b>の猶予</div>
+    </div>
+  </div>
+</section>
+
+<section class="fig" id="fig-unsold">
+  <div class="ttl">売れ残り製品の2つの義務</div>
+  <div class="sub">ESPR本文で直接定められた義務。EU域内で売れ残りが発生する事業者が対象</div>
+  <div class="obl">
+    <div class="ob acc">
+      <h3>廃棄禁止</h3><div class="tg">衣料品、衣料品の付属品、靴</div>
+      <div class="rw now"><div class="sz">大企業</div><div class="wh">2026年7月19日から</div></div>
+      <div class="rw"><div class="sz">中企業</div><div class="wh">2030年7月19日から</div></div>
+      <div class="rw ex"><div class="sz">零細・小企業</div><div class="wh">適用除外</div></div>
+      <div class="ds">例外：安全上の理由、損傷・欠陥、知的財産権の侵害、寄付や再使用の受け入れ先がないなど。<b>理由の記録</b>が必要</div>
+    </div>
+    <div class="ob">
+      <h3>廃棄量の開示</h3><div class="tg">すべての消費者製品</div>
+      <div class="rw now"><div class="sz">大企業</div><div class="wh">すでに適用中</div></div>
+      <div class="rw"><div class="sz">中企業</div><div class="wh">2030年7月19日から</div></div>
+      <div class="ds">数量や重量、廃棄の理由、処理方法を<b>年1回</b>ウェブサイトなどで開示。標準様式は2027年から</div>
+    </div>
+  </div>
+</section>
+</body></html>

@@ -1,0 +1,32 @@
+[
+ {
+  "after": "<strong>鉛、カドミウム、水銀、六価クロムの濃度の合計が100mg/kgを超えてはならない</strong>と定めています。</p>",
+  "src": "/assets/column/ppwr-restricted-substances/heavy-metals-parts.jpg",
+  "width": 1280,
+  "height": 617,
+  "srcSp": "/assets/column/ppwr-restricted-substances/heavy-metals-parts-sp.jpg",
+  "widthSp": 720,
+  "heightSp": 957,
+  "alt": "重金属の基準は部品ごとに確認する。鉛・カドミウム・水銀・六価クロムの4物質の濃度の合計は100mg/kg以下（5条4項）。旧指令と同じ数値だが、PPWRでは技術文書とDoCで適合を示す。基準は包装全体の平均ではなく、容器・フィルムの本体、インキ・塗料・顔料、ラベル・接着剤・テープ、樹脂の安定剤、キャップ・シール・留め具が確認の対象。再生材では元の製品由来の重金属の混入に注意する。",
+  "caption": "図1　重金属の基準は部品ごとに確認する"
+ },
+ {
+  "after": "<strong>2026年末の報告書は、包装中の規制物質が今後どこまで広がるかを見極めるうえで重要な情報になります</strong>。</p>",
+  "src": "/assets/column/ppwr-restricted-substances/concern-route.jpg",
+  "width": 1280,
+  "height": 707,
+  "srcSp": "/assets/column/ppwr-restricted-substances/concern-route-sp.jpg",
+  "widthSp": 720,
+  "heightSp": 780,
+  "alt": "懸念物質の制限はどこで決まるか。2026年12月31日までに欧州委員会がECHAの協力を得て報告書を作成する。その結果を受けて、健康・環境に影響する物質はREACH規則の制限手続きで、リサイクルを妨げる物質はPPWRのリサイクル設計の基準（委任法令は2028年1月1日まで）で制限が検討される。懸念物質を含む包装は、材料ごとの物質名と濃度をデジタルマーキングで表示する（12条、実施法令は2030年1月1日まで）。",
+  "caption": "図2　懸念物質の制限はどこで決まるか"
+ },
+ {
+  "before": "<h3>2. サプライヤーから含有情報を集める</h3>",
+  "src": "/assets/column/ppwr-restricted-substances/lab-photo.jpg",
+  "width": 1280,
+  "height": 800,
+  "alt": "分析室の作業台に、袋やシャーレに分けたフィルム、紙の切れ端、キャップ、テープなどの包装材のサンプルが並び、奥に分析装置とピペットが置かれている。",
+  "caption": "包装材を部品・材料ごとに分け、含有情報を確認する（写真はイメージ）"
+ }
+]

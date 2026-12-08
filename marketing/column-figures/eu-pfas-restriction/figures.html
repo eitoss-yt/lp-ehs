@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<!-- コラム「EUのPFAS規制とは」の本文に入れる図。render.mjs で1枚ずつJPGにし、assets/column/eu-pfas-restriction/ に置く -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../base.css">
+<style>
+.def{margin-top:22px;border-radius:16px;padding:22px 28px;background:var(--accbg);font-size:21px;line-height:1.6}
+.def b{color:#8a5200}
+.card .lw{display:inline-block;margin:4px 6px 0 0;padding:6px 14px;border-radius:999px;background:#fff;font-size:18px;font-weight:700;color:var(--t7)}
+.card.hl .lw{color:var(--t9)}
+.dec{display:flex;flex-direction:column;align-items:center;margin-top:6px}
+.dec .node{max-width:760px}
+.card p,.note,.def{word-break:auto-phrase}
+.sp .node{font-size:24px}
+.sp .note{font-size:21px}
+.sp .def{font-size:22px;padding:18px 20px;word-break:auto-phrase}
+.sp .card .lw{font-size:21px}
+.sp .dec .node{max-width:none}
+</style></head><body>
+
+<section class="fig" id="fig-pfas-bundle">
+  <div class="ttl">EUのPFAS規制は「複数の規制の束」</div>
+  <div class="sub">1本の法律ではなく、化学物質・製品・環境の法律がそれぞれPFASを規制している</div>
+  <div class="grid g3">
+    <div class="card hl"><div class="k">CHEMICALS</div><h4>化学物質の規制</h4><p>物質の製造・上市・使用を制限</p><div><span class="lw">REACH規則</span><span class="lw">POPs規則</span></div></div>
+    <div class="card"><div class="k">PRODUCTS</div><h4>製品の規制</h4><p>製品ごとにPFASの使用や濃度を制限</p><div><span class="lw">包装（PPWR）</span><span class="lw">玩具</span></div></div>
+    <div class="card"><div class="k">ENVIRONMENT</div><h4>環境の規制</h4><p>環境中のPFASの基準値を設定</p><div><span class="lw">飲料水</span></div></div>
+  </div>
+  <div class="def">共通するのは広い定義：<b>CF3-またはCF2-を1つでも含む物質</b>。1万種類を超え、PTFE・PVDF・FKMなどのフッ素樹脂も含まれる。「PFOA・PFOSを使っていないから関係ない」とは言えない</div>
+</section>
+
+<section class="fig" id="fig-rac-seac">
+  <div class="ttl">2つの委員会の意見と最終決定</div>
+  <div class="sub">RACは科学的な観点、SEACは社会経済的な観点から評価する。用途ごとの猶予は欧州委員会が決める</div>
+  <div class="cmp">
+    <div class="col">
+      <h3>RAC（リスク評価委員会）</h3><div class="en">2026年3月 最終意見を採択</div>
+      <div class="node">一括規制は正当<small>既存の規制では不十分</small></div>
+      <div class="note"><b>閾値のない物質</b>として扱い、全面禁止に近い内容を支持</div>
+    </div>
+    <div class="col new">
+      <h3>SEAC（社会経済分析委員会）</h3><div class="en">最終意見は2026年末の見込み</div>
+      <div class="node">幅広い制限は支持<small>短い移行期間での全面禁止は比例性を欠く</small></div>
+      <div class="note">代替品のない用途は<b>期限付き適用除外</b>が必要</div>
+    </div>
+  </div>
+  <div class="dec">
+    <div class="stem"></div><div class="arr"></div>
+    <div class="node co">欧州委員会が改正案を作成<small>REACH委員会で審議。2027年以降の見通し</small></div>
+  </div>
+</section>
+</body></html>

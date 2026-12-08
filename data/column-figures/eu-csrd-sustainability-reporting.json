@@ -1,0 +1,32 @@
+[
+ {
+  "after": "新しい基準での報告は2027年度から始まり、初回の公表は2028年です。</p>",
+  "src": "/assets/column/eu-csrd-sustainability-reporting/scope-matrix.jpg",
+  "width": 1280,
+  "height": 790,
+  "srcSp": "/assets/column/eu-csrd-sustainability-reporting/scope-matrix-sp.jpg",
+  "widthSp": 720,
+  "heightSp": 830,
+  "alt": "改正後のCSRDの対象を純売上高と平均従業員の2つの軸で示した図。純売上高4.5億ユーロ超かつ平均従業員1,000人超の企業だけが対象で、報告は2027年度から、初回の公表は2028年。売上は大きいが従業員が1,000人以下の販売子会社のように、どちらか一方だけを超える企業や、両方とも超えない企業は対象外。判定は子会社ごとの単体の数値で行い、EU内の統括会社が連結で基準を超える場合は連結報告を行い、その連結に含まれる子会社は単体の報告を免除され得る。",
+  "caption": "図1　売上と従業員の両方を超える企業だけが対象"
+ },
+ {
+  "after": "2027年1月1日以後に始まる事業年度から適用されます。</p>",
+  "src": "/assets/column/eu-csrd-sustainability-reporting/value-chain-cap.jpg",
+  "width": 1280,
+  "height": 739,
+  "srcSp": "/assets/column/eu-csrd-sustainability-reporting/value-chain-cap-sp.jpg",
+  "widthSp": 720,
+  "heightSp": 1090,
+  "alt": "value-chain capが守る範囲を示す図。2027年1月1日以後に始まる事業年度から、EUの報告企業がCSRDの報告のために取引先へ求める情報に上限が設けられる（19a条(3)）。直前期の平均従業員が1,000人以下の取引先には、任意基準（2026/1560）を超える情報を求めてはならず、取引先は超える部分の提供を拒める。従業員1,000人超の取引先はcapの対象外で、日本の部品メーカーも該当し得るため、情報要請に応える準備が必要とみられる。CSDDDのデュー・ディリジェンス、通常の取引上の要請、CBAMの排出量データはcapとは別の枠組み。",
+  "caption": "図2　value-chain capで守られる取引先と、対象外の取引先"
+ },
+ {
+  "before": "<h3>改訂ESRSは2027年度から</h3>",
+  "src": "/assets/column/eu-csrd-sustainability-reporting/solar-plant-photo.jpg",
+  "width": 1280,
+  "height": 800,
+  "alt": "屋根に太陽光パネルを並べ、緑地に囲まれた工場",
+  "caption": "自社が環境・社会に与える影響と、それが業績に与える影響の両方を開示する（写真はイメージ）"
+ }
+]

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<!-- コラム「PPWRのproducerとは？」の本文に入れる図。render.mjs で1枚ずつJPGにし、assets/column/ppwr-producer-manufacturer/ に置く -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../base.css">
+<style>
+.st{display:flex;flex-direction:column}
+.card p{word-break:auto-phrase}
+.st .act{flex:1}
+.role{margin-top:18px;border-radius:12px;padding:14px 12px;background:var(--t7);color:#fff}
+.role b{display:block;font-size:23px;margin-bottom:4px}
+.role span{display:block;font-size:17px;line-height:1.5;color:#d8eef1;word-break:auto-phrase}
+.role.pr{background:var(--t9)}
+.mk{margin-top:22px;display:flex;align-items:center;gap:18px}
+.mk .lb{flex:0 0 auto;font-size:20px;font-weight:700;color:#fff;background:var(--t9);border-radius:999px;padding:10px 22px}
+.mk .tx{font-size:20px;line-height:1.6}
+.wn{margin-top:22px;background:var(--accbg);border-radius:12px;padding:16px 22px;font-size:20px;line-height:1.6}
+.wn b{color:#8a5200}
+.sp .role b{font-size:25px}.sp .role span{font-size:20px}
+.sp .mk{flex-direction:column;align-items:flex-start;gap:10px}
+.sp .mk .lb{font-size:22px}.sp .mk .tx{font-size:22px;word-break:auto-phrase}
+.sp .wn{font-size:22px;word-break:auto-phrase}
+</style></head><body>
+
+<section class="fig" id="fig-maker-cases">
+  <div class="ttl">「メーカー」に当たり得る3つのケース</div>
+  <div class="sub">包装を物理的に成形したかどうかではなく、仕様・最終形・名義で決まる</div>
+  <div class="grid g3">
+    <div class="card"><div class="k">CASE 1</div><h4>仕様を決めて発注する会社</h4><p>樹脂の種類や寸法、構造を指定して製造を委託。成形した会社でなく、発注側がメーカーになり得る</p></div>
+    <div class="card"><div class="k">CASE 2</div><h4>輸送包装を最終形にする会社</h4><p>段ボール箱や緩衝材を自社の出荷場で組み合わせて外装を仕上げる（欧州委員会FAQの整理）</p></div>
+    <div class="card acc"><div class="k">CASE 3</div><h4>自社名で売る輸入者・販売者</h4><p>自社の名称や商標で上市する、または上市済みの包装を改変すると、メーカーとみなされる（21条）</p></div>
+  </div>
+  <div class="mk"><div class="lb">メーカーの義務</div><div class="tx">適合性評価、技術文書とEU適合宣言書（15条・39条）、識別情報の表示（22条）</div></div>
+</section>
+
+<section class="fig" id="fig-three-roles">
+  <div class="ttl">1社が3つの役割を兼ねる例</div>
+  <div class="sub">日本で容器の仕様を決め、自社工場で詰めて、EUの顧客工場へ直販する電子部品メーカーの場合</div>
+  <div class="steps">
+    <div class="st"><div class="n">1</div><div class="act"><h4>専用容器の仕様を決めて発注</h4><p>材質・寸法・品質仕様を指定</p></div><div class="role"><b>メーカー</b><span>設計・材料、書類とラベル</span><span>5・6・7・10・11・12・15・39条</span></div></div>
+    <div class="sa"></div>
+    <div class="st"><div class="n">2</div><div class="act"><h4>自社工場で製品を詰める</h4><p>外箱に入れてパレットに積む</p></div><div class="role"><b>包装を充填する者</b><span>詰め方と、繰り返し使うか</span><span>24・27・29条</span></div></div>
+    <div class="sa"></div>
+    <div class="st"><div class="n">3</div><div class="act"><h4>EUの顧客工場へ直販</h4><p>その加盟国で最初に提供する</p></div><div class="role pr"><b>producer</b><span>登録とEPRの費用負担</span><span>44・45条</span></div></div>
+  </div>
+  <div class="wn">「うちはメーカーだから15条だけ見ればよい」とは<b>ならない</b>。役割ごとに見る条文が変わる</div>
+</section>
+</body></html>
