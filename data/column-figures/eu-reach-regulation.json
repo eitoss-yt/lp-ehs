@@ -1,0 +1,32 @@
+[
+ {
+  "after": "ケーブルの被覆に0.1%を超えて含まれていれば、その部品について情報伝達が必要です。</p>",
+  "src": "/assets/column/eu-reach-regulation/article-unit.jpg",
+  "width": 1280,
+  "height": 678,
+  "srcSp": "/assets/column/eu-reach-regulation/article-unit-sp.jpg",
+  "widthSp": 720,
+  "heightSp": 684,
+  "alt": "SVHCの0.1%を判断する単位を比べた図。2015年のEU司法裁判所判決（C-106/14）により、一度成形品になったものは組み込まれても成形品であり続ける。完成品全体で計算する考え方では、機械1台の重量が分母になりSVHCはごく微量になるため、0.1%以下に見えて部品に含まれるSVHCを見落とす。構成する成形品ごとに判断すると、ケーブル被覆に0.1%を超えて含まれていれば、ケーブル被覆について33条の情報伝達が必要になる。",
+  "caption": "図1　SVHCの0.1%は構成する成形品ごとに判断する"
+ },
+ {
+  "after": "「候補リストに載った時点で、代替の検討を始めるかどうかを判断する」という運用が、調達リスクを減らすうえで有効です。</p>",
+  "src": "/assets/column/eu-reach-regulation/candidate-list.jpg",
+  "width": 1280,
+  "height": 569,
+  "srcSp": "/assets/column/eu-reach-regulation/candidate-list-sp.jpg",
+  "widthSp": 720,
+  "heightSp": 1295,
+  "alt": "SVHC候補リストに物質が追加された後の流れ。1、候補リストに追加（ECHAが原則年2回更新、時期は前後する。例：2026年2月4日）。2、その日から33条の情報伝達とSCIP届出の対象になる。3、6か月以内に7条2項の届出（年間1トン超の場合。例：2026年8月4日）。4、将来、認可（附属書XIV）や制限（附属書XVII）に進む可能性がある。候補リストに載った時点で代替の検討を始めるかどうかを判断すると、調達リスクを減らせる。",
+  "caption": "図2　SVHC候補リストに追加された後の流れ"
+ },
+ {
+  "before": "<h3>1. chemSHERPAで部品ごとの含有情報をそろえる</h3>",
+  "src": "/assets/column/eu-reach-regulation/parts-photo.jpg",
+  "width": 1280,
+  "height": 800,
+  "alt": "作業台のトレーに種類ごとに並べられたワイヤーハーネス、コネクタ、基板、樹脂成形部品と、はかり",
+  "caption": "部品ごとに含有情報を管理する電子部品（写真はイメージ）"
+ }
+]

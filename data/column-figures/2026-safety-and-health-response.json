@@ -1,0 +1,32 @@
+[
+ {
+  "after": "<strong>未然防止を前提とした安全衛生管理</strong>を企業に求める点が大きな特徴です。</p>",
+  "src": "/assets/column/2026-safety-and-health-response/shift.jpg",
+  "width": 1280,
+  "height": 631,
+  "srcSp": "/assets/column/2026-safety-and-health-response/shift-sp.jpg",
+  "widthSp": 720,
+  "heightSp": 978,
+  "alt": "安全衛生管理の考え方の変化。これまでは、事故や健康障害が起きてから対応する、法令で求められる最低限の対応を行う、現場単位で対応する、という運用だった。2026年の改正後は、未然防止を前提に管理する、把握したリスクに対する管理体制を構築する、継続的な見直し・改善を行う、ことが求められる。",
+  "caption": "図1　安全衛生管理の考え方の変化"
+ },
+ {
+  "after": "施行日を正確に把握していないと、対応漏れにつながる恐れがあります。</p>",
+  "src": "/assets/column/2026-safety-and-health-response/calendar.jpg",
+  "width": 1280,
+  "height": 634,
+  "srcSp": "/assets/column/2026-safety-and-health-response/calendar-sp.jpg",
+  "widthSp": 720,
+  "heightSp": 1469,
+  "alt": "施行日は3段階に分かれる。2026年1月1日は改正安衛法の一部を先行施行（安全衛生管理体制の規定の見直し、記録・保存の要件強化、一部業種の即時対応義務）。2026年4月1日は作業環境測定法改正の本格施行（測定結果の評価方法の明確化、評価に基づく是正措置の義務、外部委託時の管理責任の整理）。2026年10月1日は管理全体に関わる追加規定（継続的改善を前提とした運用、管理体制の定期的な見直し）。",
+  "caption": "図2　2026年の施行日ごとの主な内容"
+ },
+ {
+  "after": "まず行うべきは「自社がどの範囲まで対象となるのか」を整理することです。</p>",
+  "src": "/assets/column/2026-safety-and-health-response/plant-photo.jpg",
+  "width": 1280,
+  "height": 800,
+  "alt": "ステンレス製のタンクと配管が並ぶ化学工場の内部。黄色の手すりと緑色の通路があり、点検用の台車にガス検知器が置かれている。",
+  "caption": "有害物質を取り扱う工場の設備（写真はイメージ）"
+ }
+]

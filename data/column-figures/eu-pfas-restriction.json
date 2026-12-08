@@ -1,0 +1,32 @@
+[
+ {
+  "after": "「自社はPFOAやPFOSを使っていないから関係ない」とは言えない点に注意が必要です。</p>",
+  "src": "/assets/column/eu-pfas-restriction/pfas-bundle.jpg",
+  "width": 1280,
+  "height": 574,
+  "srcSp": "/assets/column/eu-pfas-restriction/pfas-bundle-sp.jpg",
+  "widthSp": 720,
+  "heightSp": 1118,
+  "alt": "EUのPFAS規制は1本の法律ではなく複数の規制の束であることを示す図。化学物質の規制（REACH規則、POPs規則）は物質の製造・上市・使用を制限し、製品の規制（包装のPPWR、玩具）は製品ごとにPFASの使用や濃度を制限し、環境の規制（飲料水）は環境中のPFASの基準値を定める。共通するのはCF3-またはCF2-を1つでも含む物質という広い定義で、1万種類を超え、PTFE・PVDF・FKMなどのフッ素樹脂も含まれる。",
+  "caption": "図1　EUのPFAS規制を構成する3種類の法律と共通の定義"
+ },
+ {
+  "after": "最終的に、どの用途にどの程度の猶予を与えるかは欧州委員会が決めます。</p>",
+  "src": "/assets/column/eu-pfas-restriction/rac-seac.jpg",
+  "width": 1280,
+  "height": 813,
+  "srcSp": "/assets/column/eu-pfas-restriction/rac-seac-sp.jpg",
+  "widthSp": 720,
+  "heightSp": 842,
+  "alt": "PFAS一括制限案に対する2つの委員会の意見の比較図。RAC（リスク評価委員会）は2026年3月に最終意見を採択し、一括規制は科学的に正当で既存の規制では不十分とし、PFASを閾値のない物質として扱って全面禁止に近い内容を支持。SEAC（社会経済分析委員会）は最終意見が2026年末の見込みで、幅広い制限は支持するが短い移行期間での全面禁止は比例性を欠くとし、代替品のない用途には期限付きの適用除外が必要とする。両者の意見を受けて欧州委員会が改正案を作成し、REACH委員会で審議する。2027年以降の見通し。",
+  "caption": "図2　RACとSEACの意見の違いと欧州委員会の決定"
+ },
+ {
+  "after": "日本企業にとって影響が大きいと考えられる分野は、次のとおりです。</p>",
+  "src": "/assets/column/eu-pfas-restriction/seals-photo.jpg",
+  "width": 1280,
+  "height": 800,
+  "alt": "作業台の上に並べられた白いフッ素樹脂製のガスケット、Oリング、シール部品とチューブ",
+  "caption": "フッ素樹脂製のシール材やチューブ（写真はイメージ）"
+ }
+]
