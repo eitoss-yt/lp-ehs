@@ -275,7 +275,7 @@ img{max-width:100%;height:auto}
 .prose .diff td:first-child{white-space:nowrap;color:var(--navy);font-weight:600;background:var(--bg-soft)}
 .sample{display:grid;grid-template-columns:160px minmax(0,1fr);gap:var(--s3);background:var(--bg-tint-2);border-radius:var(--r);padding:var(--s3)}
 .sample-doc{display:flex;flex-direction:column;gap:var(--s1);height:224px;padding:var(--s2);border-radius:var(--r-sm);background:linear-gradient(160deg,var(--navy),var(--teal-2));color:#fff;box-shadow:var(--shadow)}
-.sample-doc small{font-size:10px;line-height:16px;letter-spacing:.08em;opacity:.8}
+.sample-doc small{font-size:11px;line-height:16px;letter-spacing:.08em;opacity:.8}
 .sample-doc b{font-size:15px;line-height:1.6}
 .sample-doc span{margin-top:auto;align-self:flex-start;font-size:11px;line-height:24px;font-weight:700;padding:0 var(--s1);border-radius:4px;background:var(--accent)}
 .sample-b h3{margin-top:0}
@@ -293,7 +293,7 @@ img{max-width:100%;height:auto}
 
 /* 記事のダウンロード資料の案内。区切りは背景色で表し、片側だけの線は使わない */
 .dl-lead{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s2);align-items:center;justify-content:space-between;margin:0 0 var(--s3);padding:var(--s2) var(--s3);border-radius:var(--r-sm);background:var(--bg-tint-2);font-size:14px;line-height:1.8}
-.dl-lead a{font-weight:700;color:var(--teal-2);white-space:nowrap}
+.dl-lead a{display:inline-flex;align-items:center;min-height:32px;font-weight:700;color:var(--teal-2);white-space:nowrap}
 .dl-box{display:grid;grid-template-columns:240px minmax(0,1fr);gap:var(--s3);align-items:center;margin:var(--s4) 0 var(--s3);padding:var(--s3);border-radius:var(--r);background:var(--bg-tint-2);scroll-margin-top:144px}
 .dl-box img{width:100%;height:auto;border-radius:var(--r-sm);box-shadow:var(--shadow)}
 .dl-box-l{display:inline-block;font-size:12px;line-height:24px;font-weight:700;padding:0 var(--s1);border-radius:4px;background:var(--accent);color:#fff}
