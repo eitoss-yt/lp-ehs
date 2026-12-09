@@ -436,12 +436,18 @@ ${articles.length ? `    <div class="col-grid">\n${cards}\n    </div>` : '    <p
 const EU_DOC_BANNERS = [
   { re: /EUDR|森林破壊/, slug: 'eudr', img: 'column_bnr_eudr.jpg', alt: 'EUDR、12月30日に適用開始。いま確認すべきこと｜対象品目・役割ごとの義務・部門別チェックリストを1冊に｜無料で資料をダウンロード' },
   // 2026年12月：電池規則の記事は、14ページの要点まとめから8ページのチェックリストにCTAを差し替え（元に戻すときは slug: 'eu-battery-regulation', img: 'column_bnr_battery.jpg'）
-  { re: /電池規則/, slug: 'eu-battery-checklist', img: 'column_bnr_battery_checklist.jpg', alt: 'EU電池規則、2027年2月施行。社内の対応に、もれはないか。｜役割・対象電池・部門別の確認項目をチェックリストに｜全8ページ・PDF｜無料でチェックリストをダウンロード' },
+  { re: /電池規則/, slug: 'eu-battery-checklist', replaces: 'eu-battery-regulation', img: 'column_bnr_battery_checklist.jpg', alt: 'EU電池規則、2027年2月施行。社内の対応に、もれはないか。｜役割・対象電池・部門別の確認項目をチェックリストに｜全8ページ・PDF｜無料でチェックリストをダウンロード' },
   { re: /機械規則/, slug: 'eu-machinery-regulation', img: 'column_bnr_machinery.jpg', alt: 'EU機械規則、2027年1月に適用。いま確認すべきこと｜役割と製品の分類・期限一覧・部門別チェックリストを1冊に｜無料で資料をダウンロード' },
   { re: /CSRD/, slug: 'csrd', img: 'column_bnr_csrd.jpg', alt: 'CSRD、対象が大きく変わった。いま確認すべきこと｜対象の判定・日本の親会社の報告・部門別チェックリストを1冊に｜無料で資料をダウンロード' },
   { re: /CBAM|炭素国境/, slug: 'cbam', img: 'column_bnr_cbam.jpg', alt: 'CBAM、支払いは2027年から。いま確認すべきこと｜対象品・排出量データ・部門別チェックリストを1冊に｜無料で資料をダウンロード' },
   { re: /WEEE指令/, slug: 'weee', img: 'column_bnr_weee.jpg', alt: 'WEEE指令、登録は国ごとに。いま確認すべきこと｜生産者の判定・主要4か国・部門別チェックリストを1冊に｜無料で資料をダウンロード' },
 ];
+// 本文中の資料リンク（microCMSの本文に直接書かれたもの）も、replaces を持つ資料はバナーと同じ資料に差し替える
+function swapDocLinks(a, html) {
+  const eu = EU_DOC_BANNERS.find(d => d.replaces && d.re.test(a.title || ''));
+  if (!eu) return html;
+  return html.split(`/document/${eu.replaces}/`).join(`/document/${eu.slug}/`);
+}
 function ctaBanner(a) {
   if (/PPWR/i.test(a.title || '') && /適合宣言書/.test(a.title || '')) {
     return `<a class="cta-banner-img" href="../../document/ppwr-declaration-of-conformity/">
@@ -554,7 +560,7 @@ function articlePage(a) {
     <article class="post">
       ${a.eyecatch?.url && !bodyOf(a).trimStart().startsWith('<img') ? `<div class="post-eyecatch"><img src="${esc(a.eyecatch.url)}?w=1280&fm=webp" alt=""></div>` : ''}
       <div class="article-body">
-${wrapTables(insertFigures(a, insertMidBanner(stripEmoji(bodyOf(a)), ctaBanner(a))))}
+${wrapTables(insertFigures(a, insertMidBanner(swapDocLinks(a, stripEmoji(bodyOf(a))), ctaBanner(a))))}
       </div>
       ${ctaBanner(a)}
       <a class="back-link" href="../">← コラム一覧へ戻る</a>
