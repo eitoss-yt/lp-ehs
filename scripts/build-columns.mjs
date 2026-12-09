@@ -435,7 +435,8 @@ ${articles.length ? `    <div class="col-grid">\n${cards}\n    </div>` : '    <p
 // EPRの解説記事（タイトルに「電池」「WEEE」を含む）は対象にしないため、「電池規則」「WEEE指令」のように規則名・指令名で判定する
 const EU_DOC_BANNERS = [
   { re: /EUDR|森林破壊/, slug: 'eudr', img: 'column_bnr_eudr.jpg', alt: 'EUDR、12月30日に適用開始。いま確認すべきこと｜対象品目・役割ごとの義務・部門別チェックリストを1冊に｜無料で資料をダウンロード' },
-  { re: /電池規則/, slug: 'eu-battery-regulation', img: 'column_bnr_battery.jpg', alt: 'EU電池規則、2027年が山場。いま確認すべきこと｜役割と電池区分・期限一覧・部門別チェックリストを1冊に｜無料で資料をダウンロード' },
+  // 2026年12月：電池規則の記事は、14ページの要点まとめから8ページのチェックリストにCTAを差し替え（元に戻すときは slug: 'eu-battery-regulation', img: 'column_bnr_battery.jpg'）
+  { re: /電池規則/, slug: 'eu-battery-checklist', img: 'column_bnr_battery_checklist.jpg', alt: 'EU電池規則、2027年2月施行。社内の対応に、もれはないか。｜役割・対象電池・部門別の確認項目をチェックリストに｜全8ページ・PDF｜無料でチェックリストをダウンロード' },
   { re: /機械規則/, slug: 'eu-machinery-regulation', img: 'column_bnr_machinery.jpg', alt: 'EU機械規則、2027年1月に適用。いま確認すべきこと｜役割と製品の分類・期限一覧・部門別チェックリストを1冊に｜無料で資料をダウンロード' },
   { re: /CSRD/, slug: 'csrd', img: 'column_bnr_csrd.jpg', alt: 'CSRD、対象が大きく変わった。いま確認すべきこと｜対象の判定・日本の親会社の報告・部門別チェックリストを1冊に｜無料で資料をダウンロード' },
   { re: /CBAM|炭素国境/, slug: 'cbam', img: 'column_bnr_cbam.jpg', alt: 'CBAM、支払いは2027年から。いま確認すべきこと｜対象品・排出量データ・部門別チェックリストを1冊に｜無料で資料をダウンロード' },
