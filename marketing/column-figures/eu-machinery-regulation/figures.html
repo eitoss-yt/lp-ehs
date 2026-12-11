@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<!-- コラム「EU機械規則とは」の本文に入れる図。render.mjs で1枚ずつJPGにして assets/column/eu-machinery-regulation/ に置く -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../base.css">
+<style>
+.sub,.card p,.card li,.memo{word-break:auto-phrase}
+.top{background:var(--t9);color:#fff;border-radius:16px;padding:20px 24px;text-align:center;font-size:24px;font-weight:700;width:640px;margin:0 auto}
+.top small{display:block;font-size:18px;font-weight:400;color:#d8eef1;margin-top:4px}
+.fork{position:relative;height:56px;margin:0 auto;width:560px}
+.fork i{position:absolute;background:var(--t3)}
+.fork .v{left:calc(50% - 3px);top:0;width:6px;height:22px}
+.fork .h{left:0;right:0;top:22px;height:6px;border-radius:3px}
+.fork .l,.fork .r{top:22px;width:6px;height:34px}.fork .l{left:0}.fork .r{right:0}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.split .card{text-align:center;padding:26px 28px 28px}
+.split .card .k{font-family:"Noto Sans JP",sans-serif;font-size:20px}
+.split .card h4{font-size:28px;margin-bottom:2px}
+.split .card .en{font-family:Poppins,sans-serif;font-size:17px;color:var(--t5);margin-bottom:12px}
+.split .card.hl .en{color:#d8eef1}
+.pill{display:inline-block;background:#fff;border-radius:999px;padding:8px 20px;font-size:19px;font-weight:700;color:var(--t7)}
+.split .card.hl .pill{color:#8a5200;background:var(--accbg)}
+.basis{margin-top:26px;display:flex;align-items:center;gap:14px;background:var(--t05);border-radius:16px;padding:18px 24px}
+.basis .lb{font-size:20px;font-weight:700;color:var(--t9);margin-right:6px;white-space:nowrap}
+.basis .b{border-radius:999px;padding:8px 18px;font-size:19px;background:#fff;color:var(--gray);white-space:nowrap}
+.basis .b.on{background:var(--acc);color:#fff;font-weight:700}
+.basis .b s{text-decoration:none;font-size:16px;margin-left:6px;opacity:.85}
+/* 図2 */
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.roles .card h4{font-size:26px}
+.roles .card .k{font-family:"Noto Sans JP",sans-serif;font-size:19px}
+.roles .card .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.roles .card .chips span{background:#fff;border-radius:999px;padding:6px 16px;font-size:18px;font-weight:700;color:var(--t7)}
+.roles .card.hl .chips span{color:var(--t9)}
+.down{display:flex;justify-content:center;margin:14px 0}
+.down::after{content:"";border-left:18px solid transparent;border-right:18px solid transparent;border-top:22px solid var(--t3)}
+.box{background:var(--accbg);border-radius:20px;padding:26px 28px 28px}
+.box .bh{font-size:24px;font-weight:700;color:#8a5200;margin-bottom:16px;text-align:center}
+.box .card{background:#fff}
+.box .card .k{font-family:Poppins,sans-serif;color:#c98419}
+.memo{margin-top:20px;font-size:19px;color:var(--gray);line-height:1.6}
+/* スマホ */
+.sp .top{width:auto;font-size:26px}.sp .top small{font-size:20px}
+.sp .fork{width:auto;height:30px}.sp .fork .h,.sp .fork .l,.sp .fork .r{display:none}.sp .fork .v{height:30px}
+.sp .split{grid-template-columns:1fr;gap:18px}
+.sp .split .card .k{font-size:22px}.sp .split .card h4{font-size:30px}.sp .split .card .en{font-size:19px}
+.sp .pill{font-size:21px}
+.sp .basis{flex-wrap:wrap;padding:20px}
+.sp .basis .lb{width:100%;font-size:23px}
+.sp .basis .b{font-size:21px}
+.sp .roles{grid-template-columns:1fr}
+.sp .roles .card h4{font-size:28px}.sp .roles .card .k{font-size:21px}
+.sp .roles .card .chips span{font-size:21px}
+.sp .box{padding:22px 18px}
+.sp .box .bh{font-size:26px;word-break:auto-phrase}
+.sp .memo{font-size:22px}
+</style></head><body>
+
+<section class="fig" id="fig-placing-date">
+  <div class="ttl">基準は個々の機械の上市日</div>
+  <div class="sub">旧指令で型式認証済みでも、2027年1月20日以降にEU市場へ初めて供給する個体は機械規則の対象</div>
+  <div class="top">旧指令で型式認証を受けた同じ型式の機械<small>個体ごとに上市日を確認する</small></div>
+  <div class="fork"><i class="v"></i><i class="h"></i><i class="l"></i><i class="r"></i></div>
+  <div class="split">
+    <div class="card"><div class="k">2027年1月20日より前に上市</div><h4>機械指令</h4><div class="en">Directive 2006/42/EC</div><span class="pill">旧指令品として管理</span></div>
+    <div class="card hl"><div class="k">2027年1月20日以降に上市</div><h4>機械規則</h4><div class="en">Regulation (EU) 2023/1230</div><span class="pill">旧指令の宣言書は使えない</span></div>
+  </div>
+  <div class="basis"><span class="lb">判断の基準</span><span class="b">受注日<s>基準ではない</s></span><span class="b">製造日<s>基準ではない</s></span><span class="b on">EU市場への上市日</span></div>
+</section>
+
+<section class="fig" id="fig-manufacturer">
+  <div class="ttl">製造者の義務を負うのは誰か</div>
+  <div class="sub">義務は社名ではなく、商流と行為で決まる。EU子会社でも、行為によっては製造者になる</div>
+  <div class="roles">
+    <div class="card hl"><div class="k">自社の機械をEU市場に出す</div><h4>日本の本社</h4><div class="chips"><span>製造者</span></div></div>
+    <div class="card"><div class="k">商流によって役割が変わる</div><h4>EU子会社</h4><div class="chips"><span>輸入者</span><span>販売者</span><span>認定代理人</span></div></div>
+  </div>
+  <div class="down"></div>
+  <div class="box">
+    <div class="bh">次の場合は、製造者の義務を負う</div>
+    <div class="grid g3">
+      <div class="card"><div class="k">17条</div><h4>自社ブランドで上市</h4><p>輸入者や販売者でも、自社の名称・商標で上市する場合</p></div>
+      <div class="card"><div class="k">17条</div><h4>適合性に影響する改造</h4><p>輸入者や販売者が、機械の適合性に影響する改造をした場合</p></div>
+      <div class="card"><div class="k">3条(16)・18条</div><h4>上市後の大幅な改造</h4><p>新たな危険を生じさせる変更など。ソフトウェアの更新も対象になり得る</p></div>
+    </div>
+  </div>
+  <div class="memo">EU子会社が輸入者になる場合は、子会社の名称と連絡先を機械に表示する（13条(3)）</div>
+</section>
+</body></html>

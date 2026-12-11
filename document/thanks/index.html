@@ -95,7 +95,7 @@ header.gh{position:fixed;top:0;left:0;right:0;background:rgba(255,255,255,.96);b
 .breadcrumb a:hover{color:var(--teal-700)}
 main.section{padding:56px 0 80px}
 .doc-section{margin-bottom:56px}
-.doc-section > h2{font-size:23.5px;font-weight:500;padding-left:14px;border-left:5px solid var(--teal-500);margin-bottom:6px}
+.doc-section > h2{font-size:23.5px;font-weight:700;color:var(--teal-900);margin-bottom:6px}
 .doc-section > p.note{font-size:15px;color:var(--gray);margin-bottom:22px;padding-left:19px}
 .doc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
 .doc-card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 10px 26px rgba(16,104,120,.10);transition:transform .15s ease,box-shadow .15s ease;display:flex;flex-direction:column}
@@ -110,12 +110,12 @@ main.section{padding:56px 0 80px}
 .doc-detail{display:grid;grid-template-columns:1fr 400px;gap:40px;align-items:start}
 .doc-info .cover{border-radius:14px;overflow:hidden;box-shadow:0 14px 34px rgba(16,104,120,.14);margin-bottom:26px}
 .doc-info .desc{font-size:16.5px;color:var(--ink)}
-.doc-info h3{font-size:20.5px;font-weight:500;margin:32px 0 12px;padding-left:12px;border-left:4px solid var(--teal-500)}
+.doc-info h3{font-size:20.5px;font-weight:500;margin:32px 0 12px}
 .doc-info ol,.doc-info ul{margin:0 0 1.3em;padding-left:1.5em}
 .doc-info li{margin-bottom:.4em;font-size:16px}
 .doc-info li p{margin:0}
 .form-card{background:#fff;border-radius:16px;box-shadow:0 16px 40px rgba(16,104,120,.16);padding:28px 26px;position:sticky;top:140px}
-.form-card h2{font-size:19.5px;font-weight:500;margin-bottom:4px;color:var(--teal-900)}
+.form-card h2{word-break:auto-phrase;text-wrap:balance;font-size:19.5px;font-weight:500;margin-bottom:4px;color:var(--teal-900)}
 .form-card p.note{font-size:14px;color:var(--gray);margin-bottom:18px}
 .form-wrap{min-height:320px}
 .thanks-box{max-width:640px;margin:0 auto;text-align:center;background:#fff;border-radius:16px;box-shadow:0 16px 40px rgba(16,104,120,.12);padding:50px 30px}
@@ -310,7 +310,15 @@ footer .copy{font-size:12.5px;color:rgba(255,255,255,.55);text-align:center;marg
     'cayzen-iso': { name: '「Cayzen ISO サポート」ISO支援サービス資料', url: '/dl/cayzen-iso.pdf', form: '7068807f-ff4c-4e6a-957e-016e2aa5cdb4' },
     'pamphlet': { name: '「エイトス会社概要」パンフレット', url: '/dl/pamphlet.pdf', form: 'cb42c267-24d5-4f5c-b43a-f25e46fa67b0' },
     'ISO14001_2026-revision': { name: '「ISO14001」2026年 改訂ポイント解説', url: '/dl/iso14001-2026-revision.pdf', form: 'fc0028af-5f65-4651-96c1-68899b9a82fa' },
-    'ppwr-declaration-of-conformity': { name: '「PPWR適合宣言書 作成ガイド」Wordテンプレート付き', url: '/assets/dl/PPWR_DoC_guide_eitoss.pdf', form: 'c4c81f83-8b66-48b3-a31b-b749afecf7eb', sub: { label: 'テンプレートをダウンロードする（Word）', url: '/assets/dl/PPWR_DoC_template_eitoss.docx', file: 'template' } }
+    'korea-ehs-sample': { name: '「韓国 EHS 法令の解説」サンプル版', url: '/assets/dl/korea_EHS_sample_eitoss.pdf', form: '029cead7-038d-4bfe-bda8-5527923a160e' },
+    'ppwr-declaration-of-conformity': { name: '「PPWR適合宣言書 作成ガイド」Wordテンプレート付き', url: '/assets/dl/PPWR_DoC_guide_eitoss.pdf', form: 'c4c81f83-8b66-48b3-a31b-b749afecf7eb', sub: { label: 'テンプレートをダウンロードする（Word）', url: '/assets/dl/PPWR_DoC_template_eitoss.docx', file: 'template' } },
+    'eudr': { name: '「EUDR 対応 要点まとめ」EU森林破壊防止規則の対応ガイド', url: '/assets/dl/EU_EUDR_overview_eitoss.pdf', form: '24dd1f04-39d9-4cae-b2df-b7d9c4ebb2f0' },
+    'eu-battery-regulation': { name: '「EU電池規則 対応 要点まとめ」電池及び廃電池に関する規則の対応ガイド', url: '/assets/dl/EU_Battery_overview_eitoss.pdf', form: 'c3855da3-d652-4f07-9e8c-1c073e7e7665' },
+    'eu-battery-checklist': { name: '「EU電池規則 対応チェックリスト」2027年2月施行に向けた確認版', url: '/assets/dl/EU_Battery_checklist_eitoss.pdf', form: 'f4de2ba4-1f03-477f-ba22-a2ddad0ec0e6' },
+    'eu-machinery-regulation': { name: '「EU機械規則 対応 要点まとめ」機械指令からの切り替えガイド', url: '/assets/dl/EU_Machinery_overview_eitoss.pdf', form: 'bd60c15d-fd03-4f78-996e-31e475eb2b13' },
+    'csrd': { name: '「CSRD 対応 要点まとめ」企業サステナビリティ報告指令の対応ガイド', url: '/assets/dl/EU_CSRD_overview_eitoss.pdf', form: '3d576cc4-d9f7-4ecb-b489-386914acbeec' },
+    'cbam': { name: '「CBAM 対応 要点まとめ」炭素国境調整メカニズムの対応ガイド', url: '/assets/dl/EU_CBAM_overview_eitoss.pdf', form: '86d4cb65-7940-4c06-95c7-4504c310f967' },
+    'weee': { name: '「WEEE指令 対応 要点まとめ」廃電気電子機器指令の対応ガイド', url: '/assets/dl/EU_WEEE_overview_eitoss.pdf', form: 'd248fb89-6446-414b-abc4-a98e94eba346' }
   };
   function ss(k){ try { return sessionStorage.getItem(k); } catch (_) { return null; } }
   function fromParam(){

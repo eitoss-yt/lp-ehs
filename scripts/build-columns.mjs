@@ -9,6 +9,7 @@
 
 import { mkdir, writeFile, rm } from 'node:fs/promises';
 import path from 'node:path';
+import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -179,17 +180,21 @@ article.post{max-width:760px;margin:0 auto}
 .post-eyecatch{border-radius:14px;overflow:hidden;box-shadow:0 14px 34px rgba(16,104,120,.14);margin:26px 0 36px}
 .article-body{font-size:17px;overflow-wrap:break-word}
 .article-body a{word-break:break-all}
-.article-body h1,.article-body h2{font-size:25.5px;font-weight:500;line-height:1.5;margin:46px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--teal-050)}
-.article-body h3{font-size:20.5px;font-weight:500;margin:36px 0 12px;padding-left:12px;border-left:4px solid var(--teal-500)}
+.article-body h1,.article-body h2{word-break:auto-phrase;text-wrap:balance;font-size:25.5px;font-weight:500;line-height:1.5;margin:46px 0 16px;padding:12px 18px;background:var(--teal-050);border-radius:10px}
+.article-body h3{word-break:auto-phrase;text-wrap:balance;font-size:20.5px;font-weight:700;color:var(--teal-900);margin:36px 0 12px}
 .article-body h4{font-size:18px;font-weight:500;margin:28px 0 10px}
 .article-body p{margin:0 0 1.3em}
 .article-body ul,.article-body ol{margin:0 0 1.3em;padding-left:1.5em}
 .article-body li{margin-bottom:.4em}
 .article-body a{text-decoration:underline;text-underline-offset:3px}
 .article-body img{border-radius:10px;margin:8px 0 20px;box-shadow:0 8px 22px rgba(16,104,120,.12)}
-.article-body blockquote{background:var(--teal-050);border-left:4px solid var(--teal-500);border-radius:0 10px 10px 0;padding:16px 20px;margin:0 0 1.3em;color:var(--gray)}
+.article-body figure{margin:28px 0 32px}
+.article-body figure img{display:block;width:100%;height:auto;margin:0}
+.article-body figcaption{font-size:14.5px;color:var(--gray);text-align:center;margin-top:10px;line-height:1.6}
+.article-body blockquote{background:var(--teal-050);border-radius:10px;padding:16px 20px;margin:0 0 1.3em;color:var(--gray)}
 .article-body blockquote p:last-child{margin-bottom:0}
-.article-body table{border-collapse:collapse;width:100%;margin:0 0 1.3em;font-size:15.5px}
+.article-body .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 1.3em}
+.article-body table{border-collapse:collapse;width:100%;margin:0;font-size:15.5px}
 .article-body th,.article-body td{border:1px solid var(--line);padding:10px 12px;text-align:left}
 .article-body th{background:var(--teal-050);font-weight:500}
 .article-body pre{background:#0f2e33;color:#e8f2f4;border-radius:10px;padding:16px 18px;overflow-x:auto;font-size:14.5px;margin:0 0 1.3em}
@@ -253,7 +258,7 @@ header.gh{position:fixed;top:0;left:0;right:0;background:rgba(255,255,255,.96);b
 .news-row.nr-hidden{display:none}
 .news-more{background:none;border:none;box-shadow:none;padding:6px 10px;font-family:inherit;font-size:16.5px;font-weight:500;color:var(--teal-700);cursor:pointer}
 .news-more:hover{text-decoration:underline;text-underline-offset:4px}
-.news-row{display:flex;gap:22px;align-items:baseline;padding:18px 10px;border-bottom:1px solid var(--line);font-size:16px;color:var(--ink)}
+.news-row{display:flex;gap:22px;align-items:baseline;padding:16px 18px;margin-bottom:8px;background:#f6f9fa;border-radius:8px;font-size:16px;color:var(--ink)}
 .news-row time{flex:0 0 auto;color:var(--teal-500);font-weight:500;font-family:"Poppins","Noto Sans JP",sans-serif}
 .news-row:hover .t{color:var(--teal-700)}
 @media(max-width:640px){.news-row{flex-direction:column;gap:4px}}
@@ -263,7 +268,7 @@ header.gh{position:fixed;top:0;left:0;right:0;background:rgba(255,255,255,.96);b
 .chip-archive{background:var(--teal-700);color:#fff}
 .sem-info{background:var(--teal-050);border-radius:12px;padding:18px 22px;margin:0 0 26px;font-size:16px}
 .sem-section{margin-bottom:56px}
-.sem-section .sem-heading{font-size:23.5px;font-weight:500;padding-left:14px;border-left:5px solid var(--teal-500);margin-bottom:22px}
+.sem-section .sem-heading{font-size:23.5px;font-weight:700;color:var(--teal-900);margin-bottom:22px}
 .video-wrap{position:relative;padding-top:56.25%;background:#0b4e5b;border-radius:14px;overflow:hidden;box-shadow:0 14px 34px rgba(16,104,120,.16);margin:26px 0 36px}
 .video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .sem-apply{margin:30px 0 10px;text-align:center}
@@ -442,6 +447,23 @@ ${articles.length ? `    <div class="col-grid">\n${cards}\n    </div>` : '    <p
 // 記事テーマ別のCTAバナー（タイトルにPPWRを含む記事はPPWR資料、ISOを含む記事はISO資料、それ以外はEHS調査代行）
 // タイトルに「適合宣言書」を含むPPWR記事は、適合宣言書 作成ガイド（Wordテンプレート付き）の資料
 // バナー画像: assets/column_bnr_ppwr_doc.jpg ／ assets/column_bnr_ppwr.jpg ／ assets/column_bnr_iso14001.jpg ／ assets/column_bnr_ehs.jpg
+// EU規制の要点まとめ資料（EUDR・電池規則・機械規則・CSRD・CBAM・WEEE指令）は、タイトルの規制名で選ぶ。
+// EPRの解説記事（タイトルに「電池」「WEEE」を含む）は対象にしないため、「電池規則」「WEEE指令」のように規則名・指令名で判定する
+const EU_DOC_BANNERS = [
+  { re: /EUDR|森林破壊/, slug: 'eudr', img: 'column_bnr_eudr.jpg', alt: 'EUDR、12月30日に適用開始。いま確認すべきこと｜対象品目・役割ごとの義務・部門別チェックリストを1冊に｜無料で資料をダウンロード' },
+  // 2026年12月：電池規則の記事は、14ページの要点まとめから8ページのチェックリストにCTAを差し替え（元に戻すときは slug: 'eu-battery-regulation', img: 'column_bnr_battery.jpg'）
+  { re: /電池規則/, slug: 'eu-battery-checklist', replaces: 'eu-battery-regulation', img: 'column_bnr_battery_checklist.jpg', alt: 'EU電池規則、2027年2月施行。社内の対応に、もれはないか。｜役割・対象電池・部門別の確認項目をチェックリストに｜全8ページ・PDF｜無料でチェックリストをダウンロード' },
+  { re: /機械規則/, slug: 'eu-machinery-regulation', img: 'column_bnr_machinery.jpg', alt: 'EU機械規則、2027年1月に適用。いま確認すべきこと｜役割と製品の分類・期限一覧・部門別チェックリストを1冊に｜無料で資料をダウンロード' },
+  { re: /CSRD/, slug: 'csrd', img: 'column_bnr_csrd.jpg', alt: 'CSRD、対象が大きく変わった。いま確認すべきこと｜対象の判定・日本の親会社の報告・部門別チェックリストを1冊に｜無料で資料をダウンロード' },
+  { re: /CBAM|炭素国境/, slug: 'cbam', img: 'column_bnr_cbam.jpg', alt: 'CBAM、支払いは2027年から。いま確認すべきこと｜対象品・排出量データ・部門別チェックリストを1冊に｜無料で資料をダウンロード' },
+  { re: /WEEE指令/, slug: 'weee', img: 'column_bnr_weee.jpg', alt: 'WEEE指令、登録は国ごとに。いま確認すべきこと｜生産者の判定・主要4か国・部門別チェックリストを1冊に｜無料で資料をダウンロード' },
+];
+// 本文中の資料リンク（microCMSの本文に直接書かれたもの）も、replaces を持つ資料はバナーと同じ資料に差し替える
+function swapDocLinks(a, html) {
+  const eu = EU_DOC_BANNERS.find(d => d.replaces && d.re.test(a.title || ''));
+  if (!eu) return html;
+  return html.split(`/document/${eu.replaces}/`).join(`/document/${eu.slug}/`);
+}
 function ctaBanner(a) {
   if (/PPWR/i.test(a.title || '') && /適合宣言書/.test(a.title || '')) {
     return `<a class="cta-banner-img" href="../../document/ppwr-declaration-of-conformity/">
@@ -451,6 +473,12 @@ function ctaBanner(a) {
   if (/PPWR/i.test(a.title || '')) {
     return `<a class="cta-banner-img" href="../../document/ppwr/">
         <img src="../../assets/column_bnr_ppwr.jpg" alt="PPWR、施行済み。いま確認すべきこと｜役割ごとの義務・期限一覧・部門別チェックリストを1冊に｜無料で資料をダウンロード" loading="lazy" width="1080" height="300">
+      </a>`;
+  }
+  const eu = EU_DOC_BANNERS.find(d => d.re.test(a.title || ''));
+  if (eu) {
+    return `<a class="cta-banner-img" href="../../document/${eu.slug}/">
+        <img src="../../assets/${eu.img}" alt="${eu.alt}" loading="lazy" width="1080" height="300">
       </a>`;
   }
   if (/iso/i.test(a.title || '')) {
@@ -464,6 +492,33 @@ function ctaBanner(a) {
 }
 
 // 本文の中間（中央に最も近いh2見出しの直前、なければ中央付近の段落の直後）にバナーを挿入
+// 本文の図・写真（data/column-figures/{記事ID}.json）。microCMSの入稿データは変えずに、ビルド時に本文へ差し込む
+// 形式：[{ "after" または "before": 本文中で1回だけ現れる文字列, "src", "width", "height", "srcSp"?, "widthSp"?, "heightSp"?, "alt", "caption" }]
+function figureHtml(f) {
+  const img = `<img src="${esc(f.src)}" alt="${esc(f.alt || '')}" width="${f.width}" height="${f.height}" loading="lazy">`;
+  const pic = f.srcSp ? `<picture><source media="(max-width: 600px)" srcset="${esc(f.srcSp)}" width="${f.widthSp}" height="${f.heightSp}">${img}</picture>` : img;
+  return `<figure>${pic}${f.caption ? `<figcaption>${esc(f.caption)}</figcaption>` : ''}</figure>`;
+}
+// 表がスマホで画面からはみ出さないよう、横スクロールできる枠で囲む
+function wrapTables(html) {
+  return html.replace(/<table[\s>]/g, m => `<div class="table-wrap">${m}`).replace(/<\/table>/g, '</table></div>');
+}
+function insertFigures(a, html) {
+  const file = path.join(ROOT, 'data', 'column-figures', `${a.id}.json`);
+  if (!existsSync(file)) return html;
+  for (const f of JSON.parse(readFileSync(file, 'utf-8'))) {
+    const key = f.after ?? f.before;
+    const i = html.indexOf(key);
+    if (!key || i < 0 || html.indexOf(key, i + 1) >= 0) {
+      console.warn(`[build-columns] ${a.id}: 図の差し込み位置が見つからないか、1か所に決まらないためスキップ: ${String(key).slice(0, 40)}`);
+      continue;
+    }
+    const pos = f.after != null ? i + key.length : i;
+    html = html.slice(0, pos) + '\n' + figureHtml(f) + '\n' + html.slice(pos);
+  }
+  return html;
+}
+
 function insertMidBanner(html, banner) {
   if (!html || html.length < 1200) return html; // 短い記事には入れない
   const mid = html.length / 2;
@@ -521,7 +576,7 @@ function articlePage(a) {
     <article class="post">
       ${a.eyecatch?.url && !bodyOf(a).trimStart().startsWith('<img') ? `<div class="post-eyecatch"><img src="${esc(a.eyecatch.url)}?w=1280&fm=webp" alt=""></div>` : ''}
       <div class="article-body">
-${insertMidBanner(fixLinks(stripEmoji(bodyOf(a))), ctaBanner(a))}
+${wrapTables(insertFigures(a, insertMidBanner(swapDocLinks(a, fixLinks(stripEmoji(bodyOf(a)))), ctaBanner(a))))}
       </div>
       ${ctaBanner(a)}
       <a class="back-link" href="../">← コラム一覧へ戻る</a>
