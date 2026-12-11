@@ -44,7 +44,7 @@
     },
     {
       "source": "/seminar/20250213/",
-      "destination": "/seminar/",
+      "destination": "/seminar/20250213_cp/",
       "permanent": true
     },
     {
@@ -95,6 +95,16 @@
     {
       "source": "/document/7u0e4Uml/:path*/",
       "destination": "/document/",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "/#contact",
+      "permanent": true
+    },
+    {
+      "source": "/contact/",
+      "destination": "/#contact",
       "permanent": true
     },
     {
