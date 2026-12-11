@@ -35,20 +35,58 @@ const catOf = a => {
   return typeof c === 'object' ? (c.name || '') : String(c);
 };
 // 本文: ブログテンプレートは content、独自スキーマは body
-const bodyOf = a => a.body || a.content || '';
+// 官報（kanpo.go.jp）の号ごとのページは、発行から90日で無料公開が終わりリンク切れになる。
+// 90日を過ぎたリンクは外して、号の日付を文字で残す
+const KANPO_FREE_DAYS = 90;
+const expireKanpo = html => String(html ?? '').replace(/<a [^>]*href="https?:\/\/www\.kanpo\.go\.jp\/(\d{4})(\d{2})(\d{2})\/[^"]*"[^>]*>[\s\S]*?<\/a>/g, (all, y, m, d) => {
+  const issued = Date.UTC(+y, +m - 1, +d);
+  if (Date.now() - issued < KANPO_FREE_DAYS * 864e5) return all;
+  return `（官報 ${+y}年${+m}月${+d}日号。インターネット版の無料公開は終了）`;
+});
+const bodyOf = a => expireKanpo(a.body || a.content || '');
 // 絵文字はサイト上に表示しない方針（入稿データに含まれていてもビルド時に除去）
 const EMOJI_RE = /[\u{1F000}-\u{1FAFF}\u{1F1E6}-\u{1F1FF}\u{2600}-\u{27BF}\u{2B50}\u{2B55}\u{FE0F}\u{203C}\u{2049}]/gu;
 const stripEmoji = s => String(s ?? '').replace(EMOJI_RE, '').replace(/(<p>|<li>|<h[1-6][^>]*>)[ \t]+/g, '$1');
 // 概要: descriptionフィールドがなければ本文から自動生成
+// 検索結果で切れない長さ（全角120字前後）にそろえる
+const shortDesc = d => { const t = String(d ?? '').replace(/\s+/g, ' ').trim(); return t.length > 120 ? t.slice(0, 119) + '…' : t; };
 const descOf = a => {
-  if (a.description) return stripEmoji(a.description);
+  if (a.description) return shortDesc(stripEmoji(a.description));
   const text = stripEmoji(bodyOf(a)).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
   return text.length > 90 ? text.slice(0, 90) + '…' : text;
 };
 
+// microCMSの画像だけサイズ指定を付ける（サイト内の /assets/ の画像はパラメータが効かないため付けない）
+const isLocalImg = u => String(u || '').startsWith('/');
+const imgParams = (u, q) => isLocalImg(u) ? u : `${u}?${q}`;
+// SNS共有用の画像（og:image）: eyecatch > 共通画像
+const DEFAULT_OG = { url: `${ORIGIN}/assets/og-default.jpg`, width: 1200, height: 630 };
+const ogImageOf = a => {
+  const u = a.eyecatch?.url;
+  if (!u) return DEFAULT_OG;
+  if (isLocalImg(u)) return { url: ORIGIN + u, width: a.eyecatch.width || 1280, height: a.eyecatch.height || 720 };
+  return { url: `${u}?w=1200&h=630&fit=crop&fm=jpg`, width: 1200, height: 630 };
+};
+// 構造化データ（JSON-LD）。</script> で閉じられないよう < をエスケープ
+const jsonLd = obj => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, '\\u003c')}</script>`;
+const ORG_LD = { '@type': 'Organization', name: 'エイトス株式会社', url: `${ORIGIN}/`, logo: `${ORIGIN}/icon-192.png` };
+const breadcrumbLd = items => ({
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: items.map(([name, p], i) => ({ '@type': 'ListItem', position: i + 1, name, ...(p ? { item: ORIGIN + p } : {}) })),
+});
+const articleLd = (a, p, type = 'Article') => ({
+  '@context': 'https://schema.org', '@type': type,
+  headline: stripEmoji(a.title).slice(0, 110),
+  datePublished: dateOf(a),
+  dateModified: a.revisedAt || a.updatedAt || dateOf(a),
+  image: [ogImageOf(a).url],
+  author: ORG_LD, publisher: ORG_LD,
+  mainEntityOfPage: ORIGIN + p,
+});
+
 // 一覧サムネイル: eyecatch > 本文先頭の画像
 const thumbOf = a => {
-  if (a.eyecatch?.url) return a.eyecatch.url + '?w=640&fm=webp';
+  if (a.eyecatch?.url) return imgParams(a.eyecatch.url, 'w=640&fm=webp');
   const m = bodyOf(a).match(/<img[^>]+src="([^"]+)"/);
   return m ? m[1] : null;
 };
@@ -272,7 +310,7 @@ footer .copy{font-size:12.5px;color:rgba(255,255,255,.55);text-align:center;marg
 const MARK = `<svg width="28" height="28" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8 a42 42 0 1 0 29.7 12.3 l-12.7 12.7 a24 24 0 1 1 -17 -7 z" fill="#106878"/></svg>`;
 
 // depth: サイトルートまでの相対パス（一覧=1階層, 記事=2階層）
-function chrome(depth, bodyHtml, { title, description, canonicalPath, ogType = 'website' }) {
+function chrome(depth, bodyHtml, { title, description, canonicalPath, ogType = 'website', ogImage = DEFAULT_OG, ld = [] }) {
   const rel = '../'.repeat(depth);
   return `<!DOCTYPE html>
 <html lang="ja">
@@ -301,6 +339,12 @@ function chrome(depth, bodyHtml, { title, description, canonicalPath, ogType = '
 <meta property="og:type" content="${ogType}">
 <link rel="canonical" href="${ORIGIN}${canonicalPath}">
 <meta property="og:url" content="${ORIGIN}${canonicalPath}">
+<meta property="og:image" content="${esc(ogImage.url)}">
+<meta property="og:image:width" content="${ogImage.width}">
+<meta property="og:image:height" content="${ogImage.height}">
+<meta property="og:site_name" content="エイトス株式会社">
+<meta name="twitter:card" content="summary_large_image">
+${ld.map(jsonLd).join('\n')}
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
@@ -558,7 +602,7 @@ function articlePage(a) {
 <main class="section">
   <div class="container">
     <article class="post">
-      ${a.eyecatch?.url && !bodyOf(a).trimStart().startsWith('<img') ? `<div class="post-eyecatch"><img src="${esc(a.eyecatch.url)}?w=1280&fm=webp" alt=""></div>` : ''}
+      ${a.eyecatch?.url && !bodyOf(a).trimStart().startsWith('<img') ? `<div class="post-eyecatch"><img src="${esc(imgParams(a.eyecatch.url, 'w=1280&fm=webp'))}" alt=""></div>` : ''}
       <div class="article-body">
 ${wrapTables(insertFigures(a, insertMidBanner(swapDocLinks(a, stripEmoji(bodyOf(a))), ctaBanner(a))))}
       </div>
@@ -574,6 +618,8 @@ ${CTA_TRACKING}`;
     description: descOf(a) || `${a.title}｜エイトス株式会社のコラム`,
     canonicalPath: `/column/${a.id}/`,
     ogType: 'article',
+    ogImage: ogImageOf(a),
+    ld: [articleLd(a, `/column/${a.id}/`), breadcrumbLd([['HOME', '/'], ['コラム', '/column/'], [stripEmoji(a.title)]])],
   });
 }
 
@@ -634,6 +680,7 @@ ${stripEmoji(bodyOf(n))}
     description: descOf(n) || `${n.title}｜エイトス株式会社のお知らせ`,
     canonicalPath: `/news/${n.id}/`,
     ogType: 'article',
+    ld: [articleLd(n, `/news/${n.id}/`, 'NewsArticle'), breadcrumbLd([['HOME', '/'], ['ニュース', '/news/'], [stripEmoji(n.title)]])],
   });
 }
 
@@ -756,9 +803,10 @@ ${stripEmoji(bodyOf(s))}
 </main>`;
   return chrome(2, body, {
     title: `${s.title} - セミナー｜エイトス株式会社`,
-    description: s.description || `${s.title}｜エイトス株式会社のセミナー`,
+    description: shortDesc(s.description) || `${s.title}｜エイトス株式会社のセミナー`,
     canonicalPath: `/seminar/${s.id}/`,
     ogType: 'article',
+    ld: [breadcrumbLd([['HOME', '/'], ['セミナー', '/seminar/'], [stripEmoji(s.title)]])],
   });
 }
 
@@ -780,6 +828,11 @@ async function injectTopNews(items) {
 }
 
 // ---- main ----
+// sitemapの更新日（ページのパス → YYYY-MM-DD）。ビルドしたページの実際の更新日を入れる
+const LASTMOD = new Map();
+const ymd = d => { const t = new Date(d); return isNaN(t) ? null : t.toISOString().slice(0, 10); };
+const modOf = a => ymd(a.revisedAt || a.updatedAt || dateOf(a));
+const setListMod = (p, items) => { const ds = items.map(modOf).filter(Boolean).sort(); if (ds.length) LASTMOD.set(p, ds[ds.length - 1]); };
 let articles;
 if (USE_SAMPLE) {
   articles = SAMPLE;
@@ -814,7 +867,9 @@ try {
 await rm(path.join(ROOT, 'column'), { recursive: true, force: true });
 await mkdir(path.join(ROOT, 'column'), { recursive: true });
 await writeFile(path.join(ROOT, 'column', 'index.html'), listPage(articles));
+setListMod('/column/', articles);
 for (const a of articles) {
+  LASTMOD.set(`/column/${a.id}/`, modOf(a));
   const dir = path.join(ROOT, 'column', a.id);
   await mkdir(dir, { recursive: true });
   await writeFile(path.join(dir, 'index.html'), articlePage(a));
@@ -831,7 +886,9 @@ if (!USE_SAMPLE && API_KEY) {
     await rm(path.join(ROOT, 'news'), { recursive: true, force: true });
     await mkdir(path.join(ROOT, 'news'), { recursive: true });
     await writeFile(path.join(ROOT, 'news', 'index.html'), newsListPage(allNews));
+    setListMod('/news/', allNews);
     for (const n of allNews) {
+      LASTMOD.set(`/news/${n.id}/`, modOf(n));
       const dir = path.join(ROOT, 'news', n.id);
       await mkdir(dir, { recursive: true });
       await writeFile(path.join(dir, 'index.html'), newsPage(n));
@@ -871,7 +928,9 @@ if (!USE_SAMPLE && API_KEY) {
       await rm(path.join(semRoot, entry.name), { recursive: true, force: true });
     }
     await writeFile(path.join(semRoot, 'index.html'), seminarListPage(seminars));
+    setListMod('/seminar/', seminars);
     for (const s of seminars) {
+      LASTMOD.set(`/seminar/${s.id}/`, modOf(s));
       const dir = path.join(semRoot, s.id);
       await mkdir(dir, { recursive: true });
       await writeFile(path.join(dir, 'index.html'), seminarPage(s));
@@ -903,9 +962,17 @@ try {
   pages.push('/');
   await walk(ROOT, '');
   pages.sort();
-  const today = new Date().toISOString().slice(0, 10);
+  // CMS以外のページは、gitの履歴が全部ある環境でだけ最終コミット日を使う（浅いcloneでは日付が正しくないため省略）
+  const { execFileSync } = await import('node:child_process');
+  let fullGit = false;
+  try { fullGit = execFileSync('git', ['rev-parse', '--is-shallow-repository'], { cwd: ROOT }).toString().trim() === 'false'; } catch {}
+  for (const p of pages) {
+    if (LASTMOD.has(p) || !fullGit) continue;
+    const file = p === '/' ? 'index.html' : `${p.slice(1)}index.html`;
+    try { const d = execFileSync('git', ['log', '-1', '--format=%cs', '--', file], { cwd: ROOT }).toString().trim(); if (d) LASTMOD.set(p, d); } catch {}
+  }
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-    pages.map(p => `  <url><loc>${ORIGIN}${p}</loc><lastmod>${today}</lastmod></url>`).join('\n') +
+    pages.map(p => `  <url><loc>${ORIGIN}${p}</loc>${LASTMOD.get(p) ? `<lastmod>${LASTMOD.get(p)}</lastmod>` : ''}</url>`).join('\n') +
     `\n</urlset>\n`;
   await writeFile(path.join(ROOT, 'sitemap.xml'), xml);
   console.log(`[build-columns] sitemap.xml: ${pages.length} URL`);
