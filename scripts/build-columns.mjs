@@ -389,7 +389,7 @@ ${ld.map(jsonLd).join('\n')}
           </div></div>
         </div>
         <a href="${rel}seminar/">セミナー</a>
-        <a href="${rel}column/">コラム</a>
+        <a href="${rel}column/">法規制の記事</a>
         <a href="${rel}news/">ニュース</a>
         <a href="${rel}resources/">お役立ち資料</a>
         <a href="${rel}#company">会社概要</a>
@@ -425,7 +425,7 @@ ${bodyHtml}
       <nav class="footer-col">
         <p class="footer-head">コンテンツ</p>
         <a href="${rel}seminar/">セミナー</a>
-        <a href="${rel}column/">コラム</a>
+        <a href="${rel}column/">法規制の記事</a>
         <a href="${rel}news/">ニュース</a>
         <a href="${rel}document/">資料ダウンロード</a>
         <a href="${rel}resources/">お役立ち資料</a>
