@@ -1,0 +1,24 @@
+[
+ {
+  "after": "「EU適合宣言書（EU Declaration of Conformity）」に変わります。</p>",
+  "src": "/assets/column/eu-machinery-declaration-of-conformity/old-new.jpg",
+  "width": 1280,
+  "height": 902,
+  "srcSp": "/assets/column/eu-machinery-declaration-of-conformity/old-new-sp.jpg",
+  "widthSp": 720,
+  "heightSp": 1504,
+  "alt": "EC適合宣言書（機械指令の附属書II 1.A）とEU適合宣言書（機械規則の附属書V パートA）の項目の比較。新しい様式では、技術ファイルの編集者の項目がなくなり、3番 常設の昇降機械の設置場所、4番 製造者の単独責任で発行する旨、9番 内部生産管理（モジュールA）が新しく加わる。機械の識別は1番と5番の2か所に分かれ、規格は発行日と適用した範囲まで書き、認証機関の手続きはモジュール名で書く。",
+  "caption": "図1　EC適合宣言書からEU適合宣言書へ"
+ },
+ {
+  "after": "アクセスできるようにしておく必要があります（第10条）。</p>",
+  "src": "/assets/column/eu-machinery-declaration-of-conformity/provide.jpg",
+  "width": 1280,
+  "height": 511,
+  "srcSp": "/assets/column/eu-machinery-declaration-of-conformity/provide-sp.jpg",
+  "widthSp": 720,
+  "heightSp": 775,
+  "alt": "宣言書の提供方法は2通り。A 機械に添えて出荷する（販売する加盟国が求める言語に翻訳しておく）。B 取扱説明書にURLかQRコードを載せ、機械の想定寿命の間、かつ市場に出してから10年以上アクセスできるようにする。宣言書を電子形式のみとする改正（Omnibus IV）は、2026年12月時点で官報に未掲載。",
+  "caption": "図2　宣言書の提供方法（第10条）"
+ }
+]

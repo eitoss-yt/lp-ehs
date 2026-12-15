@@ -494,6 +494,10 @@ ${articles.length ? `    <div class="col-grid">\n${cards}\n    </div>` : '    <p
 // EU規制の要点まとめ資料（EUDR・電池規則・機械規則・CSRD・CBAM・WEEE指令）は、タイトルの規制名で選ぶ。
 // EPRの解説記事（タイトルに「電池」「WEEE」を含む）は対象にしないため、「電池規則」「WEEE指令」のように規則名・指令名で判定する
 const EU_DOC_BANNERS = [
+  // 2026年12月：適合宣言書の記入例（BPA・電池・機械）。規制名だけで判定する下の行より先に置く
+  { re: /BPA|ビスフェノール/, slug: 'eu-bpa-declaration-example', img: 'column_bnr_bpa_doc.jpg', alt: 'BPAを使っていなくても、宣言書は必要です。｜必須6項目の解説と日英の記入例を1冊に｜全8ページ・PDF｜無料で記入例をダウンロード' },
+  { re: /電池規則.*適合宣言書/, slug: 'eu-battery-declaration-example', img: 'column_bnr_battery_doc.jpg', alt: 'EU電池規則の適合宣言書、型式・規格・署名欄は大丈夫？｜日英の記入例と電池パスポートの入力準備を1冊に｜全8ページ・PDF｜無料で記入例をダウンロード' },
+  { re: /機械規則.*適合宣言書/, slug: 'eu-machinery-declaration-update', img: 'column_bnr_machinery_doc.jpg', alt: 'EU機械規則、2027年1月に適用。宣言書は直しましたか。｜新旧対照表・修正ポイント・日英の記入例を1冊に｜全8ページ・PDF｜無料で更新ガイドをダウンロード' },
   { re: /EUDR|森林破壊/, slug: 'eudr', img: 'column_bnr_eudr.jpg', alt: 'EUDR、12月30日に適用開始。いま確認すべきこと｜対象品目・役割ごとの義務・部門別チェックリストを1冊に｜無料で資料をダウンロード' },
   // 2026年12月：電池規則の記事は、14ページの要点まとめから8ページのチェックリストにCTAを差し替え（元に戻すときは slug: 'eu-battery-regulation', img: 'column_bnr_battery.jpg'）
   { re: /電池規則/, slug: 'eu-battery-checklist', replaces: 'eu-battery-regulation', img: 'column_bnr_battery_checklist.jpg', alt: 'EU電池規則、2027年2月施行。社内の対応に、もれはないか。｜役割・対象電池・部門別の確認項目をチェックリストに｜全8ページ・PDF｜無料でチェックリストをダウンロード' },
