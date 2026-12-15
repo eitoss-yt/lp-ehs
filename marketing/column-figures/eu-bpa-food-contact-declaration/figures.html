@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<!-- コラム「食品接触材のBPA規制とは」の本文に入れる図。node marketing/column-figures/render.mjs <記事ID> で assets/column/<記事ID>/ にJPGを書き出す -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../base.css">
+<style>
+.sub,.card p,.memo,.cell,.it{word-break:auto-phrase}
+.memo{margin-top:22px;font-size:19px;color:var(--gray);line-height:1.6}
+.chain{display:flex;align-items:stretch;gap:0}
+.chain .st{flex:1;background:var(--t05);border-radius:16px;padding:18px 12px;text-align:center}
+.chain .st h4{font-size:22px;color:var(--t9);margin-bottom:6px}
+.chain .st p{font-size:17px;color:var(--gray);line-height:1.5}
+.chain .st.rt{background:#f2f2f2}
+.chain .ar{width:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.chain .ar b{display:block;width:0;height:0;border-top:14px solid transparent;border-bottom:14px solid transparent;border-left:20px solid var(--t3)}
+.chain .ar span{font-size:15px;font-weight:700;color:#fff;background:var(--t7);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.chain .ar span.no{background:#d9d9d9;color:#505050}
+.band{margin-top:22px;background:var(--accbg);border-radius:14px;padding:16px 22px;font-size:21px;color:#8a5200;font-weight:700;text-align:center}
+.g{display:grid;gap:16px}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:1fr 1fr}
+.it{background:var(--t05);border-radius:16px;padding:20px 22px}
+.it .n{display:inline-flex;width:40px;height:40px;border-radius:20px;background:var(--t9);color:#fff;font-weight:700;font-size:20px;align-items:center;justify-content:center;font-family:Poppins,sans-serif}
+.it h4{font-size:23px;color:var(--t9);margin:10px 0 6px}
+.it p{font-size:18px;color:var(--gray);line-height:1.55}
+.it.hl{background:var(--accbg)}.it.hl .n{background:var(--acc)}
+.tbl{display:flex;flex-direction:column;gap:8px}
+.tr{display:grid;gap:8px}
+.cell{border-radius:12px;padding:16px 18px;font-size:19px;line-height:1.5;background:var(--t05)}
+.cell.h{background:var(--t9);color:#fff;font-weight:700;font-size:19px}
+.cell.k{background:var(--t7);color:#fff;font-weight:700}
+.cell.a{background:var(--accbg);color:#8a5200;font-weight:700}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.doc{background:var(--t05);border-radius:20px;padding:24px 24px 26px}
+.doc.new{background:#e2f0f2}
+.doc h3{font-size:26px;color:var(--t9);text-align:center}
+.doc .en{font-family:Poppins,sans-serif;font-size:16px;color:var(--t5);text-align:center;margin:2px 0 16px}
+.doc ol{list-style:none;display:flex;flex-direction:column;gap:8px}
+.doc li{background:#fff;border-radius:10px;padding:10px 14px;font-size:18px;line-height:1.45}
+.doc li.add{background:var(--accbg);color:#8a5200;font-weight:700}
+.doc li.del{background:#f0f0f0;color:#808080;text-decoration:line-through}
+.legend{display:flex;gap:14px;margin-top:18px;font-size:18px;color:var(--gray);align-items:center;flex-wrap:wrap}
+.legend span{border-radius:8px;padding:4px 12px}
+.sp .chain{flex-direction:column}
+.sp .chain .ar{width:auto;flex-direction:row;padding:8px 0}
+.sp .chain .ar b{border-left:14px solid transparent;border-right:14px solid transparent;border-top:20px solid var(--t3);border-bottom:0}
+.sp .chain .st h4{font-size:26px}.sp .chain .st p{font-size:21px}
+.sp .chain .ar span{font-size:19px}
+.sp .g3,.sp .g2,.sp .cols{grid-template-columns:1fr}
+.sp .it h4{font-size:26px}.sp .it p{font-size:21px}
+.sp .cell{font-size:21px}
+.sp .doc li{font-size:21px}
+.sp .band,.sp .memo{font-size:22px}
+</style></head><body>
+
+<section class="fig" id="fig-supply-chain">
+  <div class="ttl">適合宣言書が必要な販売段階</div>
+  <div class="sub">食品にまだ触れていない材料・製品を、小売以外の段階で販売するときに書面で添える（第8条）</div>
+  <div class="chain">
+    <div class="st"><h4>原料メーカー</h4><p>樹脂・塗料・接着剤・インキ・ビスフェノール類</p></div>
+    <div class="ar"><b></b><span>宣言書</span></div>
+    <div class="st"><h4>中間材料メーカー</h4><p>フィルム・シート・部材</p></div>
+    <div class="ar"><b></b><span>宣言書</span></div>
+    <div class="st"><h4>最終製品メーカー</h4><p>容器・キャップ・機器の部品</p></div>
+    <div class="ar"><b></b><span>宣言書</span></div>
+    <div class="st"><h4>食品メーカー</h4><p>充填・密封</p></div>
+    <div class="ar"><b></b><span class="no">添付不要</span></div>
+    <div class="st rt"><h4>小売</h4><p>消費者への販売</p></div>
+  </div>
+  <div class="band">BPAを使っていない材料・製品でも、対象の7区分に入れば宣言書が必要</div>
+  <div class="memo">宣言の根拠となる文書（分析結果、原料メーカーの宣言書など）も用意し、当局から求められたらすぐ提出できるようにする</div>
+</section>
+
+<section class="fig" id="fig-six-items">
+  <div class="ttl">宣言書の必須6項目（附属書III）</div>
+  <div class="sub">項目ごとに、書く内容と記入のポイントを押さえる</div>
+  <div class="g g3">
+    <div class="it"><span class="n">1</span><h4>発行者</h4><p>名称・住所・連絡先。部署名と照会先のメールまで</p></div>
+    <div class="it"><span class="n">2</span><h4>製造者・輸入者</h4><p>発行者と同じ場合も、その旨を書く</p></div>
+    <div class="it"><span class="n">3</span><h4>対象の特定</h4><p>品番・グレード名で、どの製品の宣言かを一つに特定</p></div>
+    <div class="it"><span class="n">4</span><h4>宣言日</h4><p>配合・原料・工程を変えたら、新しい日付で作り直す</p></div>
+    <div class="it hl"><span class="n">5</span><h4>ビスフェノール類</h4><p>使った物質の一覧。使っていない場合も、そのことを明記</p></div>
+    <div class="it"><span class="n">6</span><h4>適合の表明</h4><p>本規則と、規則 (EC) No 1935/2004 の第3・15・17条への適合</p></div>
+  </div>
+</section>
+</body></html>
