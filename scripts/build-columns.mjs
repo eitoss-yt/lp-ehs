@@ -495,6 +495,7 @@ ${articles.length ? `    <div class="col-grid">\n${cards}\n    </div>` : '    <p
 // EPRの解説記事（タイトルに「電池」「WEEE」を含む）は対象にしないため、「電池規則」「WEEE指令」のように規則名・指令名で判定する
 const EU_DOC_BANNERS = [
   // 2026年12月：適合宣言書の記入例（BPA・電池・機械）。規制名だけで判定する下の行より先に置く
+  { re: /再生プラスチック.*適合宣言書|2026\/2376/, slug: 'eu-recycled-plastic-declaration-example', img: 'column_bnr_rplastic_doc.jpg', alt: '再生プラスチックの宣言書はP・A・B・Cの4種類に。｜4つの宣言の書き分けと日英の記入例を1冊に｜全8ページ・PDF｜無料で記入例をダウンロード' },
   { re: /BPA|ビスフェノール/, slug: 'eu-bpa-declaration-example', img: 'column_bnr_bpa_doc.jpg', alt: 'BPAを使っていなくても、宣言書は必要です。｜必須6項目の解説と日英の記入例を1冊に｜全8ページ・PDF｜無料で記入例をダウンロード' },
   { re: /電池規則.*適合宣言書/, slug: 'eu-battery-declaration-example', img: 'column_bnr_battery_doc.jpg', alt: 'EU電池規則の適合宣言書、型式・規格・署名欄は大丈夫？｜日英の記入例と電池パスポートの入力準備を1冊に｜全8ページ・PDF｜無料で記入例をダウンロード' },
   { re: /機械規則.*適合宣言書/, slug: 'eu-machinery-declaration-update', img: 'column_bnr_machinery_doc.jpg', alt: 'EU機械規則、2027年1月に適用。宣言書は直しましたか。｜新旧対照表・修正ポイント・日英の記入例を1冊に｜全8ページ・PDF｜無料で更新ガイドをダウンロード' },
