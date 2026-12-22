@@ -160,6 +160,7 @@ EU規制ページと資料の比較
 新しいものを上に追記する。
 
 - 2026-12-21 PR #165 をマージし、EU再生プラスチック規則の適合宣言書の記入例（資料DL /document/eu-recycled-plastic-declaration-example/、コラム /column/eu-recycled-plastic-food-contact-declaration/）を公開。表紙は食品容器の写真（Figma生成）入りに変更。本番でページ・PDF・カード・sitemapを確認、Notion「DL資料」に追加。残り：テスト送信、Search Consoleのインデックス登録（Web/LP・HubSpot clone）
+- 2026-12-22 BPA規制のMeta広告を下書きで入稿（Cayzen AI／キャンペーン Cayzen-AI_001）。PPWRの「Cayzen-PPWR-DoC_006_LP_Lead」を複製し、1枚バナー（Cayzen-BPA-DoC_001_LP_Lead_Single：パターンA・C）とカルーセル（Cayzen-BPA-DoC_002_LP_Lead_Carousel：6枚）の広告セットに分けてABテスト。リンク先は /document/eu-bpa-declaration-example/、UTMは utm_source=meta&utm_medium=paid_social&utm_campaign=202701_bpa_doc（utm_content は single_a／single_c／carousel）。日予算は各1万円、掲載期間は2027年1月20日〜2月19日（終了日は仮）。残り：予算と終了日の確定、公開（Adplanners）
 - 2026-12-19 PR #166 をマージ（BPA規制の記入例の表紙差し替え：配布PDFの1ページ目、資料DLページのサムネイル、コラムのアイキャッチと記事内バナー）。Meta広告用のBPAバナー3パターンの「資料をダウンロード」ボタンをオレンジのグラデーションに変更（Web/LP・Adplanners）
 - 2026-12-18 BPA規制の記入例WPの表紙を、写真入りの新デザイン（グラデーションと円の図形、食品接触材の写真。再生プラスチック規則の表紙と同じ配色）に差し替え。配布PDF（1ページ目のみ）、資料DLページのサムネイル、コラムのアイキャッチと記事内バナーを更新（PR #166、未マージ）。Meta広告用のBPAバナー3パターン（参考の解説資料DL広告のテイスト）にも新しい表紙を反映。残り：PR #166 のマージ、広告の主役パターンの決定とサイズ展開・広告文、2027年1月20日の配信開始（Web/LP・Adplanners）
 - 2026-12-17 HubSpot：フォーム「資料DL_EU再生プラスチック規則適合宣言書記入例」（0258559b-406f-40fa-90fb-44c5ff16fb77、BPA記入例を複製、送信後はお礼ページへ）、お礼メール「お礼メール_資料送付_EU再生プラスチック規則適合宣言書記入例」（公開済み、ボタンは /assets/dl/EU_RecycledPlastic_DoC_example_eitoss.pdf）、シンプルワークフロー「資料送付_EU再生プラスチック規則適合宣言書記入例」（オン）を作成。PR #165 にフォームIDを設定し、プレビューのビルド成功。残り：内容確認とマージ、テスト送信（HubSpot clone・Web/LP）
