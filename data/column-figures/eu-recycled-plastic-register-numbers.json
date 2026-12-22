@@ -20,5 +20,13 @@
   "heightSp": 847,
   "alt": "番号は宣言A、B、Cへ引き継がれる。宣言A（リサイクル事業者）にはRON・RIN・RFN、根拠としてRAN・RSN・NTN、宣言B（加工事業者）には元の宣言AのRINとバッチ番号、宣言C（最終段階）には部品ごとの由来としてRINを書く。受け取った宣言A・Bは根拠文書として保管する。",
   "caption": "図2　番号は宣言A→B→Cへ引き継がれる"
+ },
+ {
+  "before": "<h2>リサイクル工程が認められる流れ</h2>",
+  "src": "/assets/column/eu-recycled-plastic-register-numbers/photo.jpg",
+  "width": 1280,
+  "height": 800,
+  "alt": "リサイクル施設の品質管理室。ステンレスのトレーに透明な再生PETペレットが入り、奥に押出機と脱汚染の装置がある。",
+  "caption": "脱汚染施設にはRIN、承認されたリサイクル工程にはRANが付く（写真はイメージ）"
  }
 ]
