@@ -38,6 +38,16 @@
   ],
   "redirects": [
     {
+      "source": "/cayzen/euregulation",
+      "destination": "/cayzen/overseasregulation/#eu",
+      "permanent": true
+    },
+    {
+      "source": "/cayzen/euregulation/:path*",
+      "destination": "/cayzen/overseasregulation/#eu",
+      "permanent": true
+    },
+    {
       "source": "/seminar/20250213/:path*",
       "destination": "/seminar/",
       "permanent": true
