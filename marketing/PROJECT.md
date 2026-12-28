@@ -159,6 +159,7 @@ EU規制ページと資料の比較
 
 新しいものを上に追記する。
 
+- 2026-12-28 PR #168・#170 をマージし本番反映。海外法規制LPに「EU」セクション（#eu）を表示、/cayzen/euregulation と /cayzen/euregulation/ が #eu へ転送されることを本番で確認（#170 は末尾スラッシュありの転送漏れの修正）。残り：Search Consoleで旧URLの扱いを確認（Web/LP）
 - 2026-12-28 PR #169 をマージし、「リスクアセスメント対象物の追加 対応ガイド」（資料DL /document/ra-substances-2027/、本編18ページと別冊「過去の追加分リスト」40ページ）を公開。物質名・CAS番号・裾切値は、厚生労働省の一覧（2026年6月5日更新）と照合。HubSpot：フォーム「資料DL_リスクアセスメント対象物追加ガイド」（0c3b50f5-1d5d-4563-9086-9593e4529d98）、お礼メール「お礼メール_資料送付_リスクアセスメント対象物追加ガイド」、シンプルワークフロー「資料送付_リスクアセスメント対象物追加ガイド」（オン）。残り：テスト送信、Search Consoleのインデックス登録、コラム・メール配信・広告（Web/LP・HubSpot clone）
 - 2026-12-28 EU規制ページを海外法規制LPに統合（PR作成）。EUの年表と「主な規制と確認のポイント」の表を /cayzen/overseasregulation/ の「EU」セクション（#eu）に移し、/cayzen/euregulation/ は #eu へ恒久リダイレクト（vercel.json）。旧ページのファイルとsitemapの行を削除。残り：マージ後に本番で転送と表示を確認、Search Consoleで旧URLの扱いを確認（Web/LP）
 - 2026-12-21 PR #165 をマージし、EU再生プラスチック規則の適合宣言書の記入例（資料DL /document/eu-recycled-plastic-declaration-example/、コラム /column/eu-recycled-plastic-food-contact-declaration/）を公開。表紙は食品容器の写真（Figma生成）入りに変更。本番でページ・PDF・カード・sitemapを確認、Notion「DL資料」に追加。残り：テスト送信、Search Consoleのインデックス登録（Web/LP・HubSpot clone）
