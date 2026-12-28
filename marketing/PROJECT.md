@@ -159,7 +159,7 @@ EU規制ページと資料の比較
 
 新しいものを上に追記する。
 
-- 2026-12-28 新サービス「Cayzen EHS Research｜労働安全リスクアセスメント」のページ /cayzen/riskassessment/ と、資料DL /document/risk-assessment/（サービス説明・管理システム概要・サンプル報告書の3点）を作成。全ページのメニューとフッター、TOPのサービス一覧、お礼ページ、サイトマップに追加。残り：サンプル報告書（公開版）の確認と配置、HubSpotフォームID、マージ（Web/LP）
+- 2026-12-28 新サービス「Cayzen EHS Research｜労働安全リスクアセスメント」のページ /cayzen/riskassessment/ と、資料DL /document/risk-assessment/（サービス説明・管理システム概要・サンプル報告書の3点）を作成。全ページのメニューとフッター、TOPのサービス一覧、お礼ページ、サイトマップに追加。HubSpot：フォーム「資料DL_労働安全リスクアセスメント」（93bea052-dc6b-4ab2-84e2-1580d1c5008e）、お礼メール「お礼メール_資料送付_労働安全リスクアセスメント」、シンプルワークフロー「資料送付_労働安全リスクアセスメント」。PR #172（Web/LP）
 - 2026-12-28 リスクアセスメント対象物のコラム5本（ピラー1本＋周辺4本）を公開（PR #171 をマージ。https://github.com/eitoss-yt/lp-ehs/pull/171 ）。本番の表示とサイトマップを確認し、Search Consoleで5本のインデックス登録をリクエスト済み。ピラーは /column/ra-target-substances-2027/、周辺は sds-label-cutoff-value・chemical-substances-manager・chemical-risk-assessment-steps・sds-update-obligation。CTAは /document/ra-substances-2027/ に統一。残り：インデックス登録の反映を確認（Web/LP）
 - 2026-12-28 PR #168・#170 をマージし本番反映。海外法規制LPに「EU」セクション（#eu）を表示、/cayzen/euregulation と /cayzen/euregulation/ が #eu へ転送されることを本番で確認（#170 は末尾スラッシュありの転送漏れの修正）。残り：Search Consoleで旧URLの扱いを確認（Web/LP）
 - 2026-12-28 PR #169 をマージし、「リスクアセスメント対象物の追加 対応ガイド」（資料DL /document/ra-substances-2027/、本編18ページと別冊「過去の追加分リスト」40ページ）を公開。物質名・CAS番号・裾切値は、厚生労働省の一覧（2026年6月5日更新）と照合。HubSpot：フォーム「資料DL_リスクアセスメント対象物追加ガイド」（0c3b50f5-1d5d-4563-9086-9593e4529d98）、お礼メール「お礼メール_資料送付_リスクアセスメント対象物追加ガイド」、シンプルワークフロー「資料送付_リスクアセスメント対象物追加ガイド」（オン）。テスト送信でお礼ページ・お礼メール・社内通知を確認済み。Search Consoleでインデックス登録をリクエスト済み。残り：コラム・メール配信・広告（Web/LP・HubSpot clone）
