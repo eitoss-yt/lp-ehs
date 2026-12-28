@@ -163,13 +163,21 @@ footer .copy{font-size:12.5px;color:rgba(255,255,255,.55);text-align:center;marg
 .book-info li svg{flex:0 0 auto;width:18px;height:18px;margin-top:3px;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .meta{display:flex;flex-wrap:wrap;gap:8px}
 .meta span{background:#fff;color:#1f6fbf;font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px}
-.cal{display:flex;flex-direction:column;padding:16px 16px 18px;background:#f7fafc}
-.cal iframe{display:block;width:100%;height:720px;border:0;border-radius:12px;background:#fff}
-.cal-alt{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;font-size:13.5px;color:var(--gray)}
-.cal-alt a{flex:0 0 auto;background:linear-gradient(90deg,#54a4ec,#2e7fd6);color:#fff;font-weight:700;font-size:14px;padding:9px 18px;border-radius:8px}
+.cal{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 36px;background:#f7fafc}
+.cal-ico{width:64px;height:64px;border-radius:18px;background:#e6f1fb;display:flex;align-items:center;justify-content:center}
+.cal-ico svg{width:32px;height:32px;stroke:#2e7fd6;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cal h4{font-size:20px;font-weight:500;color:var(--teal-900);margin:16px 0 6px}
+.cal-lead{font-size:14.5px;color:var(--gray)}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%;max-width:560px;margin:26px 0 28px}
+.steps li{background:#fff;border-radius:12px;padding:16px 12px;font-size:14px;color:var(--teal-900);box-shadow:0 4px 14px rgba(16,104,120,.06)}
+.steps b{display:flex;align-items:center;justify-content:center;width:28px;height:28px;margin:0 auto 8px;border-radius:50%;background:linear-gradient(135deg,#54a4ec,#2e7fd6);color:#fff;font-size:14px}
+.cal-btn{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(90deg,#54a4ec,#2e7fd6);color:#fff;font-weight:700;font-size:17px;padding:16px 40px;border-radius:999px;box-shadow:0 10px 24px rgba(46,127,214,.3);transition:transform .2s,box-shadow .2s}
+.cal-btn:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(46,127,214,.36)}
+.cal-btn svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.cal-note{margin-top:12px;font-size:13px;color:var(--gray)}
 .later{text-align:center;margin-top:22px;font-size:14.5px;color:var(--gray)}
 .thx-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:22px}
-@media(max-width:900px){.book{grid-template-columns:1fr}.book-info{padding:26px 22px}.cal{padding:12px}.cal iframe{height:760px}.thx-head{flex-direction:column;text-align:center;gap:10px}.cal-alt{flex-direction:column;text-align:center}}
+@media(max-width:900px){.book{grid-template-columns:1fr}.book-info{padding:26px 22px}.cal{padding:30px 20px}.cal h4{font-size:18px}.steps{grid-template-columns:1fr;max-width:320px}.cal-btn{width:100%;justify-content:center;padding:15px 20px}.thx-head{flex-direction:column;text-align:center;gap:10px}}
 </style>
 </head>
 <body>
@@ -219,13 +227,17 @@ footer .copy{font-size:12.5px;color:rgba(255,255,255,.55);text-align:center;marg
         <div class="book-info">
           <span class="lbl">資料の内容を、担当者がご説明します</span>
           <h3>30分のオンライン面談で、貴社に合わせた進め方をご提案</h3>
-          <p class="sub">カレンダーから空いている日時を選ぶだけで、予約が完了します。</p>
+          <p class="sub">ボタンから空いている日時を選ぶだけで、予約が完了します。</p>
           <ul><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>資料のポイントを、貴社の状況に合わせてご説明</span></li><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>法改正への対応状況や課題を整理</span></li><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>お見積りの目安もお伝えします</span></li></ul>
           <div class="meta"><span>30分</span><span>オンライン</span><span>無料</span></div>
         </div>
         <div class="cal">
-          <iframe src="https://app.spirinc.com/patterns/availability-sharing/67aba859-b660-40c6-b39f-22509224e0b1/confirm-guest" title="オンライン面談の日程調整" loading="lazy"></iframe>
-          <p class="cal-alt"><span>カレンダーが表示されない場合は、別のタブで日程を選べます。</span><a href="https://app.spirinc.com/patterns/availability-sharing/67aba859-b660-40c6-b39f-22509224e0b1/confirm-guest" target="_blank" rel="noopener">別タブで日程を選ぶ</a></p>
+          <span class="cal-ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h2M14 14h2M8 17.5h2"/></svg></span>
+          <h4>ご都合のよい日時をお選びください</h4>
+          <p class="cal-lead">日程調整ページで、空いている日時を選ぶだけで予約できます。</p>
+          <ol class="steps"><li><b>1</b>下のボタンを押す</li><li><b>2</b>空いている日時を選ぶ</li><li><b>3</b>予約を確定する</li></ol>
+          <a class="cal-btn" href="https://app.spirinc.com/patterns/availability-sharing/67aba859-b660-40c6-b39f-22509224e0b1/confirm-guest" target="_blank" rel="noopener">日程を選ぶ<svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+          <p class="cal-note">日程調整ページ（Spir）が別のタブで開きます。</p>
         </div>
       </div>
       <p class="later">メールが届かない場合は、迷惑メールフォルダをご確認のうえ、お問い合わせください。</p>
