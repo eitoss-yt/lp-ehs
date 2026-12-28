@@ -1,0 +1,76 @@
+// form-hub から書き出したファイル。ここでは直接書き換えない
+import { getForm } from './_form-hub/forms.mjs';
+import { applyCors, send } from './_form-hub/cors.mjs';
+import { validate, text } from './_form-hub/validate.mjs';
+import { judge } from './_form-hub/bot.mjs';
+import { save } from './_form-hub/store.mjs';
+import { post, message } from './_form-hub/slack.mjs';
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const MAX_BODY = 20000;
+
+async function readJson(req) {
+  // Vercelは本文を解析済みで渡す。壊れたJSONのときは、参照した時点で例外になる
+  if (req.body !== undefined) return typeof req.body === 'string' ? JSON.parse(req.body) : req.body;
+  const chunks = [];
+  let size = 0;
+  for await (const c of req) {
+    size += c.length;
+    if (size > MAX_BODY) throw new Error('too large');
+    chunks.push(c);
+  }
+  return JSON.parse(Buffer.concat(chunks).toString('utf8'));
+}
+
+export function createHandler({ env = process.env, saveImpl = save, postImpl = post } = {}) {
+  return async function handler(req, res) {
+    const allowed = applyCors(req, res, env);
+    if (req.method === 'OPTIONS') { res.statusCode = 204; return res.end(); }
+    if (req.method !== 'POST') return send(res, 405, { ok: false });
+    if (!allowed) return send(res, 403, { ok: false, error: '許可されていないサイトからの送信です' });
+
+    let body;
+    try {
+      if (Number(req.headers['content-length']) > MAX_BODY) throw new Error('too large');
+      body = await readJson(req);
+    } catch { return send(res, 400, { ok: false, error: '送信内容を読み取れませんでした' }); }
+
+    const form = getForm(body?.formId);
+    if (!form || !UUID.test(body?.submissionId || '')) return send(res, 400, { ok: false, error: '送信内容を読み取れませんでした' });
+
+    const checked = validate(form, body.values);
+    if (!checked.ok) return send(res, 422, { ok: false, errors: checked.errors });
+
+    const verdict = judge({ honeypot: text(body.website, 200), elapsedMs: Number(body.elapsedMs), values: checked.values });
+    const record = {
+      id: body.submissionId.toLowerCase(),
+      receivedAt: new Date().toISOString(),
+      formId: body.formId,
+      formTitle: form.title,
+      values: checked.values,
+      page: text(body.page, 500),
+      referrer: text(body.referrer, 500),
+      utm: Object.fromEntries(['source', 'medium', 'campaign', 'content', 'term'].map((k) => [k, text(body.utm?.[k], 200)])),
+      spam: verdict.spam,
+      spamReasons: verdict.reasons.join('、'),
+    };
+
+    try {
+      const { duplicate } = await saveImpl(record, { url: env.GAS_URL, secret: env.GAS_SECRET });
+      if (!duplicate && !record.spam) {
+        const sent = await postImpl(env.SLACK_WEBHOOK_URL, message('新しい送信がありました', form, record));
+        if (!sent && env.SLACK_WEBHOOK_URL) console.error('Slack通知に失敗', record.id);
+      }
+      return send(res, 200, { ok: true });
+    } catch (e) {
+      // 個人情報はログに出さない。IDと理由だけ残す
+      console.error('保存に失敗', record.id, e.message);
+      const head = `【要対応】スプシに保存できませんでした。手で台帳に追加してください${record.spam ? '（スパム疑い）' : ''}\n理由：${e.message}`;
+      const rescued = await postImpl(env.SLACK_ERROR_WEBHOOK_URL, message(head, form, record));
+      if (rescued) return send(res, 200, { ok: true });
+      return send(res, 502, { ok: false, error: '送信できませんでした。時間をおいてもう一度お試しください' });
+    }
+  };
+}
+
+export default createHandler();
