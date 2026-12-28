@@ -207,6 +207,7 @@ footer .copy{font-size:12.5px;color:rgba(255,255,255,.55);text-align:center;marg
             <a href="../../cayzen/ehsresearch/">EHS Research</a>
             <a href="../../cayzen/chemicalmanagement/">EHS Research｜化学物質管理</a>
             <a href="../../cayzen/overseasregulation/">EHS Research｜海外法規制</a>
+            <a href="../../cayzen/riskassessment/">EHS Research｜労働安全リスクアセスメント</a>
             <a href="../../cayzen/knowledgemanagement/">Knowledge Management</a>
             <a href="../../cayzen/iso/">ISO Support</a>
           </div></div>
@@ -278,6 +279,7 @@ footer .copy{font-size:12.5px;color:rgba(255,255,255,.55);text-align:center;marg
         <a href="../../cayzen/ehsresearch/">Cayzen EHS Research</a>
         <a href="../../cayzen/chemicalmanagement/">Cayzen EHS Research｜化学物質管理</a>
         <a href="../../cayzen/overseasregulation/">Cayzen EHS Research｜海外法規制</a>
+        <a href="../../cayzen/riskassessment/">Cayzen EHS Research｜労働安全リスクアセスメント</a>
         <a href="../../cayzen/knowledgemanagement/">Cayzen Knowledge Management</a>
         <a href="../../cayzen/iso/">Cayzen ISO Support</a>
       </nav>
@@ -309,6 +311,7 @@ footer .copy{font-size:12.5px;color:rgba(255,255,255,.55);text-align:center;marg
     'ppwr': { name: '「EU PPWR 対応 要点まとめ」包装・包装廃棄物規則の対応ガイド', url: '/assets/dl/EU_PPWR_overview_eitoss.pdf', form: '83a73b1f-76df-4e38-b2b6-b19bd37bc567' },
     'ppwr-support': { name: '「Cayzen EHS Research」PPWR対応支援 サービス資料', url: '/dl/ppwr-support.pdf', form: '41efbd6d-136b-4b4f-9c00-09077c22d063' },
     'overseas-regulation': { name: '「Cayzen EHS Research」海外法規制対応支援 サービス資料', url: '/dl/overseas-regulation.pdf', form: '615bad3a-9072-45e5-8e0c-b0db729fece6' },
+    'risk-assessment': { name: '「Cayzen EHS Research」労働安全リスクアセスメント サービス資料（サービス説明・システム概要・サンプル報告書の3点）', url: '/assets/dl/JP_RiskAssessment_service_eitoss.pdf', form: 'REPLACE_WITH_HUBSPOT_FORM_ID', subs: [{ label: '管理システムの概要をダウンロードする（PDF）', url: '/assets/dl/JP_RiskAssessment_system_eitoss.pdf', file: 'system' }, { label: 'サンプル報告書をダウンロードする（PDF）', url: '/assets/dl/JP_RiskAssessment_report_sample_eitoss.pdf', file: 'report_sample' }] },
     'chemical-management': { name: '「Cayzen EHS Research」化学物質管理 サービス資料', url: '/dl/chemical-management.pdf', form: 'aad7f3d4-684e-4e7b-94ea-70040e23b5e0' },
     'ehs-research': { name: '「Cayzen EHS Research」サービス資料', url: '/dl/ehs-research.pdf', form: '9af5e0d3-f32b-430f-a647-c4b3a56c343c' },
     'cayzen': { name: '「Cayzen Knowledge Management」サービス資料', url: '/dl/knowledge-management.pdf', form: '29321982-b048-45f3-ae3c-3752d8dba971' },
@@ -347,7 +350,7 @@ footer .copy{font-size:12.5px;color:rgba(255,255,255,.55);text-align:center;marg
     var p = ss('eitoss_dl_page');
     if (!p) return null;
     if (/^\/lp\/ppwr\/?/.test(p)) return 'ppwr';
-    var LP = { 'ehsresearch': 'ehs-research', 'chemicalmanagement': 'chemical-management', 'overseasregulation': 'overseas-regulation', 'knowledgemanagement': 'cayzen', 'iso': 'cayzen-iso' };
+    var LP = { 'ehsresearch': 'ehs-research', 'chemicalmanagement': 'chemical-management', 'overseasregulation': 'overseas-regulation', 'riskassessment': 'risk-assessment', 'knowledgemanagement': 'cayzen', 'iso': 'cayzen-iso' };
     var c = p.match(/^\/cayzen\/([^\/]+)\/?/);
     if (c) return LP.hasOwnProperty(c[1]) ? LP[c[1]] : null;
     var m = p.match(/^\/document\/([^\/]+)\/?/);
@@ -363,15 +366,17 @@ footer .copy{font-size:12.5px;color:rgba(255,255,255,.55);text-align:center;marg
   btn.addEventListener('click', function(){
     if (typeof gtag === 'function') gtag('event', 'document_download', { doc: key, place: 'thanks' });
   });
-  if (doc.sub) {
-    var sub = document.getElementById('dl-btn-sub');
-    sub.href = doc.sub.url;
-    document.getElementById('dl-btn-sub-label').textContent = doc.sub.label;
-    sub.addEventListener('click', function(){
-      if (typeof gtag === 'function') gtag('event', 'document_download', { doc: key, place: 'thanks', file: doc.sub.file });
+  (doc.subs || (doc.sub ? [doc.sub] : [])).forEach(function(item, i){
+    var base = document.getElementById('dl-btn-sub');
+    var el = base;
+    if (i > 0) { el = base.cloneNode(true); el.removeAttribute('id'); base.parentNode.appendChild(el); }
+    el.href = item.url;
+    el.querySelector('span').textContent = item.label;
+    el.addEventListener('click', function(){
+      if (typeof gtag === 'function') gtag('event', 'document_download', { doc: key, place: 'thanks', file: item.file });
     });
-    sub.hidden = false;
-  }
+    el.hidden = false;
+  });
   document.getElementById('thx-lead').textContent = '下のボタンから資料をご覧いただけます。同じ資料をご入力いただいたメールアドレス宛にもお送りしました。';
   box.hidden = false;
 })();

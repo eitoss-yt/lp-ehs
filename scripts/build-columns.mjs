@@ -385,6 +385,7 @@ ${ld.map(jsonLd).join('\n')}
             <a href="${rel}cayzen/ehsresearch/">EHS Research</a>
             <a href="${rel}cayzen/chemicalmanagement/">EHS Research｜化学物質管理</a>
             <a href="${rel}cayzen/overseasregulation/">EHS Research｜海外法規制</a>
+            <a href="${rel}cayzen/riskassessment/">EHS Research｜労働安全リスクアセスメント</a>
             <a href="${rel}cayzen/knowledgemanagement/">Knowledge Management</a>
             <a href="${rel}cayzen/iso/">ISO Support</a>
           </div></div>
@@ -420,6 +421,7 @@ ${bodyHtml}
         <a href="${rel}cayzen/ehsresearch/">Cayzen EHS Research</a>
         <a href="${rel}cayzen/chemicalmanagement/">Cayzen EHS Research｜化学物質管理</a>
         <a href="${rel}cayzen/overseasregulation/">Cayzen EHS Research｜海外法規制</a>
+        <a href="${rel}cayzen/riskassessment/">Cayzen EHS Research｜労働安全リスクアセスメント</a>
         <a href="${rel}cayzen/knowledgemanagement/">Cayzen Knowledge Management</a>
         <a href="${rel}cayzen/iso/">Cayzen ISO Support</a>
       </nav>
