@@ -1,0 +1,24 @@
+[
+ {
+  "before": "<h2>SDSを見て確認する手順</",
+  "src": "/assets/column/sds-label-cutoff-value/cumene.jpg",
+  "width": 1280,
+  "height": 661,
+  "srcSp": "/assets/column/sds-label-cutoff-value/cumene-sp.jpg",
+  "widthSp": 720,
+  "heightSp": 1017,
+  "alt": "クメンを0.5%含む製品の例。2027年3月31日まではラベルの裾切値が1%のため表示の対象外、SDSは0.1%のため対象。2027年4月1日からはラベルの裾切値も0.1%になり、表示の対象に変わる",
+  "caption": "図1　クメンを0.5%含む製品の判定の変化"
+ },
+ {
+  "before": "<h2>間違えやすいポイント</",
+  "src": "/assets/column/sds-label-cutoff-value/check.jpg",
+  "width": 1280,
+  "height": 438,
+  "srcSp": "/assets/column/sds-label-cutoff-value/check-sp.jpg",
+  "widthSp": 720,
+  "heightSp": 1194,
+  "alt": "裾切値の確認の手順。成分の名称と含有量を見る、範囲で書かれていれば上限で判断する、ラベルとSDSの裾切値を見る、備考で変更の有無を見る、台帳に記録する",
+  "caption": "図2　SDSを見て裾切値を確認する5つの手順"
+ }
+]
