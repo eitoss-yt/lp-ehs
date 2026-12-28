@@ -173,6 +173,7 @@ html{scroll-behavior:smooth;scroll-padding-top:130px}
 body{font-family:"Noto Sans JP",sans-serif;font-size:17.5px;color:var(--ink);line-height:1.8;background:var(--white);-webkit-font-smoothing:antialiased}
 img{max-width:100%;height:auto;display:block}
 h1,h2,h3{letter-spacing:.08em;text-wrap:balance}
+h1{word-break:auto-phrase}
 a{color:var(--teal-700);text-decoration:none}
 .container{max-width:1080px;margin:0 auto;padding:0 20px}
 .btn{display:inline-block;padding:16px 30px;border-radius:8px;font-weight:500;font-size:17.5px;text-align:center;transition:transform .15s ease,box-shadow .15s ease;box-shadow:0 4px 14px rgba(16,104,120,.25)}
@@ -494,6 +495,8 @@ ${articles.length ? `    <div class="col-grid">\n${cards}\n    </div>` : '    <p
 // EU規制の要点まとめ資料（EUDR・電池規則・機械規則・CSRD・CBAM・WEEE指令）は、タイトルの規制名で選ぶ。
 // EPRの解説記事（タイトルに「電池」「WEEE」を含む）は対象にしないため、「電池規則」「WEEE指令」のように規則名・指令名で判定する
 const EU_DOC_BANNERS = [
+  // 2026年12月：リスクアセスメント対象物（155物質・779物質）のコラム。ピラーと周辺記事4本で共通
+  { re: /リスクアセスメント対象物|裾切値|化学物質管理者|化学物質のリスクアセスメント|SDSの更新/, slug: 'ra-substances-2027', img: 'column_bnr_ra_substances.jpg', alt: '155物質の追加と、779物質の対応漏れを確認。｜対象物質の全件一覧とチェックリストを1冊に｜全18ページ・PDF｜無料で一覧をダウンロード' },
   // 2026年12月：適合宣言書の記入例（BPA・電池・機械）。規制名だけで判定する下の行より先に置く
   { re: /再生プラスチック.*適合宣言書|2026\/2376/, slug: 'eu-recycled-plastic-declaration-example', img: 'column_bnr_rplastic_doc.jpg', alt: '再生プラスチックの宣言書はP・A・B・Cの4種類に。｜4つの宣言の書き分けと日英の記入例を1冊に｜全8ページ・PDF｜無料で記入例をダウンロード' },
   { re: /BPA|ビスフェノール/, slug: 'eu-bpa-declaration-example', img: 'column_bnr_bpa_doc.jpg', alt: 'BPAを使っていなくても、宣言書は必要です。｜必須6項目の解説と日英の記入例を1冊に｜全8ページ・PDF｜無料で記入例をダウンロード' },

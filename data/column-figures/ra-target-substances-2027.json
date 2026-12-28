@@ -1,0 +1,24 @@
+[
+ {
+  "before": "<h2>2027年4月に追加される155物質｜現場でよく見る物質</",
+  "src": "/assets/column/ra-target-substances-2027/schedule.jpg",
+  "width": 1280,
+  "height": 544,
+  "srcSp": "/assets/column/ra-target-substances-2027/schedule-sp.jpg",
+  "widthSp": 720,
+  "heightSp": 1076,
+  "alt": "対象物質の追加とラベルの猶予の期限。2026年4月1日に779物質、2027年4月1日に155物質、2028年4月1日に36物質が追加。779物質のラベルの猶予は2027年3月31日、155物質は2028年3月31日まで",
+  "caption": "図1　対象物質の追加とラベルの猶予の期限"
+ },
+ {
+  "before": "<h2>対応の手順｜2027年3月末までに進めること</",
+  "src": "/assets/column/ra-target-substances-2027/judge.jpg",
+  "width": 1280,
+  "height": 573,
+  "srcSp": "/assets/column/ra-target-substances-2027/judge-sp.jpg",
+  "widthSp": 720,
+  "heightSp": 1062,
+  "alt": "対象に当たるかの確認。SDSを用意し、成分の名称を厚生労働省の一覧と照合し、含有量を裾切値と比べる。裾切値以上なら対象、未満ならその物質については対象外",
+  "caption": "図2　製品が対象に当たるかの確認の流れ"
+ }
+]
