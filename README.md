@@ -11,6 +11,7 @@
 - `cayzen/knowledgemanagement/assets/` — 同LP用の画像（プロダクト画面・導入企業ロゴ）
 - `cayzen/iso/index.html` — Cayzen ISOサポートLP（公開URL: `/cayzen/iso/`）
 - `cayzen/chemicalmanagement/index.html` — Cayzen EHS Research｜化学物質管理 LP（化学物質管理・リスクアセスメント・SDS作成の代行。公開URL: `/cayzen/chemicalmanagement/`）
+- `cayzen/riskassessment/index.html` — Cayzen EHS Research｜労働安全リスクアセスメント LP（リスクアセスメント代行と管理システム。公開URL: `/cayzen/riskassessment/`）
 - `cayzen/euregulation/index.html` — Cayzen EHS Research の活用シーン「EU（欧州）規制」LP（2026-11-03時点でメニュー等からの導線なし）（REACH・PFAS・ESPR・電池規則・EPR・PPWRなどEU規制の調査。公開URL: `/cayzen/euregulation/`）
 - `assets/` — TOPページ用の画像（導入企業ロゴ・サービスカードのサムネイル）
 
