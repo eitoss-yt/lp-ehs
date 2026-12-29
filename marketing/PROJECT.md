@@ -159,6 +159,7 @@ EU規制ページと資料の比較
 
 新しいものを上に追記する。
 
+- 2026-12-29 労働安全リスクアセスメントのサービス説明資料を、9ページ版から新しい17ページ版に差し替え（URLは同じ /assets/dl/JP_RiskAssessment_service_eitoss.pdf）。表紙のサムネイルとページ数の記載も更新。サービスページのFVから「労働安全リスクアセスメント」「リスクアセスメントの代行と、対策のフォロー」の2行を削除。PR #173 をマージし本番反映（ https://github.com/eitoss-yt/lp-ehs/pull/173 ）。残り：資料の最終ページに連絡先がないため追加するか、FVにサービス名を入れるかを決める（Web/LP）
 - 2026-12-28 新サービス「Cayzen EHS Research｜労働安全リスクアセスメント」のページ /cayzen/riskassessment/ と、資料DL /document/risk-assessment/（サービス説明・管理システム概要・サンプル報告書の3点）を作成。全ページのメニューとフッター、TOPのサービス一覧、お礼ページ、サイトマップに追加。HubSpot：フォーム「資料DL_労働安全リスクアセスメント」（93bea052-dc6b-4ab2-84e2-1580d1c5008e）、お礼メール「お礼メール_資料送付_労働安全リスクアセスメント」、シンプルワークフロー「資料送付_労働安全リスクアセスメント」（オン）。PR #172 をマージし本番反映（ https://github.com/eitoss-yt/lp-ehs/pull/172 ）。本番の表示とPDF3点のリンク、テスト送信（お礼ページ・お礼メール・社内通知）を確認済み。Search Console：サービスページは登録済み、資料DLページは登録をリクエスト済み。残り：資料の文言の確認（Web/LP）
 - 2026-12-28 リスクアセスメント対象物のコラム5本（ピラー1本＋周辺4本）を公開（PR #171 をマージ。https://github.com/eitoss-yt/lp-ehs/pull/171 ）。本番の表示とサイトマップを確認し、Search Consoleで5本のインデックス登録をリクエスト済み。ピラーは /column/ra-target-substances-2027/、周辺は sds-label-cutoff-value・chemical-substances-manager・chemical-risk-assessment-steps・sds-update-obligation。CTAは /document/ra-substances-2027/ に統一。残り：インデックス登録の反映を確認（Web/LP）
 - 2026-12-28 PR #168・#170 をマージし本番反映。海外法規制LPに「EU」セクション（#eu）を表示、/cayzen/euregulation と /cayzen/euregulation/ が #eu へ転送されることを本番で確認（#170 は末尾スラッシュありの転送漏れの修正）。残り：Search Consoleで旧URLの扱いを確認（Web/LP）
