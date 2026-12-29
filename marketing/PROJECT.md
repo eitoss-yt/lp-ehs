@@ -159,6 +159,7 @@ EU規制ページと資料の比較
 
 新しいものを上に追記する。
 
+- 2026-12-29 資料PDF 8件（ https://eitoss.com/dl/ で始まるもの）の実体を、HubSpotからサイトの assets/dl/ に移設。PR #176 をマージし本番反映（ https://github.com/eitoss-yt/lp-ehs/pull/176 ）。URLは同じ。HubSpotのお礼メール2通（PPWR適合宣言書 作成ガイド、Cayzen）のリンク先もサイトのURLに変更し、Cayzenの件名は「Cayzen ナレッジマネジメント」に変更（Web/LP）
 - 2026-12-29 海外法規制ポータルのサイトマップで、日付として読めない値が1件でもあると全体がエラーになる問題を修正。PR #175 をマージし本番反映（ https://github.com/eitoss-yt/lp-ehs/pull/175 ）（Web/LP）
 - 2026-12-29 海外法規制ポータルにサイトマップ（ https://ehs-overseas-portal.vercel.app/sitemap.xml 、29ページ）と robots.txt を追加。PR #174 をマージし本番反映（ https://github.com/eitoss-yt/lp-ehs/pull/174 ）。残り：Search Console に URLプレフィックスで登録してサイトマップを送信（Web/LP）
 - 2026-12-29 海外法規制ポータルを公開。PR #143 をmainにマージし（ https://github.com/eitoss-yt/lp-ehs/pull/143 ）、Vercelの環境変数 SITE_PUBLIC=1 で検索エンジンに出る設定にして本番に反映（ https://ehs-overseas-portal.vercel.app ）。残り：仮の値（ウェビナー日時・申込URL、資料DL URL、メルマガフォーム）の差し替え、一次情報での事実確認、sitemap・robots.txt の追加、独自ドメインの検討、microCMSへの投入（Web/LP）
