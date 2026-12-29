@@ -53,6 +53,11 @@ export const regionByCode = (code?: string) =>
   REGIONS.find((r) => r.code.toLowerCase() === code?.toLowerCase());
 export const regionByValue = (v?: string) => REGIONS.find((r) => r.value === v);
 
+// サイトのURL（sitemap・OGPの絶対URLに使う）。独自ドメインにしたら NEXT_PUBLIC_SITE_URL で上書きする
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://ehs-overseas-portal.vercel.app").replace(/\/$/, "");
+// 検索エンジンに公開するか（Vercel の環境変数 SITE_PUBLIC=1）
+export const IS_PUBLIC = process.env.SITE_PUBLIC === "1";
+
 export const SITE = {
   name: "Cayzen EHS Research｜海外法規制",
   title: "海外法規制ポータル",
