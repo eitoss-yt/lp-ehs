@@ -3,15 +3,15 @@ import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { getRegulations } from "@/lib/microcms";
-import { SITE } from "@/lib/constants";
+import { SITE, SITE_URL, IS_PUBLIC } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
+  metadataBase: new URL(SITE_URL),
   title: { default: `${SITE.title}｜${SITE.name}`, template: `%s｜${SITE.title}` },
   description: SITE.description,
   openGraph: { siteName: SITE.title, locale: "ja_JP", type: "website" },
   // 正式公開までは検索エンジンに登録しない（公開時に SITE_PUBLIC=1 を設定）
-  robots: process.env.SITE_PUBLIC === "1" ? undefined : { index: false, follow: false },
+  robots: IS_PUBLIC ? undefined : { index: false, follow: false },
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
