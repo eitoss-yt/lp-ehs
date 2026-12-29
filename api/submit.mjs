@@ -1,5 +1,5 @@
 // form-hub から書き出したファイル。ここでは直接書き換えない
-import { getForm } from './_form-hub/forms.mjs';
+import { getForm, extraText } from './_form-hub/forms.mjs';
 import { applyCors, send } from './_form-hub/cors.mjs';
 import { validate, text } from './_form-hub/validate.mjs';
 import { judge } from './_form-hub/bot.mjs';
@@ -41,13 +41,14 @@ export function createHandler({ env = process.env, saveImpl = save, postImpl = p
     const checked = validate(form, body.values);
     if (!checked.ok) return send(res, 422, { ok: false, errors: checked.errors });
 
-    const verdict = judge({ honeypot: text(body.website, 200), elapsedMs: Number(body.elapsedMs), values: checked.values });
+    const verdict = judge({ honeypot: text(body.website, 200), elapsedMs: Number(body.elapsedMs), values: checked.values, freeText: form.fields.filter((f) => f.type === 'textarea').map((f) => f.name) });
     const record = {
       id: body.submissionId.toLowerCase(),
       receivedAt: new Date().toISOString(),
       formId: body.formId,
       formTitle: form.title,
       values: checked.values,
+      extra: extraText(form, checked.values),
       page: text(body.page, 500),
       referrer: text(body.referrer, 500),
       utm: Object.fromEntries(['source', 'medium', 'campaign', 'content', 'term'].map((k) => [k, text(body.utm?.[k], 200)])),

@@ -9,6 +9,6 @@ export default function handler(req, res) {
   const id = new URL(req.url, 'http://x').searchParams.get('id');
   const form = getForm(id);
   if (!form) return send(res, 404, { ok: false, error: 'フォームが見つかりません' });
-  const { legacyId, fields, submitText, redirect, privacy } = form;
-  return send(res, 200, { ok: true, id, legacyId, fields, submitText, redirect, privacy });
+  const { legacyId, fields, submitText, redirect, doneText, privacy } = form;
+  return send(res, 200, { ok: true, id, legacyId, fields, submitText, redirect, doneText, privacy });
 }
