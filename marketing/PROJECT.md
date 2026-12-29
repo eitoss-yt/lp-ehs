@@ -159,6 +159,7 @@ EU規制ページと資料の比較
 
 新しいものを上に追記する。
 
+- 2026-12-29 海外法規制ポータルにサイトマップ（ https://ehs-overseas-portal.vercel.app/sitemap.xml 、29ページ）と robots.txt を追加。PR #174 をマージし本番反映（ https://github.com/eitoss-yt/lp-ehs/pull/174 ）。残り：Search Console に URLプレフィックスで登録してサイトマップを送信（Web/LP）
 - 2026-12-29 海外法規制ポータルを公開。PR #143 をmainにマージし（ https://github.com/eitoss-yt/lp-ehs/pull/143 ）、Vercelの環境変数 SITE_PUBLIC=1 で検索エンジンに出る設定にして本番に反映（ https://ehs-overseas-portal.vercel.app ）。残り：仮の値（ウェビナー日時・申込URL、資料DL URL、メルマガフォーム）の差し替え、一次情報での事実確認、sitemap・robots.txt の追加、独自ドメインの検討、microCMSへの投入（Web/LP）
 - 2026-12-29 海外法規制ポータルの韓国の内容を最新版（KR_法令解説 v0.8、基準日2026-12-29）に合わせて更新。国のページと解説記事「韓国の安全衛生法令の基本」の基準日、重大災害処罰法、産業安全保健法の改正（4本、2027年の施行予定）などを修正し、PR #143 に追加、Vercelに反映（ https://github.com/eitoss-yt/lp-ehs/pull/143 ）。サンプル版PDFは新しい版がないため据え置き（Web/LP）
 - 2026-12-29 労働安全リスクアセスメントのサービス説明資料を、9ページ版から新しい17ページ版に差し替え（URLは同じ /assets/dl/JP_RiskAssessment_service_eitoss.pdf）。表紙のサムネイルとページ数の記載も更新。サービスページのFVから「労働安全リスクアセスメント」「リスクアセスメントの代行と、対策のフォロー」の2行を削除。PR #173 をマージし本番反映（ https://github.com/eitoss-yt/lp-ehs/pull/173 ）。残り：資料の最終ページに連絡先がないため追加するか、FVにサービス名を入れるかを決める（Web/LP）
