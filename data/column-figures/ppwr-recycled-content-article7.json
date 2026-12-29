@@ -1,0 +1,32 @@
+[
+ {
+  "after": "7条にはいくつかの除外が定められていますが、対象は限られています。</p>",
+  "src": "/assets/column/ppwr-recycled-content-article7/exemption-check.jpg",
+  "width": 1280,
+  "height": 938,
+  "srcSp": "/assets/column/ppwr-recycled-content-article7/exemption-check-sp.jpg",
+  "widthSp": 720,
+  "heightSp": 1465,
+  "alt": "7条の再生材35%がかかるかの判定の流れ。Q1、プラスチック（樹脂製）の部品か。保持部品・シール・フィルター・緩衝材も含めて部品ごとに見る。いいえなら7条は直接適用されないが、段ボール・金属も6条・10条などは適用される。Q2、包装ユニットの総重量の5%未満か。はいなら除外の対象（7条5項）。Q3、contact-sensitive packaging、医薬品、医療機器、危険物の輸送など、特定のEU法の対象製品に使う包装か。はいなら除外を使える可能性がある（危険物は実際の輸送構成ごとに確認）。いずれにも当たらなければ一般的なプラスチック包装として、2030年35%、2040年65%の使用済みプラスチック由来（PCR）の再生材が求められる。工業用、高純度・クリーン用途であることだけを理由に、自社の判断で免除とすることはできない。",
+  "caption": "図1　7条の再生材35%がかかるかの判定"
+ },
+ {
+  "before": "<h3>顧客の承認まで含めると時間がかかる</h3>",
+  "src": "/assets/column/ppwr-recycled-content-article7/pellets-photo.jpg",
+  "width": 1280,
+  "height": 800,
+  "alt": "評価室の作業台に並ぶ、透明な樹脂ペレットと灰色がかった再生樹脂ペレットの皿、成形した透明トレー、精密はかり",
+  "caption": "再生材を使った試作と評価（写真はイメージ）"
+ },
+ {
+  "after": "2035年からは、EUで実際に大規模に回収・選別・再生されていること（recycled at scale）も要件になります。</p>",
+  "src": "/assets/column/ppwr-recycled-content-article7/three-requirements.jpg",
+  "width": 1280,
+  "height": 682,
+  "srcSp": "/assets/column/ppwr-recycled-content-article7/three-requirements-sp.jpg",
+  "widthSp": 720,
+  "heightSp": 1301,
+  "alt": "専用容器に同時にかかる3つの要件。7条の再生材は、一般のプラスチック包装で2030年35%、2040年65%。6条のリサイクル設計は、2030年から重量比で等級を判定し、2035年からは大規模に回収・選別・再生されていることが要件になり、2038年からは等級Cは上市できない。11条・27条の再使用も、再生材・リサイクル設計と同時に満たす必要がある。多材質の構成、ESD材、フィルター、シールなど分別しにくい部品の扱いが等級を左右する。",
+  "caption": "図2　専用容器に同時にかかる3つの要件"
+ }
+]

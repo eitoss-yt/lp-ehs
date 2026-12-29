@@ -26,7 +26,15 @@
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://eitoss.com/document/thanks/">
 <meta property="og:url" content="https://eitoss.com/document/thanks/">
-<link rel="icon" type="image/svg+xml" href='data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"%3E%3Cpath d="M50 8 a42 42 0 1 0 29.7 12.3 l-12.7 12.7 a24 24 0 1 1 -17 -7 z" fill="%23106878"/%3E%3C/svg%3E'>
+<meta property="og:image" content="https://eitoss.com/assets/og-default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="エイトス株式会社">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
@@ -92,7 +100,7 @@ header.gh{position:fixed;top:0;left:0;right:0;background:rgba(255,255,255,.96);b
 .breadcrumb a:hover{color:var(--teal-700)}
 main.section{padding:56px 0 80px}
 .doc-section{margin-bottom:56px}
-.doc-section > h2{font-size:23.5px;font-weight:500;padding-left:14px;border-left:5px solid var(--teal-500);margin-bottom:6px}
+.doc-section > h2{font-size:23.5px;font-weight:700;color:var(--teal-900);margin-bottom:6px}
 .doc-section > p.note{font-size:15px;color:var(--gray);margin-bottom:22px;padding-left:19px}
 .doc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
 .doc-card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 10px 26px rgba(16,104,120,.10);transition:transform .15s ease,box-shadow .15s ease;display:flex;flex-direction:column}
@@ -107,12 +115,12 @@ main.section{padding:56px 0 80px}
 .doc-detail{display:grid;grid-template-columns:1fr 400px;gap:40px;align-items:start}
 .doc-info .cover{border-radius:14px;overflow:hidden;box-shadow:0 14px 34px rgba(16,104,120,.14);margin-bottom:26px}
 .doc-info .desc{font-size:16.5px;color:var(--ink)}
-.doc-info h3{font-size:20.5px;font-weight:500;margin:32px 0 12px;padding-left:12px;border-left:4px solid var(--teal-500)}
+.doc-info h3{font-size:20.5px;font-weight:500;margin:32px 0 12px}
 .doc-info ol,.doc-info ul{margin:0 0 1.3em;padding-left:1.5em}
 .doc-info li{margin-bottom:.4em;font-size:16px}
 .doc-info li p{margin:0}
 .form-card{background:#fff;border-radius:16px;box-shadow:0 16px 40px rgba(16,104,120,.16);padding:28px 26px;position:sticky;top:140px}
-.form-card h2{font-size:19.5px;font-weight:500;margin-bottom:4px;color:var(--teal-900)}
+.form-card h2{word-break:auto-phrase;text-wrap:balance;font-size:19.5px;font-weight:500;margin-bottom:4px;color:var(--teal-900)}
 .form-card p.note{font-size:14px;color:var(--gray);margin-bottom:18px}
 .form-wrap{min-height:320px}
 .thanks-box{max-width:640px;margin:0 auto;text-align:center;background:#fff;border-radius:16px;box-shadow:0 16px 40px rgba(16,104,120,.12);padding:50px 30px}
@@ -163,13 +171,26 @@ footer .copy{font-size:12.5px;color:rgba(255,255,255,.55);text-align:center;marg
 .book-info li svg{flex:0 0 auto;width:18px;height:18px;margin-top:3px;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .meta{display:flex;flex-wrap:wrap;gap:8px}
 .meta span{background:#fff;color:#1f6fbf;font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px}
-.cal{display:flex;flex-direction:column;padding:16px 16px 18px;background:#f7fafc}
-.cal iframe{display:block;width:100%;height:720px;border:0;border-radius:12px;background:#fff}
-.cal-alt{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;font-size:13.5px;color:var(--gray)}
-.cal-alt a{flex:0 0 auto;background:linear-gradient(90deg,#54a4ec,#2e7fd6);color:#fff;font-weight:700;font-size:14px;padding:9px 18px;border-radius:8px}
+.cal{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:40px 28px;background:#f7fafc;text-align:center}
+.cal-ico{width:52px;height:52px;stroke:#2e7fd6;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cal-txt{font-size:15.5px;color:var(--teal-900)}
+.cal-btn{display:inline-block;background:linear-gradient(90deg,#54a4ec,#2e7fd6);color:#fff;font-weight:700;font-size:15.5px;padding:14px 30px;border-radius:10px;box-shadow:0 8px 20px rgba(46,127,214,.28)}
+.dl-box{max-width:640px;margin:0 auto 34px;background:var(--teal-050);border-radius:16px;padding:28px 26px;text-align:center}
+.dl-box[hidden]{display:none}
+.dl-box .dl-lead{font-size:15px;color:var(--gray)}
+.dl-box .dl-name{font-size:19px;font-weight:500;color:var(--teal-900);line-height:1.6;margin:6px 0 18px}
+.dl-btn{display:inline-flex;align-items:center;gap:10px;background:#ff9902;color:#fff;font-weight:700;font-size:17px;padding:15px 32px;border-radius:10px;box-shadow:0 6px 16px rgba(255,153,2,.32);transition:transform .15s ease,filter .15s ease}
+.dl-btn:hover{transform:translateY(-2px);filter:brightness(1.05)}
+.dl-btn svg{width:20px;height:20px;flex:0 0 auto}
+.dl-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.dl-btn-sub{display:inline-flex;align-items:center;gap:10px;background:#fff;color:#e08600;font-weight:700;font-size:16px;padding:14px 26px;border-radius:10px;box-shadow:0 4px 12px rgba(255,153,2,.18);transition:transform .15s ease}
+.dl-btn-sub[hidden]{display:none}
+.dl-btn-sub:hover{transform:translateY(-2px)}
+.dl-btn-sub svg{width:20px;height:20px;flex:0 0 auto}
+.dl-box .dl-note{font-size:13.5px;color:var(--gray);margin-top:16px;text-wrap:balance}
 .later{text-align:center;margin-top:22px;font-size:14.5px;color:var(--gray)}
 .thx-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:22px}
-@media(max-width:900px){.book{grid-template-columns:1fr}.book-info{padding:26px 22px}.cal{padding:12px}.cal iframe{height:760px}.thx-head{flex-direction:column;text-align:center;gap:10px}.cal-alt{flex-direction:column;text-align:center}}
+@media(max-width:900px){.book{grid-template-columns:1fr}.book-info{padding:26px 22px}.cal{padding:30px 20px}.thx-head{flex-direction:column;text-align:center;gap:10px}}
 </style>
 </head>
 <body>
@@ -186,6 +207,7 @@ footer .copy{font-size:12.5px;color:rgba(255,255,255,.55);text-align:center;marg
             <a href="../../cayzen/ehsresearch/">EHS Research</a>
             <a href="../../cayzen/chemicalmanagement/">EHS Research｜化学物質管理</a>
             <a href="../../cayzen/overseasregulation/">EHS Research｜海外法規制</a>
+            <a href="../../cayzen/riskassessment/">EHS Research｜労働安全リスクアセスメント</a>
             <a href="../../cayzen/knowledgemanagement/">Knowledge Management</a>
             <a href="../../cayzen/iso/">ISO Support</a>
           </div></div>
@@ -215,18 +237,28 @@ footer .copy{font-size:12.5px;color:rgba(255,255,255,.55);text-align:center;marg
 <main class="section">
   <div class="container">
     <div class="thx">
-      <div class="thx-head"><span class="ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><h2>お申し込みありがとうございます</h2><p>ご入力いただいたメールアドレス宛に、資料のご案内をお送りしました。</p></div></div>
+      <div class="thx-head"><span class="ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><h2>お申し込みありがとうございます</h2><p id="thx-lead">ご入力いただいたメールアドレス宛に、資料のご案内をお送りしました。</p></div></div>
+      <div class="dl-box" id="dl-box" hidden>
+        <p class="dl-lead">資料はこちらからすぐにご覧いただけます</p>
+        <p class="dl-name" id="dl-name"></p>
+        <div class="dl-btns">
+        <a class="dl-btn" id="dl-btn" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>資料をダウンロードする（PDF）</a>
+        <a class="dl-btn-sub" id="dl-btn-sub" href="#" download hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg><span id="dl-btn-sub-label"></span></a>
+        </div>
+        <p class="dl-note">開けない場合は、お手数ですがお問い合わせください。メールでも同じ資料をお送りしています。</p>
+      </div>
       <div class="book">
         <div class="book-info">
           <span class="lbl">資料の内容を、担当者がご説明します</span>
           <h3>30分のオンライン面談で、貴社に合わせた進め方をご提案</h3>
-          <p class="sub">カレンダーから空いている日時を選ぶだけで、予約が完了します。</p>
+          <p class="sub">予約ページで空いている日時を選ぶだけで、予約が完了します。</p>
           <ul><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>資料のポイントを、貴社の状況に合わせてご説明</span></li><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>法改正への対応状況や課題を整理</span></li><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>お見積りの目安もお伝えします</span></li></ul>
           <div class="meta"><span>30分</span><span>オンライン</span><span>無料</span></div>
         </div>
         <div class="cal">
-          <iframe src="https://app.spirinc.com/patterns/availability-sharing/67aba859-b660-40c6-b39f-22509224e0b1/confirm-guest" title="オンライン面談の日程調整" loading="lazy"></iframe>
-          <p class="cal-alt"><span>カレンダーが表示されない場合は、別のタブで日程を選べます。</span><a href="https://app.spirinc.com/patterns/availability-sharing/67aba859-b660-40c6-b39f-22509224e0b1/confirm-guest" target="_blank" rel="noopener">別タブで日程を選ぶ</a></p>
+          <svg class="cal-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+          <p class="cal-txt">予約ページで、空いている日時をお選びください。</p>
+          <a class="cal-btn" href="https://app.spirinc.com/patterns/availability-sharing/67aba859-b660-40c6-b39f-22509224e0b1/confirm-guest" target="_blank" rel="noopener">日程を選ぶ（別タブで開きます）</a>
         </div>
       </div>
       <p class="later">メールが届かない場合は、迷惑メールフォルダをご確認のうえ、お問い合わせください。</p>
@@ -247,6 +279,7 @@ footer .copy{font-size:12.5px;color:rgba(255,255,255,.55);text-align:center;marg
         <a href="../../cayzen/ehsresearch/">Cayzen EHS Research</a>
         <a href="../../cayzen/chemicalmanagement/">Cayzen EHS Research｜化学物質管理</a>
         <a href="../../cayzen/overseasregulation/">Cayzen EHS Research｜海外法規制</a>
+        <a href="../../cayzen/riskassessment/">Cayzen EHS Research｜労働安全リスクアセスメント</a>
         <a href="../../cayzen/knowledgemanagement/">Cayzen Knowledge Management</a>
         <a href="../../cayzen/iso/">Cayzen ISO Support</a>
       </nav>
@@ -271,6 +304,83 @@ footer .copy{font-size:12.5px;color:rgba(255,255,255,.55);text-align:center;marg
     <p class="copy">© Eitoss Inc. All rights reserved.</p>
   </div>
 </footer>
+
+<script>
+(function(){
+  var DOCS = {
+    'ppwr': { name: '「EU PPWR 対応 要点まとめ」包装・包装廃棄物規則の対応ガイド', url: '/assets/dl/EU_PPWR_overview_eitoss.pdf', form: '83a73b1f-76df-4e38-b2b6-b19bd37bc567' },
+    'ppwr-support': { name: '「Cayzen EHS Research」PPWR対応支援 サービス資料', url: '/dl/ppwr-support.pdf', form: '41efbd6d-136b-4b4f-9c00-09077c22d063' },
+    'overseas-regulation': { name: '「Cayzen EHS Research」海外法規制対応支援 サービス資料', url: '/dl/overseas-regulation.pdf', form: '615bad3a-9072-45e5-8e0c-b0db729fece6' },
+    'risk-assessment': { name: '「Cayzen EHS Research」労働安全リスクアセスメント サービス資料（サービス説明・システム概要・サンプル報告書の3点）', url: '/assets/dl/JP_RiskAssessment_service_eitoss.pdf', form: '93bea052-dc6b-4ab2-84e2-1580d1c5008e', subs: [{ label: '管理システムの概要をダウンロードする（PDF）', url: '/assets/dl/JP_RiskAssessment_system_eitoss.pdf', file: 'system' }, { label: 'サンプル報告書をダウンロードする（PDF）', url: '/assets/dl/JP_RiskAssessment_report_sample_eitoss.pdf', file: 'report_sample' }] },
+    'chemical-management': { name: '「Cayzen EHS Research」化学物質管理 サービス資料', url: '/dl/chemical-management.pdf', form: 'aad7f3d4-684e-4e7b-94ea-70040e23b5e0' },
+    'ehs-research': { name: '「Cayzen EHS Research」サービス資料', url: '/dl/ehs-research.pdf', form: '9af5e0d3-f32b-430f-a647-c4b3a56c343c' },
+    'cayzen': { name: '「Cayzen Knowledge Management」サービス資料', url: '/dl/knowledge-management.pdf', form: '29321982-b048-45f3-ae3c-3752d8dba971' },
+    'cayzen-iso': { name: '「Cayzen ISO サポート」ISO支援サービス資料', url: '/dl/cayzen-iso.pdf', form: '7068807f-ff4c-4e6a-957e-016e2aa5cdb4' },
+    'pamphlet': { name: '「エイトス会社概要」パンフレット', url: '/dl/pamphlet.pdf', form: 'cb42c267-24d5-4f5c-b43a-f25e46fa67b0' },
+    'ISO14001_2026-revision': { name: '「ISO14001」2026年 改訂ポイント解説', url: '/dl/iso14001-2026-revision.pdf', form: 'fc0028af-5f65-4651-96c1-68899b9a82fa' },
+    'korea-ehs-sample': { name: '「韓国 EHS 法令の解説」サンプル版', url: '/assets/dl/korea_EHS_sample_eitoss.pdf', form: '029cead7-038d-4bfe-bda8-5527923a160e' },
+    'ppwr-declaration-of-conformity': { name: '「PPWR適合宣言書 作成ガイド」Wordテンプレート付き', url: '/assets/dl/PPWR_DoC_guide_eitoss.pdf', form: 'c4c81f83-8b66-48b3-a31b-b749afecf7eb', sub: { label: 'テンプレートをダウンロードする（Word）', url: '/assets/dl/PPWR_DoC_template_eitoss.docx', file: 'template' } },
+    'eudr': { name: '「EUDR 対応 要点まとめ」EU森林破壊防止規則の対応ガイド', url: '/assets/dl/EU_EUDR_overview_eitoss.pdf', form: '24dd1f04-39d9-4cae-b2df-b7d9c4ebb2f0' },
+    'eu-battery-regulation': { name: '「EU電池規則 対応 要点まとめ」電池及び廃電池に関する規則の対応ガイド', url: '/assets/dl/EU_Battery_overview_eitoss.pdf', form: 'c3855da3-d652-4f07-9e8c-1c073e7e7665' },
+    'eu-battery-checklist': { name: '「EU電池規則 対応チェックリスト」2027年2月施行に向けた確認版', url: '/assets/dl/EU_Battery_checklist_eitoss.pdf', form: 'f4de2ba4-1f03-477f-ba22-a2ddad0ec0e6' },
+    'ra-substances-2027': { name: '「リスクアセスメント対象物の追加 対応ガイド」155物質（2027年4月）の一覧と779物質（2026年4月）の漏れ確認', url: '/assets/dl/JP_RA_substances_2026-2027_eitoss.pdf', form: '0c3b50f5-1d5d-4563-9086-9593e4529d98', sub: { label: '過去の追加分リストをダウンロードする（PDF）', url: '/assets/dl/JP_RA_substances_past_list_eitoss.pdf', file: 'past_list' } },
+    'eu-recycled-plastic-declaration-example': { name: '「EU再生プラスチック規則 適合宣言書の記入例」宣言P・A・B・Cの書き分けと日英記入例', url: '/assets/dl/EU_RecycledPlastic_DoC_example_eitoss.pdf', form: '0258559b-406f-40fa-90fb-44c5ff16fb77' },
+    'eu-bpa-declaration-example': { name: '「食品接触材のBPA規制 適合宣言書の記入例」必須項目の解説と日英記入例', url: '/assets/dl/EU_BPA_DoC_example_eitoss.pdf', form: 'e05b735e-5369-4b72-9617-6c8906dfaa17' },
+    'eu-battery-declaration-example': { name: '「EU電池規則 適合宣言書の記入例」型式・適用規格・署名欄の日英記入例', url: '/assets/dl/EU_Battery_DoC_example_eitoss.pdf', form: 'bdc297e4-1d10-4f1a-9f6f-c19306acc1be' },
+    'eu-machinery-declaration-update': { name: '「EU機械規則 適合宣言書の更新ガイド」新旧対照表と日英記入例', url: '/assets/dl/EU_Machinery_DoC_update_eitoss.pdf', form: '3dd3fdd8-e035-422d-b4c2-c9db67096e5a' },
+    'eu-machinery-regulation': { name: '「EU機械規則 対応 要点まとめ」機械指令からの切り替えガイド', url: '/assets/dl/EU_Machinery_overview_eitoss.pdf', form: 'bd60c15d-fd03-4f78-996e-31e475eb2b13' },
+    'csrd': { name: '「CSRD 対応 要点まとめ」企業サステナビリティ報告指令の対応ガイド', url: '/assets/dl/EU_CSRD_overview_eitoss.pdf', form: '3d576cc4-d9f7-4ecb-b489-386914acbeec' },
+    'cbam': { name: '「CBAM 対応 要点まとめ」炭素国境調整メカニズムの対応ガイド', url: '/assets/dl/EU_CBAM_overview_eitoss.pdf', form: '86d4cb65-7940-4c06-95c7-4504c310f967' },
+    'weee': { name: '「WEEE指令 対応 要点まとめ」廃電気電子機器指令の対応ガイド', url: '/assets/dl/EU_WEEE_overview_eitoss.pdf', form: 'd248fb89-6446-414b-abc4-a98e94eba346' }
+  };
+  function ss(k){ try { return sessionStorage.getItem(k); } catch (_) { return null; } }
+  function fromParam(){
+    var m = location.search.match(/[?&]doc=([^&]+)/);
+    if (!m) return null;
+    try { var v = decodeURIComponent(m[1]); } catch (_) { return null; }
+    return DOCS.hasOwnProperty(v) ? v : null;
+  }
+  function fromForm(){
+    var id = ss('eitoss_dl_form');
+    if (!id) return null;
+    for (var k in DOCS) if (DOCS.hasOwnProperty(k) && DOCS[k].form === id) return k;
+    return null;
+  }
+  function fromPage(){
+    var p = ss('eitoss_dl_page');
+    if (!p) return null;
+    if (/^\/lp\/ppwr\/?/.test(p)) return 'ppwr';
+    var LP = { 'ehsresearch': 'ehs-research', 'chemicalmanagement': 'chemical-management', 'overseasregulation': 'overseas-regulation', 'riskassessment': 'risk-assessment', 'knowledgemanagement': 'cayzen', 'iso': 'cayzen-iso' };
+    var c = p.match(/^\/cayzen\/([^\/]+)\/?/);
+    if (c) return LP.hasOwnProperty(c[1]) ? LP[c[1]] : null;
+    var m = p.match(/^\/document\/([^\/]+)\/?/);
+    return (m && DOCS.hasOwnProperty(m[1])) ? m[1] : null;
+  }
+  var key = fromParam() || fromForm() || fromPage();
+  if (!key) return;
+  var doc = DOCS[key];
+  var box = document.getElementById('dl-box');
+  var btn = document.getElementById('dl-btn');
+  document.getElementById('dl-name').textContent = doc.name;
+  btn.href = doc.url;
+  btn.addEventListener('click', function(){
+    if (typeof gtag === 'function') gtag('event', 'document_download', { doc: key, place: 'thanks' });
+  });
+  (doc.subs || (doc.sub ? [doc.sub] : [])).forEach(function(item, i){
+    var base = document.getElementById('dl-btn-sub');
+    var el = base;
+    if (i > 0) { el = base.cloneNode(true); el.removeAttribute('id'); base.parentNode.appendChild(el); }
+    el.href = item.url;
+    el.querySelector('span').textContent = item.label;
+    el.addEventListener('click', function(){
+      if (typeof gtag === 'function') gtag('event', 'document_download', { doc: key, place: 'thanks', file: item.file });
+    });
+    el.hidden = false;
+  });
+  document.getElementById('thx-lead').textContent = '下のボタンから資料をご覧いただけます。同じ資料をご入力いただいたメールアドレス宛にもお送りしました。';
+  box.hidden = false;
+})();
+</script>
 
 <!-- Start of HubSpot Embed Code -->
 <script type="text/javascript" id="hs-script-loader" async defer src="//js-na2.hs-scripts.com/8170895.js"></script>

@@ -1,0 +1,24 @@
+[
+ {
+  "after": "小売の段階（消費者への販売）では、宣言書の添付は求められません。</p>",
+  "src": "/assets/column/eu-bpa-food-contact-declaration/supply-chain.jpg",
+  "width": 1280,
+  "height": 534,
+  "srcSp": "/assets/column/eu-bpa-food-contact-declaration/supply-chain-sp.jpg",
+  "widthSp": 720,
+  "heightSp": 1212,
+  "alt": "食品にまだ触れていない材料・製品の流れを示す図。原料メーカー（樹脂・塗料・接着剤・インキ・ビスフェノール類）から中間材料メーカー（フィルム・シート・部材）、最終製品メーカー（容器・キャップ・機器の部品）、食品メーカー（充填・密封）へ販売するときは宣言書を添える。小売（消費者への販売）では添付は不要。BPAを使っていない材料・製品でも、対象の7区分に入れば宣言書が必要。宣言の根拠となる文書も用意し、当局から求められたらすぐ提出できるようにする。",
+  "caption": "図1　適合宣言書が必要な販売段階（第8条）"
+ },
+ {
+  "after": "宣言書に書く内容は、附属書IIIで6項目に決められています。</p>",
+  "src": "/assets/column/eu-bpa-food-contact-declaration/six-items.jpg",
+  "width": 1280,
+  "height": 629,
+  "srcSp": "/assets/column/eu-bpa-food-contact-declaration/six-items-sp.jpg",
+  "widthSp": 720,
+  "heightSp": 1281,
+  "alt": "宣言書の必須6項目。1 発行者（名称・住所・連絡先）、2 製造者・輸入者（発行者と同じ場合もその旨）、3 対象の特定（品番・グレード名）、4 宣言日（配合・原料・工程を変えたら作り直す）、5 ビスフェノール類（使った物質の一覧。使っていない場合も明記）、6 適合の表明（本規則と規則 (EC) No 1935/2004 の第3・15・17条への適合）。",
+  "caption": "図2　宣言書の必須6項目（附属書III）"
+ }
+]

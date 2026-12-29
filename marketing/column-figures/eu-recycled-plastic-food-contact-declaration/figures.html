@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<!-- コラム「EU再生プラスチック規則の改正（2026/2376）」の本文に入れる図。node marketing/column-figures/render.mjs <記事ID> で assets/column/<記事ID>/ にJPGを書き出す -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../base.css">
+<style>
+.sub,.card p,.memo,.cell,.it{word-break:auto-phrase}
+.memo{margin-top:22px;font-size:19px;color:var(--gray);line-height:1.6}
+.chain{display:flex;align-items:stretch;gap:0}
+.chain .st{flex:1;background:var(--t05);border-radius:16px;padding:18px 12px;text-align:center}
+.chain .st h4{font-size:22px;color:var(--t9);margin-bottom:6px}
+.chain .st p{font-size:17px;color:var(--gray);line-height:1.5}
+.chain .st.rt{background:#f2f2f2}
+.chain .ar{width:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.chain .ar b{display:block;width:0;height:0;border-top:14px solid transparent;border-bottom:14px solid transparent;border-left:20px solid var(--t3)}
+.chain .ar span{font-size:15px;font-weight:700;color:#fff;background:var(--t7);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.chain .ar span.no{background:#d9d9d9;color:#505050}
+.band{margin-top:22px;background:var(--accbg);border-radius:14px;padding:16px 22px;font-size:21px;color:#8a5200;font-weight:700;text-align:center}
+.g{display:grid;gap:16px}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:1fr 1fr}
+.it{background:var(--t05);border-radius:16px;padding:20px 22px}
+.it .n{display:inline-flex;width:40px;height:40px;border-radius:20px;background:var(--t9);color:#fff;font-weight:700;font-size:20px;align-items:center;justify-content:center;font-family:Poppins,sans-serif}
+.it h4{font-size:23px;color:var(--t9);margin:10px 0 6px}
+.it p{font-size:18px;color:var(--gray);line-height:1.55}
+.it.hl{background:var(--accbg)}.it.hl .n{background:var(--acc)}
+.tbl{display:flex;flex-direction:column;gap:8px}
+.tr{display:grid;gap:8px}
+.cell{border-radius:12px;padding:16px 18px;font-size:19px;line-height:1.5;background:var(--t05)}
+.cell.h{background:var(--t9);color:#fff;font-weight:700;font-size:19px}
+.cell.k{background:var(--t7);color:#fff;font-weight:700}
+.cell.a{background:var(--accbg);color:#8a5200;font-weight:700}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.doc{background:var(--t05);border-radius:20px;padding:24px 24px 26px}
+.doc.new{background:#e2f0f2}
+.doc h3{font-size:26px;color:var(--t9);text-align:center}
+.doc .en{font-family:Poppins,sans-serif;font-size:16px;color:var(--t5);text-align:center;margin:2px 0 16px}
+.doc ol{list-style:none;display:flex;flex-direction:column;gap:8px}
+.doc li{background:#fff;border-radius:10px;padding:10px 14px;font-size:18px;line-height:1.45}
+.doc li.add{background:var(--accbg);color:#8a5200;font-weight:700}
+.doc li.del{background:#f0f0f0;color:#808080;text-decoration:line-through}
+.legend{display:flex;gap:14px;margin-top:18px;font-size:18px;color:var(--gray);align-items:center;flex-wrap:wrap}
+.legend span{border-radius:8px;padding:4px 12px}
+.sp .chain{flex-direction:column}
+.sp .chain .ar{width:auto;flex-direction:row;padding:8px 0}
+.sp .chain .ar b{border-left:14px solid transparent;border-right:14px solid transparent;border-top:20px solid var(--t3);border-bottom:0}
+.sp .chain .st h4{font-size:26px}.sp .chain .st p{font-size:21px}
+.sp .chain .ar span{font-size:19px}
+.sp .g3,.sp .g2,.sp .cols{grid-template-columns:1fr}
+.sp .it h4{font-size:26px}.sp .it p{font-size:21px}
+.sp .cell{font-size:21px}
+.sp .doc li{font-size:21px}
+.sp .band,.sp .memo{font-size:22px}
+.chain .st .pl{display:inline-block;margin-bottom:10px;background:var(--t9);color:#fff;font-weight:700;font-size:18px;border-radius:999px;padding:4px 14px}
+.chain .st.food .pl{background:var(--t5)}
+.tl{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tl .it .d{font-family:Poppins,"Noto Sans JP",sans-serif;font-size:28px;font-weight:700;color:var(--t9)}
+.tl .it.hl .d{color:#b26b00}
+.sp .tl{grid-template-columns:1fr}.sp .tl .it .d{font-size:30px}
+.sp .chain .st .pl{font-size:20px}
+</style></head><body>
+
+<section class="fig" id="fig-four-declarations">
+  <div class="ttl">再生プラスチックの4つの適合宣言書</div>
+  <div class="sub">小売以外のすべての段階で、段階に合った宣言書を添える（第5a条・附属書III）</div>
+  <div class="chain">
+    <div class="st"><span class="pl">宣言P</span><h4>前処理</h4><p>洗浄・粉砕した投入材</p></div>
+    <div class="ar"><b></b></div>
+    <div class="st"><span class="pl">宣言A</span><h4>リサイクル</h4><p>脱汚染した再生プラスチック</p></div>
+    <div class="ar"><b></b></div>
+    <div class="st"><span class="pl">宣言B</span><h4>加工</h4><p>シート・プリフォーム</p></div>
+    <div class="ar"><b></b></div>
+    <div class="st"><span class="pl">宣言C</span><h4>最終製品</h4><p>容器・トレー・食器</p></div>
+    <div class="ar"><b></b></div>
+    <div class="st rt"><h4>食品事業者</h4><p>宣言Cを受け取って充填。小売へは表示で伝える</p></div>
+  </div>
+  <div class="band">PとCは新設。Cは新しいバッチ番号を付けず、元の宣言A・Bの情報を引き継ぐ</div>
+  <div class="memo">宣言の根拠となる文書は宣言書を出す時点でそろえ、当局から求められたら10営業日以内に提出する</div>
+</section>
+
+<section class="fig" id="fig-deadlines">
+  <div class="ttl">経過措置の期限（第2条）</div>
+  <div class="sub">宣言の種類で期限が分かれる</div>
+  <div class="tl">
+    <div class="it"><div class="d">2026.11.18</div><h4>施行</h4><p>官報掲載（2026年10月29日）の20日後</p></div>
+    <div class="it"><div class="d">2027.2.18</div><h4>宣言A・Bの期限</h4><p>この日までは、改正前のルールに適合していれば新しい様式でなくても市場に出せる</p></div>
+    <div class="it hl"><div class="d">2027.5.18</div><h4>宣言C・Pの期限</h4><p>この日までは、宣言C・Pなしで市場に出せる。以後は添付が必要</p></div>
+  </div>
+  <div class="memo">経過措置で市場に出したものから作った材料・製品は、在庫がなくなるまで販売できる（第2条第3項）</div>
+</section>
+</body></html>

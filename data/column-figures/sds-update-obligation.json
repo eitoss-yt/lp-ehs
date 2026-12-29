@@ -1,0 +1,24 @@
+[
+ {
+  "before": "<h2>5年を待たずに見直すタイミング</",
+  "src": "/assets/column/sds-update-obligation/cycle.jpg",
+  "width": 1280,
+  "height": 501,
+  "srcSp": "/assets/column/sds-update-obligation/cycle-sp.jpg",
+  "widthSp": 720,
+  "heightSp": 915,
+  "alt": "SDSの確認と更新の流れ。人体に及ぼす作用を5年以内ごとに1回確認し、変更が必要なら確認から1年以内に更新し、交付した相手に通知する。2023年4月1日より前からあるSDSの初回の確認は2028年3月31日まで",
+  "caption": "図1　SDSを出す側の確認・更新・通知の流れ"
+ },
+ {
+  "before": "<h3>仕入先への依頼文の例</",
+  "src": "/assets/column/sds-update-obligation/look.jpg",
+  "width": 1280,
+  "height": 491,
+  "srcSp": "/assets/column/sds-update-obligation/look-sp.jpg",
+  "widthSp": 720,
+  "heightSp": 966,
+  "alt": "届いたSDSで見る4つの場所。改訂日、適用法令、成分の割合、危険有害性の要約",
+  "caption": "図2　使う側がSDSで確認する4つの場所"
+ }
+]

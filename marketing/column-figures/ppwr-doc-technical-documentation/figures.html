@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<!-- コラム「PPWRのEU適合宣言書（DoC）と技術文書とは？」の本文に入れる図。render.mjs で1枚ずつJPGにし、assets/column/ppwr-doc-technical-documentation/ に置く -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../base.css">
+<style>
+/* 図1 書類と情報の流れ */
+.chain{display:grid;grid-template-columns:1fr 118px 1.45fr 118px 1fr 118px .8fr;align-items:stretch}
+.pt{border-radius:16px;padding:22px 16px;background:var(--t05);text-align:center;display:flex;flex-direction:column;justify-content:center}
+.pt h4{font-size:23px;font-weight:700;color:var(--t9);line-height:1.4;word-break:auto-phrase}
+.pt p{font-size:17px;line-height:1.55;margin-top:6px;color:var(--gray);word-break:auto-phrase}
+.pt.me{background:var(--t7)}.pt.me h4{color:#fff}.pt.me p{color:#d8eef1}
+.pt.au{background:var(--t9)}.pt.au h4{color:#fff}
+.docs{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.docs span{background:#fff;color:var(--t9);border-radius:10px;padding:8px 6px;font-size:18px;font-weight:700}
+.docs small{display:block;font-size:15px;font-weight:400;color:var(--gray)}
+.ar{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:0 6px}
+.ar .lb{font-size:16px;font-weight:700;color:var(--t7);text-align:center;line-height:1.4;word-break:auto-phrase}
+.ar .ln{width:100%;height:6px;background:var(--t3);position:relative}
+.ar .ln::after{content:"";position:absolute;right:-4px;top:-9px;border-top:12px solid transparent;border-bottom:12px solid transparent;border-left:16px solid var(--t3)}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:26px}
+.notes div{background:var(--accbg);border-radius:12px;padding:16px 20px;font-size:19px;line-height:1.6;word-break:auto-phrase}
+.notes b{color:#8a5200}
+/* 図2 包装の台帳 */
+.hub{display:grid;grid-template-columns:1.15fr 110px 1fr;align-items:center}
+.led{background:var(--t9);border-radius:20px;padding:28px 30px;color:#fff}
+.led h4{font-size:27px;font-weight:700;margin-bottom:16px}
+.led ul{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.led li{list-style:none;background:rgba(255,255,255,.14);border-radius:10px;padding:10px 14px;font-size:19px}
+.fan{display:flex;flex-direction:column;gap:14px}
+.fan div{background:var(--t05);border-radius:14px;padding:18px 22px;font-size:23px;font-weight:700;color:var(--t9)}
+.fan small{display:block;font-size:17px;font-weight:400;color:var(--gray);margin-top:2px}
+.ha{display:flex;justify-content:center}
+.ha::after{content:"";border-top:22px solid transparent;border-bottom:22px solid transparent;border-left:30px solid var(--t3)}
+.wn{margin-top:24px;background:var(--accbg);border-radius:12px;padding:16px 22px;font-size:20px;line-height:1.6}
+.wn b{color:#8a5200}
+/* スマホ */
+.sp .chain{grid-template-columns:1fr;gap:0}
+.sp .pt{padding:22px 20px}
+.sp .pt h4{font-size:27px}.sp .pt p{font-size:21px}
+.sp .docs{flex-direction:row}.sp .docs span{flex:1;font-size:21px}.sp .docs small{font-size:17px}
+.sp .ar{flex-direction:row-reverse;justify-content:center;padding:12px 0;gap:16px}
+.sp .ar .ln{width:6px;height:34px}
+.sp .ar .ln::after{right:auto;top:auto;left:-9px;bottom:-12px;border-left:12px solid transparent;border-right:12px solid transparent;border-top:16px solid var(--t3);border-bottom:0}
+.sp .ar .lb{font-size:21px;text-align:left}
+.sp .notes{grid-template-columns:1fr}
+.sp .notes div{font-size:22px}
+.sp .hub{grid-template-columns:1fr}
+.sp .led h4{font-size:28px}.sp .led li{font-size:21px}
+.sp .ha{padding:14px 0}
+.sp .ha::after{border-left:22px solid transparent;border-right:22px solid transparent;border-top:28px solid var(--t3);border-bottom:0}
+.sp .fan div{font-size:26px}.sp .fan small{font-size:20px}
+.sp .wn{font-size:22px;word-break:auto-phrase}
+</style></head><body>
+
+<section class="fig" id="fig-doc-flow">
+  <div class="ttl">技術文書とDoCをめぐる情報の流れ</div>
+  <div class="sub">書類を作るのはメーカー。根拠の多くはサプライヤーが持ち、輸入者は確認と提出を担う</div>
+  <div class="chain">
+    <div class="pt"><h4>サプライヤー</h4><p>容器メーカー・樹脂メーカー</p><p>樹脂グレード、再生材の比率、化学物質の情報</p></div>
+    <div class="ar"><div class="lb">情報を提供<br>（16条）</div><div class="ln"></div></div>
+    <div class="pt me"><h4>メーカー（自社）</h4><p>仕様を決めて発注する会社</p>
+      <div class="docs"><span>適合性評価<small>Module A</small></span><span>技術文書<small>15条・Annex VII</small></span><span>DoC<small>39条・Annex VIII</small></span></div></div>
+    <div class="ar"><div class="lb">書類を確認</div><div class="ln"></div></div>
+    <div class="pt"><h4>EUの輸入者</h4><p>DoCを保管する（18条）</p></div>
+    <div class="ar"><div class="lb">要請から<br>10日以内に提出</div><div class="ln"></div></div>
+    <div class="pt au"><h4>当局</h4></div>
+  </div>
+  <div class="notes">
+    <div><b>第三者認証は不要</b>。その分、適合の根拠を自社で示す責任はメーカーが負う</div>
+    <div>17条の認定代理人を置いても、<b>技術文書の作成は任せられない</b></div>
+  </div>
+</section>
+
+<section class="fig" id="fig-ledger">
+  <div class="ttl">包装の台帳が書類づくりの土台</div>
+  <div class="sub">EU向けの包装を1つの台帳で管理すると、技術文書もDoCもEPRの報告も同じ情報から作れる</div>
+  <div class="hub">
+    <div class="led"><h4>包装の台帳</h4>
+      <ul><li>部品番号</li><li>材質</li><li>部品重量</li><li>サプライヤー</li><li>製造工場</li><li>再生材の比率</li><li>単回使用か再使用か</li><li>年間のEU投入数</li></ul></div>
+    <div class="ha"></div>
+    <div class="fan">
+      <div>技術文書<small>包装ごとに適合の根拠を示す</small></div>
+      <div>EU適合宣言書（DoC）<small>単回使用は5年、再使用包装は10年保管</small></div>
+      <div>再生材の判定<small>再生材35%、5%未満の部品の除外</small></div>
+      <div>EPRの報告</div>
+    </div>
+  </div>
+  <div class="wn">台帳がないと、再生材35%の判定も、5%未満の部品の除外判定も<b>できない</b></div>
+</section>
+</body></html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<!-- コラム「EU機械規則の適合宣言書はどこまで直す？」の本文に入れる図。node marketing/column-figures/render.mjs <記事ID> で assets/column/<記事ID>/ にJPGを書き出す -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../base.css">
+<style>
+.sub,.card p,.memo,.cell,.it{word-break:auto-phrase}
+.memo{margin-top:22px;font-size:19px;color:var(--gray);line-height:1.6}
+.chain{display:flex;align-items:stretch;gap:0}
+.chain .st{flex:1;background:var(--t05);border-radius:16px;padding:18px 12px;text-align:center}
+.chain .st h4{font-size:22px;color:var(--t9);margin-bottom:6px}
+.chain .st p{font-size:17px;color:var(--gray);line-height:1.5}
+.chain .st.rt{background:#f2f2f2}
+.chain .ar{width:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.chain .ar b{display:block;width:0;height:0;border-top:14px solid transparent;border-bottom:14px solid transparent;border-left:20px solid var(--t3)}
+.chain .ar span{font-size:15px;font-weight:700;color:#fff;background:var(--t7);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.chain .ar span.no{background:#d9d9d9;color:#505050}
+.band{margin-top:22px;background:var(--accbg);border-radius:14px;padding:16px 22px;font-size:21px;color:#8a5200;font-weight:700;text-align:center}
+.g{display:grid;gap:16px}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:1fr 1fr}
+.it{background:var(--t05);border-radius:16px;padding:20px 22px}
+.it .n{display:inline-flex;width:40px;height:40px;border-radius:20px;background:var(--t9);color:#fff;font-weight:700;font-size:20px;align-items:center;justify-content:center;font-family:Poppins,sans-serif}
+.it h4{font-size:23px;color:var(--t9);margin:10px 0 6px}
+.it p{font-size:18px;color:var(--gray);line-height:1.55}
+.it.hl{background:var(--accbg)}.it.hl .n{background:var(--acc)}
+.tbl{display:flex;flex-direction:column;gap:8px}
+.tr{display:grid;gap:8px}
+.cell{border-radius:12px;padding:16px 18px;font-size:19px;line-height:1.5;background:var(--t05)}
+.cell.h{background:var(--t9);color:#fff;font-weight:700;font-size:19px}
+.cell.k{background:var(--t7);color:#fff;font-weight:700}
+.cell.a{background:var(--accbg);color:#8a5200;font-weight:700}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.doc{background:var(--t05);border-radius:20px;padding:24px 24px 26px}
+.doc.new{background:#e2f0f2}
+.doc h3{font-size:26px;color:var(--t9);text-align:center}
+.doc .en{font-family:Poppins,sans-serif;font-size:16px;color:var(--t5);text-align:center;margin:2px 0 16px}
+.doc ol{list-style:none;display:flex;flex-direction:column;gap:8px}
+.doc li{background:#fff;border-radius:10px;padding:10px 14px;font-size:18px;line-height:1.45}
+.doc li.add{background:var(--accbg);color:#8a5200;font-weight:700}
+.doc li.del{background:#f0f0f0;color:#808080;text-decoration:line-through}
+.legend{display:flex;gap:14px;margin-top:18px;font-size:18px;color:var(--gray);align-items:center;flex-wrap:wrap}
+.legend span{border-radius:8px;padding:4px 12px}
+.sp .chain{flex-direction:column}
+.sp .chain .ar{width:auto;flex-direction:row;padding:8px 0}
+.sp .chain .ar b{border-left:14px solid transparent;border-right:14px solid transparent;border-top:20px solid var(--t3);border-bottom:0}
+.sp .chain .st h4{font-size:26px}.sp .chain .st p{font-size:21px}
+.sp .chain .ar span{font-size:19px}
+.sp .g3,.sp .g2,.sp .cols{grid-template-columns:1fr}
+.sp .it h4{font-size:26px}.sp .it p{font-size:21px}
+.sp .cell{font-size:21px}
+.sp .doc li{font-size:21px}
+.sp .band,.sp .memo{font-size:22px}
+</style></head><body>
+
+<section class="fig" id="fig-old-new">
+  <div class="ttl">EC適合宣言書からEU適合宣言書へ</div>
+  <div class="sub">機械指令の附属書II 1.A と、機械規則の附属書V パートAの主な項目</div>
+  <div class="cols">
+    <div class="doc"><h3>EC適合宣言書</h3><div class="en">Directive 2006/42/EC</div><ol>
+      <li>製造者・代理人の名称と住所</li>
+      <li class="del">技術ファイルの編集者（EU域内）</li>
+      <li>機械の説明と識別</li>
+      <li>機械指令の関連規定を満たす旨</li>
+      <li>認証機関（EC型式審査など）</li>
+      <li>整合規格・その他の技術規格</li>
+      <li>場所と日付、署名者と署名</li></ol></div>
+    <div class="doc new"><h3>EU適合宣言書</h3><div class="en">Regulation (EU) 2023/1230</div><ol>
+      <li>1・5　機械の識別（2か所に分かれる）</li>
+      <li>2　製造者・代理人の名称と住所</li>
+      <li class="add">3　常設の昇降機械の設置場所</li>
+      <li class="add">4　製造者の単独責任で発行する旨</li>
+      <li>6　EU整合法令に適合している旨</li>
+      <li>7　規格と発行日、適用した範囲</li>
+      <li>8　認証機関と手続き（モジュール名）</li>
+      <li class="add">9　内部生産管理（モジュールA）</li>
+      <li>10　署名欄</li></ol></div>
+  </div>
+  <div class="legend"><span style="background:var(--accbg);color:#8a5200;font-weight:700">新しく加わる項目</span><span style="background:#f0f0f0;color:#808080;text-decoration:line-through">新しい様式にない項目</span></div>
+</section>
+
+<section class="fig" id="fig-provide">
+  <div class="ttl">宣言書の提供方法は2通り</div>
+  <div class="sub">機械に添えるか、取扱説明書からアクセスできるようにする（第10条）</div>
+  <div class="g g2">
+    <div class="it"><span class="n">A</span><h4>機械に添えて出荷する</h4><p>宣言書を機械に同梱する。販売する加盟国が求める言語に翻訳しておく</p></div>
+    <div class="it hl"><span class="n">B</span><h4>URL・QRコードで示す</h4><p>取扱説明書にアドレスかコードを載せる。機械の想定寿命の間、かつ市場に出してから10年以上アクセスできるようにする</p></div>
+  </div>
+  <div class="band">宣言書を電子形式のみとする改正（Omnibus IV）は、2026年12月時点で官報に未掲載</div>
+</section>
+</body></html>

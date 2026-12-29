@@ -1,0 +1,24 @@
+[
+ {
+  "before": "<h2>手順｜4つのステップ</",
+  "src": "/assets/column/chemical-risk-assessment-steps/timing.jpg",
+  "width": 1280,
+  "height": 523,
+  "srcSp": "/assets/column/chemical-risk-assessment-steps/timing-sp.jpg",
+  "widthSp": 720,
+  "heightSp": 962,
+  "alt": "リスクアセスメントが義務になる3つの時期。物質を新しく採用・変更するとき、作業方法を新しく採用・変更するとき、危険性・有害性の情報が変わったとき。一度も実施したことがない作業は努力義務",
+  "caption": "図1　リスクアセスメントが義務になる3つの時期"
+ },
+ {
+  "before": "<h2>記録と周知｜次の実施まで、最低3年間保存</",
+  "src": "/assets/column/chemical-risk-assessment-steps/priority.jpg",
+  "width": 1280,
+  "height": 742,
+  "srcSp": "/assets/column/chemical-risk-assessment-steps/priority-sp.jpg",
+  "widthSp": 720,
+  "heightSp": 970,
+  "alt": "対策の優先順位。1番目が有害性の低い物質への代替や条件の変更、2番目が密閉化や局所排気装置などの設備の対策、3番目が作業手順の見直しなどの管理の対策、最後が保護具",
+  "caption": "図2　リスクを減らす対策の優先順位"
+ }
+]

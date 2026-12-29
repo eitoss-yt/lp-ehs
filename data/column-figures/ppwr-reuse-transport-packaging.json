@@ -1,0 +1,32 @@
+[
+ {
+  "after": "<strong>Annex VIに適合した再使用システムに参加していること</strong>が必要です（27条）。</p>",
+  "src": "/assets/column/ppwr-reuse-transport-packaging/reuse-system.jpg",
+  "width": 1280,
+  "height": 820,
+  "srcSp": "/assets/column/ppwr-reuse-transport-packaging/reuse-system-sp.jpg",
+  "widthSp": 720,
+  "heightSp": 1655,
+  "alt": "再使用包装として数えられる条件。11条の設計要件として、複数回の使用を目的に設計され、繰り返しの使用・荷卸し・再充填・再調整ができ、最終的にリサイクル可能であること。27条・Annex VIの再使用システムへの参加として、回収から再投入までの運用と記録が回っていること。再使用システムに含まれる運用は、1回収（回収の拠点や方法、容器の所有権を整理）、2再調整（洗浄・検査・部品交換）、3再投入、4記録（トレーサビリティ）で、この流れを繰り返す。顧客工場で空になった容器が顧客側で廃棄されているなら、丈夫な通い箱でも29条の再使用実績には数えられない。",
+  "caption": "図1　再使用包装として数えられる条件"
+ },
+ {
+  "after": "<strong>輸入・上市後の最初のEU倉庫から最終仕向地まで</strong>が問題になると整理されています。</p>",
+  "src": "/assets/column/ppwr-reuse-transport-packaging/eu-scope.jpg",
+  "width": 1280,
+  "height": 586,
+  "srcSp": "/assets/column/ppwr-reuse-transport-packaging/eu-scope-sp.jpg",
+  "widthSp": 720,
+  "heightSp": 1237,
+  "alt": "日本から輸出する場合の29条の対象区間。日本の工場から最初のEU倉庫までの国際輸送は直接の対象外。輸入・上市後の最初のEU倉庫からがEU域内の対象区間。単一の最終仕向地へ開梱・再梱包をしないで届ける場合は、再使用包装へ詰め替える必要はない。物流センター・ハブで保管・仕分けして再配送する場合は、その後のEU域内の区間で40%、場合によっては100%のルールが問題になる。物流センターやハブは最終目的地とはみなされず、EUの顧客への直送比率を把握することが包装材の変更と同じくらい重要になる。",
+  "caption": "図2　日本から輸出する場合の29条の対象区間"
+ },
+ {
+  "before": "<h3>空きスペースの基準もあわせて確認する</h3>",
+  "src": "/assets/column/ppwr-reuse-transport-packaging/crates-photo.jpg",
+  "width": 1280,
+  "height": 800,
+  "alt": "洗浄・検査エリアの棚に積まれた樹脂製の通い箱と、検査用の作業台",
+  "caption": "回収した通い箱の洗浄・検査エリア（写真はイメージ）"
+ }
+]

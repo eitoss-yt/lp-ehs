@@ -1,0 +1,24 @@
+[
+ {
+  "before": "<p>「製造」には、化学的に",
+  "src": "/assets/column/chemical-substances-manager/who.jpg",
+  "width": 1280,
+  "height": 553,
+  "srcSp": "/assets/column/chemical-substances-manager/who-sp.jpg",
+  "widthSp": 720,
+  "heightSp": 876,
+  "alt": "事業場ごとの化学物質管理者の要件。製造する事業場は12時間の専門的講習の修了者など。取り扱う事業場と譲渡・提供する事業場は、必要な能力がある人から選び、6時間の講習の受講が望ましい",
+  "caption": "図1　事業場ごとの選任の要件と講習"
+ },
+ {
+  "before": "<h2>保護具着用管理責任者との違い</",
+  "src": "/assets/column/chemical-substances-manager/flow.jpg",
+  "width": 1280,
+  "height": 469,
+  "srcSp": "/assets/column/chemical-substances-manager/flow-sp.jpg",
+  "widthSp": 720,
+  "heightSp": 1194,
+  "alt": "化学物質管理者の選任の手順。対象物の確認、14日以内の選任、権限の付与、氏名の周知、保護具を使わせる場合は保護具着用管理責任者の選任",
+  "caption": "図2　化学物質管理者の選任の手順"
+ }
+]

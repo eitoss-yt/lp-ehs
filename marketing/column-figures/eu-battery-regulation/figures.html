@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<!-- コラム「EU電池規則とは」の本文に入れる図。render.mjs で1枚ずつJPGにして assets/column/eu-battery-regulation/ に置く -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../base.css">
+<style>
+.sub,.card p,.card li,.q,.res small,.foot{word-break:auto-phrase}
+/* 図1 区分の判定 */
+.row{display:grid;grid-template-columns:1fr 110px 400px;align-items:center}
+.row .q{min-height:76px}
+.q{background:var(--t05);border-radius:16px;padding:18px 24px;font-size:21px;font-weight:700;color:var(--t9);line-height:1.5;display:flex;align-items:center}
+.q .n{flex:0 0 40px;height:40px;border-radius:50%;background:var(--t7);color:#fff;font-family:Poppins,sans-serif;font-size:20px;display:flex;align-items:center;justify-content:center;margin-right:16px}
+.yes{display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:17px;font-weight:700;color:var(--t5)}
+.yes::after{content:"";margin-top:4px;border-top:12px solid transparent;border-bottom:12px solid transparent;border-left:16px solid var(--t3)}
+.res{border-radius:16px;padding:14px 20px;background:var(--t7);color:#fff;font-size:22px;font-weight:700;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.res small{display:block;font-size:16px;font-weight:400;color:#d8eef1;line-height:1.5}
+.res2{display:flex;flex-direction:column;gap:8px}
+.res2 .res{padding:10px 20px}
+.res.ind{background:var(--t9)}
+.no{display:flex;align-items:center;gap:10px;height:46px;padding-left:60px;font-size:17px;font-weight:700;color:var(--t5)}
+.no::before{content:"";border-left:12px solid transparent;border-right:12px solid transparent;border-top:16px solid var(--t3)}
+.foot{margin-top:22px;background:var(--accbg);border-radius:14px;padding:16px 22px;font-size:20px;line-height:1.6}
+.foot b{color:#8a5200}
+/* 図2 時系列 */
+.tlc{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.tlc .card{padding:20px 20px 22px}
+.tlc .card .k{font-family:"Noto Sans JP",sans-serif;font-size:17px;margin-bottom:2px}
+.tlc .card h4{font-size:24px;font-family:Poppins,"Noto Sans JP",sans-serif}
+.tlc .card li{font-size:18px;margin-bottom:4px}
+.tlc .card.done{background:#f1f3f4}.tlc .card.done h4{color:var(--gray)}.tlc .card.done .k{color:var(--gray)}
+.move{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.move .card{background:var(--accbg)}.move .card h4{color:#8a5200;font-size:22px}
+.move .card .k{color:#c98419;font-family:"Noto Sans JP",sans-serif;font-size:17px}
+.move .card li{font-size:18px}
+/* スマホ */
+.sp .row{grid-template-columns:1fr;gap:0;align-items:stretch}
+.sp .q{font-size:23px;padding:18px 18px}
+.sp .yes{flex-direction:row;gap:10px;height:48px;font-size:20px}
+.sp .yes::after{margin-top:0;border-left:12px solid transparent;border-right:12px solid transparent;border-top:16px solid var(--t3);border-bottom:0}
+.sp .res{font-size:24px}.sp .res small{font-size:19px}
+.sp .no{font-size:20px;height:56px;padding-left:24px}
+.sp .foot{font-size:22px}
+.sp .row.last>div:not(.res){display:none}
+.sp .tlc{grid-template-columns:1fr}
+.sp .tlc .card .k{font-size:20px}.sp .tlc .card h4{font-size:27px}.sp .tlc .card li{font-size:22px}
+.sp .move{grid-template-columns:1fr}
+.sp .move .card h4{font-size:26px}.sp .move .card .k{font-size:20px}.sp .move .card li{font-size:22px}
+</style></head><body>
+
+<section class="fig" id="fig-battery-category">
+  <div class="ttl">自社の電池はどの区分か</div>
+  <div class="sub">同じリチウムイオン電池でも、用途と重量で区分が変わる。区分の確定が対応の出発点</div>
+  <div class="row"><div class="q"><span class="n">1</span>車両の始動・照明・点火用か</div><div class="yes">はい</div><div class="res">SLI電池<small>自動車の鉛蓄電池など</small></div></div>
+  <div class="no">いいえ</div>
+  <div class="row"><div class="q"><span class="n">2</span>電動の乗り物の駆動用か</div><div class="yes">はい</div>
+    <div class="res2"><div class="res">EV電池<small>型式認証を受ける電動車両（L区分は25kg超）</small></div><div class="res">LMT電池<small>型式認証を受けない車輪付きの乗り物。密閉型25kg以下</small></div></div></div>
+  <div class="no">いいえ</div>
+  <div class="row"><div class="q"><span class="n">3</span>密閉型で5kg以下、かつ産業用として設計されていないか</div><div class="yes">はい</div><div class="res">携帯用電池<small>家電、ノートPC、電動工具など</small></div></div>
+  <div class="no">いいえ（産業用途向け、または5kg超）</div>
+  <div class="row last"><div></div><div></div><div class="res ind">産業用電池<small>定置用蓄電池、フォークリフト、UPSなど</small></div></div>
+  <div class="foot">区分の中でも容量で線が引かれる。たとえば<b>産業用電池のうち2kWh超</b>のものは、カーボンフットプリントやバッテリーパスポートの対象</div>
+</section>
+
+<section class="fig" id="fig-obligation-timeline">
+  <div class="ttl">義務はいつから始まるか</div>
+  <div class="sub">すでに適用中の義務に加え、2027年2月18日に3つの義務が同時に始まる（2026年10月時点）</div>
+  <div class="tlc">
+    <div class="card done"><div class="k">2024年2月〜2025年8月</div><h4>適用済み</h4><ul><li>物質制限（水銀・カドミウム・鉛）</li><li>適合性評価・CEマーキング</li><li>生産者のEPR</li></ul></div>
+    <div class="card acc"><div class="k">確定</div><h4>2027年2月18日</h4><ul><li>QRコード</li><li>バッテリーパスポート</li><li>取り外し・交換可能性</li></ul></div>
+    <div class="card"><div class="k">延期が確定</div><h4>2027年8月18日</h4><ul><li>デューディリジェンス（当初は2025年8月18日）</li></ul></div>
+    <div class="card"><div class="k">確定</div><h4>2031年8月18日</h4><ul><li>再生材の最低含有率（2036年に引き上げ）</li></ul></div>
+  </div>
+  <div class="move">
+    <div class="card"><div class="k">条件付き：下位法令の採択に連動</div><h4>日付が動く義務</h4><ul><li>カーボンフットプリント申告：委任法の発効から12か月後（EV電池）・18か月後（産業用・LMT電池）との遅い方</li><li>ラベル表示：2026年8月18日と、実施法令の発効から<span style="white-space:nowrap">18か月後</span>との遅い方</li></ul></div>
+    <div class="card"><div class="k">審議中：環境オムニバス法案</div><h4>変更が議論されている点</h4><ul><li>一部製品区分の取り外し・交換義務を18か月延期</li><li>LMT電池パックを取り外し・交換義務の対象から除外</li><li>成立までは現行の条文が基準</li></ul></div>
+  </div>
+</section>
+</body></html>

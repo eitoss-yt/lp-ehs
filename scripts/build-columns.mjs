@@ -9,6 +9,7 @@
 
 import { mkdir, writeFile, rm } from 'node:fs/promises';
 import path from 'node:path';
+import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -34,20 +35,74 @@ const catOf = a => {
   return typeof c === 'object' ? (c.name || '') : String(c);
 };
 // 本文: ブログテンプレートは content、独自スキーマは body
-const bodyOf = a => a.body || a.content || '';
+// 官報（kanpo.go.jp）の号ごとのページは、発行から90日で無料公開が終わりリンク切れになる。
+// 90日を過ぎたリンクは外して、号の日付を文字で残す
+const KANPO_FREE_DAYS = 90;
+const expireKanpo = html => String(html ?? '').replace(/<a [^>]*href="https?:\/\/www\.kanpo\.go\.jp\/(\d{4})(\d{2})(\d{2})\/[^"]*"[^>]*>[\s\S]*?<\/a>/g, (all, y, m, d) => {
+  const issued = Date.UTC(+y, +m - 1, +d);
+  if (Date.now() - issued < KANPO_FREE_DAYS * 864e5) return all;
+  return `（官報 ${+y}年${+m}月${+d}日号。インターネット版の無料公開は終了）`;
+});
+const bodyOf = a => expireKanpo(a.body || a.content || '');
 // 絵文字はサイト上に表示しない方針（入稿データに含まれていてもビルド時に除去）
 const EMOJI_RE = /[\u{1F000}-\u{1FAFF}\u{1F1E6}-\u{1F1FF}\u{2600}-\u{27BF}\u{2B50}\u{2B55}\u{FE0F}\u{203C}\u{2049}]/gu;
 const stripEmoji = s => String(s ?? '').replace(EMOJI_RE, '').replace(/(<p>|<li>|<h[1-6][^>]*>)[ \t]+/g, '$1');
+// 本文内のサイト内リンクを今のURLに直す（旧サイトのURL・末尾スラッシュなしは転送が挟まるため）
+// microCMSの入稿データはそのままにして、ビルド時に置き換える
+const OLD_LINKS = {
+  '/service/cayzen-ai/ehs-reseach': '/cayzen/ehsresearch/',
+  '/service': '/',
+  '/seminar/20250213': '/seminar/20250213_cp/',
+};
+const fixLinks = html => String(html ?? '').replace(/href="(?:https?:\/\/eitoss\.com)?(\/[^"#?]*)([#?][^"]*)?"/g, (all, p, rest = '') => {
+  const key = p.replace(/\/$/, '');
+  let to = OLD_LINKS[key];
+  if (!to) {
+    if (p.endsWith('/') || /\.[a-z0-9]+$/i.test(p)) return all; // 正しい形・ファイルへのリンクはそのまま
+    to = p + '/';
+  }
+  return `href="${ORIGIN}${to}${rest}"`;
+});
 // 概要: descriptionフィールドがなければ本文から自動生成
+// 検索結果で切れない長さ（全角120字前後）にそろえる
+const shortDesc = d => { const t = String(d ?? '').replace(/\s+/g, ' ').trim(); return t.length > 120 ? t.slice(0, 119) + '…' : t; };
 const descOf = a => {
-  if (a.description) return stripEmoji(a.description);
+  if (a.description) return shortDesc(stripEmoji(a.description));
   const text = stripEmoji(bodyOf(a)).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
   return text.length > 90 ? text.slice(0, 90) + '…' : text;
 };
 
+// microCMSの画像だけサイズ指定を付ける（サイト内の /assets/ の画像はパラメータが効かないため付けない）
+const isLocalImg = u => String(u || '').startsWith('/');
+const imgParams = (u, q) => isLocalImg(u) ? u : `${u}?${q}`;
+// SNS共有用の画像（og:image）: eyecatch > 共通画像
+const DEFAULT_OG = { url: `${ORIGIN}/assets/og-default.jpg`, width: 1200, height: 630 };
+const ogImageOf = a => {
+  const u = a.eyecatch?.url;
+  if (!u) return DEFAULT_OG;
+  if (isLocalImg(u)) return { url: ORIGIN + u, width: a.eyecatch.width || 1280, height: a.eyecatch.height || 720 };
+  return { url: `${u}?w=1200&h=630&fit=crop&fm=jpg`, width: 1200, height: 630 };
+};
+// 構造化データ（JSON-LD）。</script> で閉じられないよう < をエスケープ
+const jsonLd = obj => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, '\\u003c')}</script>`;
+const ORG_LD = { '@type': 'Organization', name: 'エイトス株式会社', url: `${ORIGIN}/`, logo: `${ORIGIN}/icon-192.png` };
+const breadcrumbLd = items => ({
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: items.map(([name, p], i) => ({ '@type': 'ListItem', position: i + 1, name, ...(p ? { item: ORIGIN + p } : {}) })),
+});
+const articleLd = (a, p, type = 'Article') => ({
+  '@context': 'https://schema.org', '@type': type,
+  headline: stripEmoji(a.title).slice(0, 110),
+  datePublished: dateOf(a),
+  dateModified: a.revisedAt || a.updatedAt || dateOf(a),
+  image: [ogImageOf(a).url],
+  author: ORG_LD, publisher: ORG_LD,
+  mainEntityOfPage: ORIGIN + p,
+});
+
 // 一覧サムネイル: eyecatch > 本文先頭の画像
 const thumbOf = a => {
-  if (a.eyecatch?.url) return a.eyecatch.url + '?w=640&fm=webp';
+  if (a.eyecatch?.url) return imgParams(a.eyecatch.url, 'w=640&fm=webp');
   const m = bodyOf(a).match(/<img[^>]+src="([^"]+)"/);
   return m ? m[1] : null;
 };
@@ -118,6 +173,7 @@ html{scroll-behavior:smooth;scroll-padding-top:130px}
 body{font-family:"Noto Sans JP",sans-serif;font-size:17.5px;color:var(--ink);line-height:1.8;background:var(--white);-webkit-font-smoothing:antialiased}
 img{max-width:100%;height:auto;display:block}
 h1,h2,h3{letter-spacing:.08em;text-wrap:balance}
+h1{word-break:auto-phrase}
 a{color:var(--teal-700);text-decoration:none}
 .container{max-width:1080px;margin:0 auto;padding:0 20px}
 .btn{display:inline-block;padding:16px 30px;border-radius:8px;font-weight:500;font-size:17.5px;text-align:center;transition:transform .15s ease,box-shadow .15s ease;box-shadow:0 4px 14px rgba(16,104,120,.25)}
@@ -163,17 +219,21 @@ article.post{max-width:760px;margin:0 auto}
 .post-eyecatch{border-radius:14px;overflow:hidden;box-shadow:0 14px 34px rgba(16,104,120,.14);margin:26px 0 36px}
 .article-body{font-size:17px;overflow-wrap:break-word}
 .article-body a{word-break:break-all}
-.article-body h1,.article-body h2{font-size:25.5px;font-weight:500;line-height:1.5;margin:46px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--teal-050)}
-.article-body h3{font-size:20.5px;font-weight:500;margin:36px 0 12px;padding-left:12px;border-left:4px solid var(--teal-500)}
+.article-body h1,.article-body h2{word-break:auto-phrase;text-wrap:balance;font-size:25.5px;font-weight:500;line-height:1.5;margin:46px 0 16px;padding:12px 18px;background:var(--teal-050);border-radius:10px}
+.article-body h3{word-break:auto-phrase;text-wrap:balance;font-size:20.5px;font-weight:700;color:var(--teal-900);margin:36px 0 12px}
 .article-body h4{font-size:18px;font-weight:500;margin:28px 0 10px}
 .article-body p{margin:0 0 1.3em}
 .article-body ul,.article-body ol{margin:0 0 1.3em;padding-left:1.5em}
 .article-body li{margin-bottom:.4em}
 .article-body a{text-decoration:underline;text-underline-offset:3px}
 .article-body img{border-radius:10px;margin:8px 0 20px;box-shadow:0 8px 22px rgba(16,104,120,.12)}
-.article-body blockquote{background:var(--teal-050);border-left:4px solid var(--teal-500);border-radius:0 10px 10px 0;padding:16px 20px;margin:0 0 1.3em;color:var(--gray)}
+.article-body figure{margin:28px 0 32px}
+.article-body figure img{display:block;width:100%;height:auto;margin:0}
+.article-body figcaption{font-size:14.5px;color:var(--gray);text-align:center;margin-top:10px;line-height:1.6}
+.article-body blockquote{background:var(--teal-050);border-radius:10px;padding:16px 20px;margin:0 0 1.3em;color:var(--gray)}
 .article-body blockquote p:last-child{margin-bottom:0}
-.article-body table{border-collapse:collapse;width:100%;margin:0 0 1.3em;font-size:15.5px}
+.article-body .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 1.3em}
+.article-body table{border-collapse:collapse;width:100%;margin:0;font-size:15.5px}
 .article-body th,.article-body td{border:1px solid var(--line);padding:10px 12px;text-align:left}
 .article-body th{background:var(--teal-050);font-weight:500}
 .article-body pre{background:#0f2e33;color:#e8f2f4;border-radius:10px;padding:16px 18px;overflow-x:auto;font-size:14.5px;margin:0 0 1.3em}
@@ -237,7 +297,7 @@ header.gh{position:fixed;top:0;left:0;right:0;background:rgba(255,255,255,.96);b
 .news-row.nr-hidden{display:none}
 .news-more{background:none;border:none;box-shadow:none;padding:6px 10px;font-family:inherit;font-size:16.5px;font-weight:500;color:var(--teal-700);cursor:pointer}
 .news-more:hover{text-decoration:underline;text-underline-offset:4px}
-.news-row{display:flex;gap:22px;align-items:baseline;padding:18px 10px;border-bottom:1px solid var(--line);font-size:16px;color:var(--ink)}
+.news-row{display:flex;gap:22px;align-items:baseline;padding:16px 18px;margin-bottom:8px;background:#f6f9fa;border-radius:8px;font-size:16px;color:var(--ink)}
 .news-row time{flex:0 0 auto;color:var(--teal-500);font-weight:500;font-family:"Poppins","Noto Sans JP",sans-serif}
 .news-row:hover .t{color:var(--teal-700)}
 @media(max-width:640px){.news-row{flex-direction:column;gap:4px}}
@@ -247,7 +307,7 @@ header.gh{position:fixed;top:0;left:0;right:0;background:rgba(255,255,255,.96);b
 .chip-archive{background:var(--teal-700);color:#fff}
 .sem-info{background:var(--teal-050);border-radius:12px;padding:18px 22px;margin:0 0 26px;font-size:16px}
 .sem-section{margin-bottom:56px}
-.sem-section .sem-heading{font-size:23.5px;font-weight:500;padding-left:14px;border-left:5px solid var(--teal-500);margin-bottom:22px}
+.sem-section .sem-heading{font-size:23.5px;font-weight:700;color:var(--teal-900);margin-bottom:22px}
 .video-wrap{position:relative;padding-top:56.25%;background:#0b4e5b;border-radius:14px;overflow:hidden;box-shadow:0 14px 34px rgba(16,104,120,.16);margin:26px 0 36px}
 .video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .sem-apply{margin:30px 0 10px;text-align:center}
@@ -265,10 +325,9 @@ footer .copy{font-size:12.5px;color:rgba(255,255,255,.55);text-align:center;marg
 `;
 
 const MARK = `<svg width="28" height="28" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8 a42 42 0 1 0 29.7 12.3 l-12.7 12.7 a24 24 0 1 1 -17 -7 z" fill="#106878"/></svg>`;
-const FAVICON = `data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"%3E%3Cpath d="M50 8 a42 42 0 1 0 29.7 12.3 l-12.7 12.7 a24 24 0 1 1 -17 -7 z" fill="%23106878"/%3E%3C/svg%3E`;
 
 // depth: サイトルートまでの相対パス（一覧=1階層, 記事=2階層）
-function chrome(depth, bodyHtml, { title, description, canonicalPath, ogType = 'website' }) {
+function chrome(depth, bodyHtml, { title, description, canonicalPath, ogType = 'website', ogImage = DEFAULT_OG, ld = [] }) {
   const rel = '../'.repeat(depth);
   return `<!DOCTYPE html>
 <html lang="ja">
@@ -297,7 +356,16 @@ function chrome(depth, bodyHtml, { title, description, canonicalPath, ogType = '
 <meta property="og:type" content="${ogType}">
 <link rel="canonical" href="${ORIGIN}${canonicalPath}">
 <meta property="og:url" content="${ORIGIN}${canonicalPath}">
-<link rel="icon" type="image/svg+xml" href='${FAVICON}'>
+<meta property="og:image" content="${esc(ogImage.url)}">
+<meta property="og:image:width" content="${ogImage.width}">
+<meta property="og:image:height" content="${ogImage.height}">
+<meta property="og:site_name" content="エイトス株式会社">
+<meta name="twitter:card" content="summary_large_image">
+${ld.map(jsonLd).join('\n')}
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
@@ -317,6 +385,7 @@ function chrome(depth, bodyHtml, { title, description, canonicalPath, ogType = '
             <a href="${rel}cayzen/ehsresearch/">EHS Research</a>
             <a href="${rel}cayzen/chemicalmanagement/">EHS Research｜化学物質管理</a>
             <a href="${rel}cayzen/overseasregulation/">EHS Research｜海外法規制</a>
+            <a href="${rel}cayzen/riskassessment/">EHS Research｜労働安全リスクアセスメント</a>
             <a href="${rel}cayzen/knowledgemanagement/">Knowledge Management</a>
             <a href="${rel}cayzen/iso/">ISO Support</a>
           </div></div>
@@ -352,6 +421,7 @@ ${bodyHtml}
         <a href="${rel}cayzen/ehsresearch/">Cayzen EHS Research</a>
         <a href="${rel}cayzen/chemicalmanagement/">Cayzen EHS Research｜化学物質管理</a>
         <a href="${rel}cayzen/overseasregulation/">Cayzen EHS Research｜海外法規制</a>
+        <a href="${rel}cayzen/riskassessment/">Cayzen EHS Research｜労働安全リスクアセスメント</a>
         <a href="${rel}cayzen/knowledgemanagement/">Cayzen Knowledge Management</a>
         <a href="${rel}cayzen/iso/">Cayzen ISO Support</a>
       </nav>
@@ -424,6 +494,30 @@ ${articles.length ? `    <div class="col-grid">\n${cards}\n    </div>` : '    <p
 // 記事テーマ別のCTAバナー（タイトルにPPWRを含む記事はPPWR資料、ISOを含む記事はISO資料、それ以外はEHS調査代行）
 // タイトルに「適合宣言書」を含むPPWR記事は、適合宣言書 作成ガイド（Wordテンプレート付き）の資料
 // バナー画像: assets/column_bnr_ppwr_doc.jpg ／ assets/column_bnr_ppwr.jpg ／ assets/column_bnr_iso14001.jpg ／ assets/column_bnr_ehs.jpg
+// EU規制の要点まとめ資料（EUDR・電池規則・機械規則・CSRD・CBAM・WEEE指令）は、タイトルの規制名で選ぶ。
+// EPRの解説記事（タイトルに「電池」「WEEE」を含む）は対象にしないため、「電池規則」「WEEE指令」のように規則名・指令名で判定する
+const EU_DOC_BANNERS = [
+  // 2026年12月：リスクアセスメント対象物（155物質・779物質）のコラム。ピラーと周辺記事4本で共通
+  { re: /リスクアセスメント対象物|裾切値|化学物質管理者|化学物質のリスクアセスメント|SDSの更新/, slug: 'ra-substances-2027', img: 'column_bnr_ra_substances.jpg', alt: '155物質の追加と、779物質の対応漏れを確認。｜対象物質の全件一覧とチェックリストを1冊に｜全18ページ・PDF｜無料で一覧をダウンロード' },
+  // 2026年12月：適合宣言書の記入例（BPA・電池・機械）。規制名だけで判定する下の行より先に置く
+  { re: /再生プラスチック.*適合宣言書|2026\/2376/, slug: 'eu-recycled-plastic-declaration-example', img: 'column_bnr_rplastic_doc.jpg', alt: '再生プラスチックの宣言書はP・A・B・Cの4種類に。｜4つの宣言の書き分けと日英の記入例を1冊に｜全8ページ・PDF｜無料で記入例をダウンロード' },
+  { re: /BPA|ビスフェノール/, slug: 'eu-bpa-declaration-example', img: 'column_bnr_bpa_doc.jpg', alt: 'BPAを使っていなくても、宣言書は必要です。｜必須6項目の解説と日英の記入例を1冊に｜全8ページ・PDF｜無料で記入例をダウンロード' },
+  { re: /電池規則.*適合宣言書/, slug: 'eu-battery-declaration-example', img: 'column_bnr_battery_doc.jpg', alt: 'EU電池規則の適合宣言書、型式・規格・署名欄は大丈夫？｜日英の記入例と電池パスポートの入力準備を1冊に｜全8ページ・PDF｜無料で記入例をダウンロード' },
+  { re: /機械規則.*適合宣言書/, slug: 'eu-machinery-declaration-update', img: 'column_bnr_machinery_doc.jpg', alt: 'EU機械規則、2027年1月に適用。宣言書は直しましたか。｜新旧対照表・修正ポイント・日英の記入例を1冊に｜全8ページ・PDF｜無料で更新ガイドをダウンロード' },
+  { re: /EUDR|森林破壊/, slug: 'eudr', img: 'column_bnr_eudr.jpg', alt: 'EUDR、12月30日に適用開始。いま確認すべきこと｜対象品目・役割ごとの義務・部門別チェックリストを1冊に｜無料で資料をダウンロード' },
+  // 2026年12月：電池規則の記事は、14ページの要点まとめから8ページのチェックリストにCTAを差し替え（元に戻すときは slug: 'eu-battery-regulation', img: 'column_bnr_battery.jpg'）
+  { re: /電池規則/, slug: 'eu-battery-checklist', replaces: 'eu-battery-regulation', img: 'column_bnr_battery_checklist.jpg', alt: 'EU電池規則、2027年2月施行。社内の対応に、もれはないか。｜役割・対象電池・部門別の確認項目をチェックリストに｜全8ページ・PDF｜無料でチェックリストをダウンロード' },
+  { re: /機械規則/, slug: 'eu-machinery-regulation', img: 'column_bnr_machinery.jpg', alt: 'EU機械規則、2027年1月に適用。いま確認すべきこと｜役割と製品の分類・期限一覧・部門別チェックリストを1冊に｜無料で資料をダウンロード' },
+  { re: /CSRD/, slug: 'csrd', img: 'column_bnr_csrd.jpg', alt: 'CSRD、対象が大きく変わった。いま確認すべきこと｜対象の判定・日本の親会社の報告・部門別チェックリストを1冊に｜無料で資料をダウンロード' },
+  { re: /CBAM|炭素国境/, slug: 'cbam', img: 'column_bnr_cbam.jpg', alt: 'CBAM、支払いは2027年から。いま確認すべきこと｜対象品・排出量データ・部門別チェックリストを1冊に｜無料で資料をダウンロード' },
+  { re: /WEEE指令/, slug: 'weee', img: 'column_bnr_weee.jpg', alt: 'WEEE指令、登録は国ごとに。いま確認すべきこと｜生産者の判定・主要4か国・部門別チェックリストを1冊に｜無料で資料をダウンロード' },
+];
+// 本文中の資料リンク（microCMSの本文に直接書かれたもの）も、replaces を持つ資料はバナーと同じ資料に差し替える
+function swapDocLinks(a, html) {
+  const eu = EU_DOC_BANNERS.find(d => d.replaces && d.re.test(a.title || ''));
+  if (!eu) return html;
+  return html.split(`/document/${eu.replaces}/`).join(`/document/${eu.slug}/`);
+}
 function ctaBanner(a) {
   if (/PPWR/i.test(a.title || '') && /適合宣言書/.test(a.title || '')) {
     return `<a class="cta-banner-img" href="../../document/ppwr-declaration-of-conformity/">
@@ -433,6 +527,12 @@ function ctaBanner(a) {
   if (/PPWR/i.test(a.title || '')) {
     return `<a class="cta-banner-img" href="../../document/ppwr/">
         <img src="../../assets/column_bnr_ppwr.jpg" alt="PPWR、施行済み。いま確認すべきこと｜役割ごとの義務・期限一覧・部門別チェックリストを1冊に｜無料で資料をダウンロード" loading="lazy" width="1080" height="300">
+      </a>`;
+  }
+  const eu = EU_DOC_BANNERS.find(d => d.re.test(a.title || ''));
+  if (eu) {
+    return `<a class="cta-banner-img" href="../../document/${eu.slug}/">
+        <img src="../../assets/${eu.img}" alt="${eu.alt}" loading="lazy" width="1080" height="300">
       </a>`;
   }
   if (/iso/i.test(a.title || '')) {
@@ -446,6 +546,33 @@ function ctaBanner(a) {
 }
 
 // 本文の中間（中央に最も近いh2見出しの直前、なければ中央付近の段落の直後）にバナーを挿入
+// 本文の図・写真（data/column-figures/{記事ID}.json）。microCMSの入稿データは変えずに、ビルド時に本文へ差し込む
+// 形式：[{ "after" または "before": 本文中で1回だけ現れる文字列, "src", "width", "height", "srcSp"?, "widthSp"?, "heightSp"?, "alt", "caption" }]
+function figureHtml(f) {
+  const img = `<img src="${esc(f.src)}" alt="${esc(f.alt || '')}" width="${f.width}" height="${f.height}" loading="lazy">`;
+  const pic = f.srcSp ? `<picture><source media="(max-width: 600px)" srcset="${esc(f.srcSp)}" width="${f.widthSp}" height="${f.heightSp}">${img}</picture>` : img;
+  return `<figure>${pic}${f.caption ? `<figcaption>${esc(f.caption)}</figcaption>` : ''}</figure>`;
+}
+// 表がスマホで画面からはみ出さないよう、横スクロールできる枠で囲む
+function wrapTables(html) {
+  return html.replace(/<table[\s>]/g, m => `<div class="table-wrap">${m}`).replace(/<\/table>/g, '</table></div>');
+}
+function insertFigures(a, html) {
+  const file = path.join(ROOT, 'data', 'column-figures', `${a.id}.json`);
+  if (!existsSync(file)) return html;
+  for (const f of JSON.parse(readFileSync(file, 'utf-8'))) {
+    const key = f.after ?? f.before;
+    const i = html.indexOf(key);
+    if (!key || i < 0 || html.indexOf(key, i + 1) >= 0) {
+      console.warn(`[build-columns] ${a.id}: 図の差し込み位置が見つからないか、1か所に決まらないためスキップ: ${String(key).slice(0, 40)}`);
+      continue;
+    }
+    const pos = f.after != null ? i + key.length : i;
+    html = html.slice(0, pos) + '\n' + figureHtml(f) + '\n' + html.slice(pos);
+  }
+  return html;
+}
+
 function insertMidBanner(html, banner) {
   if (!html || html.length < 1200) return html; // 短い記事には入れない
   const mid = html.length / 2;
@@ -501,9 +628,9 @@ function articlePage(a) {
 <main class="section">
   <div class="container">
     <article class="post">
-      ${a.eyecatch?.url && !bodyOf(a).trimStart().startsWith('<img') ? `<div class="post-eyecatch"><img src="${esc(a.eyecatch.url)}?w=1280&fm=webp" alt=""></div>` : ''}
+      ${a.eyecatch?.url && !bodyOf(a).trimStart().startsWith('<img') ? `<div class="post-eyecatch"><img src="${esc(imgParams(a.eyecatch.url, 'w=1280&fm=webp'))}" alt=""></div>` : ''}
       <div class="article-body">
-${insertMidBanner(stripEmoji(bodyOf(a)), ctaBanner(a))}
+${wrapTables(insertFigures(a, insertMidBanner(swapDocLinks(a, fixLinks(stripEmoji(bodyOf(a)))), ctaBanner(a))))}
       </div>
       ${ctaBanner(a)}
       <a class="back-link" href="../">← コラム一覧へ戻る</a>
@@ -517,6 +644,8 @@ ${CTA_TRACKING}`;
     description: descOf(a) || `${a.title}｜エイトス株式会社のコラム`,
     canonicalPath: `/column/${a.id}/`,
     ogType: 'article',
+    ogImage: ogImageOf(a),
+    ld: [articleLd(a, `/column/${a.id}/`), breadcrumbLd([['HOME', '/'], ['コラム', '/column/'], [stripEmoji(a.title)]])],
   });
 }
 
@@ -551,7 +680,7 @@ ${rows || '      <p class="empty">お知らせは準備中です。</p>'}
 
 function newsPage(n) {
   // link はhttp(s)の完全なURLのみ採用（CMSに相対パス等の不正値が入っていても無視）
-  const linkBtn = n.link && /^https?:\/\//.test(n.link) ? `<p style="margin-top:28px"><a class="btn btn-primary" href="${esc(n.link)}" target="_blank" rel="noopener">関連リンクはこちら</a></p>` : '';
+  const linkBtn = n.link && /^https?:\/\//.test(n.link) ? `<p style="margin-top:28px"><a class="btn btn-primary" ${fixLinks(`href="${esc(n.link)}"`)} target="_blank" rel="noopener">関連リンクはこちら</a></p>` : '';
   const body = `<div class="page-head">
   <div class="container">
     <article class="post" style="max-width:760px;margin:0 auto">
@@ -565,7 +694,7 @@ function newsPage(n) {
   <div class="container">
     <article class="post">
       <div class="article-body">
-${stripEmoji(bodyOf(n))}
+${fixLinks(stripEmoji(bodyOf(n)))}
       </div>
       ${linkBtn}
       <a class="back-link" href="../">← ニュース一覧へ戻る</a>
@@ -577,6 +706,7 @@ ${stripEmoji(bodyOf(n))}
     description: descOf(n) || `${n.title}｜エイトス株式会社のお知らせ`,
     canonicalPath: `/news/${n.id}/`,
     ogType: 'article',
+    ld: [articleLd(n, `/news/${n.id}/`, 'NewsArticle'), breadcrumbLd([['HOME', '/'], ['ニュース', '/news/'], [stripEmoji(n.title)]])],
   });
 }
 
@@ -682,7 +812,7 @@ function seminarPage(s) {
       ${s.info ? `<div class="sem-info">${s.info}</div>` : ''}
       ${apply}
       <div class="article-body">
-${stripEmoji(bodyOf(s))}
+${fixLinks(stripEmoji(bodyOf(s)))}
       </div>
       ${apply}
       <div class="post-cta">
@@ -699,9 +829,10 @@ ${stripEmoji(bodyOf(s))}
 </main>`;
   return chrome(2, body, {
     title: `${s.title} - セミナー｜エイトス株式会社`,
-    description: s.description || `${s.title}｜エイトス株式会社のセミナー`,
+    description: shortDesc(s.description) || `${s.title}｜エイトス株式会社のセミナー`,
     canonicalPath: `/seminar/${s.id}/`,
     ogType: 'article',
+    ld: [breadcrumbLd([['HOME', '/'], ['セミナー', '/seminar/'], [stripEmoji(s.title)]])],
   });
 }
 
@@ -723,6 +854,11 @@ async function injectTopNews(items) {
 }
 
 // ---- main ----
+// sitemapの更新日（ページのパス → YYYY-MM-DD）。ビルドしたページの実際の更新日を入れる
+const LASTMOD = new Map();
+const ymd = d => { const t = new Date(d); return isNaN(t) ? null : t.toISOString().slice(0, 10); };
+const modOf = a => ymd(a.revisedAt || a.updatedAt || dateOf(a));
+const setListMod = (p, items) => { const ds = items.map(modOf).filter(Boolean).sort(); if (ds.length) LASTMOD.set(p, ds[ds.length - 1]); };
 let articles;
 if (USE_SAMPLE) {
   articles = SAMPLE;
@@ -757,7 +893,9 @@ try {
 await rm(path.join(ROOT, 'column'), { recursive: true, force: true });
 await mkdir(path.join(ROOT, 'column'), { recursive: true });
 await writeFile(path.join(ROOT, 'column', 'index.html'), listPage(articles));
+setListMod('/column/', articles);
 for (const a of articles) {
+  LASTMOD.set(`/column/${a.id}/`, modOf(a));
   const dir = path.join(ROOT, 'column', a.id);
   await mkdir(dir, { recursive: true });
   await writeFile(path.join(dir, 'index.html'), articlePage(a));
@@ -774,7 +912,9 @@ if (!USE_SAMPLE && API_KEY) {
     await rm(path.join(ROOT, 'news'), { recursive: true, force: true });
     await mkdir(path.join(ROOT, 'news'), { recursive: true });
     await writeFile(path.join(ROOT, 'news', 'index.html'), newsListPage(allNews));
+    setListMod('/news/', allNews);
     for (const n of allNews) {
+      LASTMOD.set(`/news/${n.id}/`, modOf(n));
       const dir = path.join(ROOT, 'news', n.id);
       await mkdir(dir, { recursive: true });
       await writeFile(path.join(dir, 'index.html'), newsPage(n));
@@ -814,7 +954,9 @@ if (!USE_SAMPLE && API_KEY) {
       await rm(path.join(semRoot, entry.name), { recursive: true, force: true });
     }
     await writeFile(path.join(semRoot, 'index.html'), seminarListPage(seminars));
+    setListMod('/seminar/', seminars);
     for (const s of seminars) {
+      LASTMOD.set(`/seminar/${s.id}/`, modOf(s));
       const dir = path.join(semRoot, s.id);
       await mkdir(dir, { recursive: true });
       await writeFile(path.join(dir, 'index.html'), seminarPage(s));
@@ -846,9 +988,17 @@ try {
   pages.push('/');
   await walk(ROOT, '');
   pages.sort();
-  const today = new Date().toISOString().slice(0, 10);
+  // CMS以外のページは、gitの履歴が全部ある環境でだけ最終コミット日を使う（浅いcloneでは日付が正しくないため省略）
+  const { execFileSync } = await import('node:child_process');
+  let fullGit = false;
+  try { fullGit = execFileSync('git', ['rev-parse', '--is-shallow-repository'], { cwd: ROOT }).toString().trim() === 'false'; } catch {}
+  for (const p of pages) {
+    if (LASTMOD.has(p) || !fullGit) continue;
+    const file = p === '/' ? 'index.html' : `${p.slice(1)}index.html`;
+    try { const d = execFileSync('git', ['log', '-1', '--format=%cs', '--', file], { cwd: ROOT }).toString().trim(); if (d) LASTMOD.set(p, d); } catch {}
+  }
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-    pages.map(p => `  <url><loc>${ORIGIN}${p}</loc><lastmod>${today}</lastmod></url>`).join('\n') +
+    pages.map(p => `  <url><loc>${ORIGIN}${p}</loc>${LASTMOD.get(p) ? `<lastmod>${LASTMOD.get(p)}</lastmod>` : ''}</url>`).join('\n') +
     `\n</urlset>\n`;
   await writeFile(path.join(ROOT, 'sitemap.xml'), xml);
   console.log(`[build-columns] sitemap.xml: ${pages.length} URL`);

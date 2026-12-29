@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<!-- コラム「PPWRの規制物質とは？」の本文に入れる図。render.mjs で1枚ずつJPGにして assets/column/ppwr-restricted-substances/ に置く -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../base.css">
+<style>
+/* 図1 重金属と部品 */
+.hm{display:grid;grid-template-columns:340px 1fr;gap:24px;align-items:stretch}
+.lim{background:var(--t9);border-radius:20px;padding:34px 30px;color:#fff;display:flex;flex-direction:column;justify-content:center}
+.lim .lb{font-size:21px;color:#d8eef1;margin-bottom:8px}
+.lim .big{color:#fff;font-size:64px}
+.lim .big small{font-size:28px}
+.lim .el{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:22px 0 18px}
+.lim .el span{background:rgba(255,255,255,.14);border-radius:10px;padding:8px 0;text-align:center;font-size:20px;font-weight:700}
+.lim .nt{font-size:19px;line-height:1.6;color:#e0f1f3;word-break:auto-phrase}
+.parts .card{padding:20px 22px}
+.parts .card h4{font-size:22px;margin-bottom:4px}
+.parts .card p{font-size:18px;word-break:auto-phrase}
+/* 図2 分岐 */
+.top{background:var(--t9);color:#fff;border-radius:16px;padding:22px 28px;text-align:center}
+.top .d{font-size:20px;color:#d8eef1;margin-bottom:4px}
+.top .m{font-size:26px;font-weight:700}
+.fork{display:grid;grid-template-columns:1fr 1fr;gap:24px;justify-items:center}
+.fork .arr{margin:12px 0}
+.br .card{text-align:center;padding:24px 22px}
+.br .card .to{margin-top:14px;background:#fff;border-radius:12px;padding:14px 12px;font-size:22px;font-weight:700;color:var(--t9);word-break:auto-phrase}
+.br .card .to small{display:block;font-size:18px;font-weight:400;color:var(--gray);margin-top:4px}
+.br .card.hl .to{color:var(--t9)}
+.mk{margin-top:22px;background:var(--accbg);border-radius:14px;padding:18px 24px;font-size:20px;line-height:1.6;word-break:auto-phrase}
+.nw{display:inline-block;white-space:nowrap}
+.mk b{color:#8a5200}
+/* スマホ */
+.sp .hm{grid-template-columns:1fr}
+.sp .lim{padding:28px 24px}
+.sp .lim .lb{font-size:23px}
+.sp .lim .el span{font-size:22px}
+.sp .lim .nt{font-size:22px}
+.sp .parts.g2{grid-template-columns:1fr 1fr;gap:14px}
+.sp .parts .card{padding:18px 16px}
+.sp .parts .card h4{font-size:23px}
+.sp .parts .card p{font-size:20px}
+.sp .top .d{font-size:22px}.sp .top .m{font-size:27px;word-break:auto-phrase}
+.sp .fork{gap:14px}
+.sp .br .card{padding:20px 14px}
+.sp .br .card h4{font-size:23px}
+.sp .br .card .to{font-size:23px;padding:12px 8px}
+.sp .br .card .to small{font-size:20px}
+.sp .br.g2{grid-template-columns:1fr 1fr;gap:14px}
+.sp .mk{font-size:22px;padding:16px 18px}
+</style></head><body>
+
+<section class="fig" id="fig-heavy-metals-parts">
+  <div class="ttl">重金属の基準は部品ごとに確認する</div>
+  <div class="sub">基準は包装全体の平均ではない。本体以外の部品や再生材も確認の対象になる</div>
+  <div class="hm">
+    <div class="lim">
+      <div class="lb">4物質の濃度の合計（5条4項）</div>
+      <div class="big">100<small>mg/kg 以下</small></div>
+      <div class="el"><span>鉛</span><span>カドミウム</span><span>水銀</span><span>六価クロム</span></div>
+      <div class="nt">旧指令と同じ数値。PPWRでは技術文書とDoCで適合を示す</div>
+    </div>
+    <div class="grid g2 parts">
+      <div class="card hl"><h4>容器・フィルムの本体</h4><p>包装の主な材料</p></div>
+      <div class="card"><h4>インキ・塗料・顔料</h4><p>黄色・赤色の顔料に使われた例</p></div>
+      <div class="card"><h4>ラベル・接着剤・テープ</h4><p>本体に付ける部品も対象</p></div>
+      <div class="card"><h4>樹脂の安定剤</h4><p>塩ビ樹脂の安定剤に使われた例</p></div>
+      <div class="card"><h4>キャップ・シール・留め具</h4><p>付属部品も対象</p></div>
+      <div class="card acc"><h4>再生材</h4><p>元の製品由来の重金属の混入</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="fig" id="fig-concern-route">
+  <div class="ttl">懸念物質の制限はどこで決まるか</div>
+  <div class="sub">2026年末の報告書を受けて、物質の主な影響によって2つの法令に分かれて制限が検討される</div>
+  <div class="top"><div class="d">2026年12月31日まで</div><div class="m">欧州委員会の報告書（ECHAが協力）</div></div>
+  <div class="fork"><div class="arr"></div><div class="arr"></div></div>
+  <div class="grid g2 br">
+    <div class="card"><h4>健康・環境に影響する物質</h4><div class="to">REACH規則の制限手続き</div></div>
+    <div class="card hl"><h4>リサイクルを妨げる物質</h4><div class="to">PPWRの<span class="nw">リサイクル設計の基準</span><small>委任法令は<span class="nw">2028年1月1日まで</span></small></div></div>
+  </div>
+  <div class="mk"><b>懸念物質を含む包装</b>は、材料ごとの物質名と濃度をデジタルマーキングで表示する（12条、実施法令は<span class="nw">2030年1月1日まで）</span></div>
+</section>
+</body></html>

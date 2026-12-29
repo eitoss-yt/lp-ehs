@@ -1,0 +1,24 @@
+[
+ {
+  "after": "そのほかの要件は、モジュールAで評価できます（モジュールD1・Gも選べます）。</p>",
+  "src": "/assets/column/eu-battery-declaration-of-conformity/modules.jpg",
+  "width": 1280,
+  "height": 635,
+  "srcSp": "/assets/column/eu-battery-declaration-of-conformity/modules-sp.jpg",
+  "widthSp": 720,
+  "heightSp": 924,
+  "alt": "適合性評価の方式と宣言書の7番の関係を示す図。第6・9・10・12・13・14条の要件は、量産品ならモジュールAまたはD1、量産品でないものはモジュールAまたはG。第7条（カーボンフットプリント）・第8条（再生材）は、量産品ならモジュールD1、量産品でないものはモジュールG。モジュールAだけのときは7番に「該当なし」、D1・Gで認証機関が関わるときは認証機関の名称・番号、手続き、証明書を書く。",
+  "caption": "図1　適合性評価の方式と、宣言書の7番（第17条）"
+ },
+ {
+  "after": "見られる人が区分ごとに決まっています。</p>",
+  "src": "/assets/column/eu-battery-declaration-of-conformity/passport-map.jpg",
+  "width": 1280,
+  "height": 660,
+  "srcSp": "/assets/column/eu-battery-declaration-of-conformity/passport-map-sp.jpg",
+  "widthSp": 720,
+  "heightSp": 826,
+  "alt": "適合宣言書と電池パスポートで一致させる情報。1番 型式はパスポートの公開情報のカテゴリーと電池の識別情報、2番 製造者は製造者の識別情報、4番 対象は容量・化学系など、6番 適用規格は当局向けの試験報告書と対応する。宣言書とパスポートを同じ製品データから作ると食い違いを防げる。",
+  "caption": "図2　宣言書と電池パスポートで一致させる情報"
+ }
+]

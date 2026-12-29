@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<!-- コラム「EUDRとは」の本文に入れる図。render.mjs で1枚ずつJPGにして assets/column/eu-eudr-deforestation-regulation/ に置く -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../base.css">
+<style>
+.st{text-align:left;display:flex;flex-direction:column}
+.st .who{font-size:16px;font-weight:700;color:var(--t5);margin-bottom:4px}
+.st h4{font-size:23px;line-height:1.4}
+.st p{font-size:18px;line-height:1.6}
+.st.hl{background:var(--t7)}.st.hl h4,.st.hl p{color:#fff}.st.hl .who{color:#d8eef1}
+.st.co{background:var(--accbg)}.st.co h4{color:#8a5200}.st.co .who{color:#c98419}
+.st .tag{margin-top:auto;padding-top:12px}
+.st .tag span{display:inline-block;background:#fff;border-radius:999px;padding:6px 14px;font-size:16px;font-weight:700;color:var(--t7)}
+.st.hl .tag span{color:var(--t9)}
+.memo{margin-top:22px;background:var(--t05);border-radius:14px;padding:18px 22px;font-size:20px;line-height:1.6}
+.memo b{color:var(--t7)}
+.src{background:var(--t9);color:#fff;border-radius:16px;padding:20px 24px;text-align:center;font-size:24px;font-weight:700}
+.src small{display:block;font-size:18px;font-weight:400;color:#d8eef1;margin-top:4px}
+.down{display:flex;justify-content:center;margin:12px 0}
+.down::after{content:"";border-left:18px solid transparent;border-right:18px solid transparent;border-top:22px solid var(--t3)}
+.card .k{font-family:"Noto Sans JP",sans-serif;font-size:18px}
+.card li{margin-bottom:6px;word-break:auto-phrase}
+.memo,.st p,.sub{word-break:auto-phrase}
+.foot{margin-top:20px;font-size:19px;color:var(--gray);line-height:1.6}
+.sp .st h4{font-size:26px}.sp .st p{font-size:22px}.sp .st .who{font-size:19px}
+.sp .st .tag span{font-size:19px}
+.sp .memo{font-size:22px;word-break:auto-phrase}
+.sp .src{font-size:26px}.sp .src small{font-size:20px;word-break:auto-phrase}
+.sp .card .k{font-size:20px}
+.sp .foot{font-size:22px;word-break:auto-phrase}
+</style></head><body>
+
+<section class="fig" id="fig-roles-flow">
+  <div class="ttl">日本企業はどの立場になるか</div>
+  <div class="sub">多くの場合、DDSを提出するのはEUの輸入者。日本の本社は、生産地の情報を提供する側になる</div>
+  <div class="steps">
+    <div class="st"><div class="who">原材料の生産地</div><h4>農園・森林</h4><p>位置情報（緯度・経度）と生産時期が必要。加工した工場の所在地では足りない</p></div>
+    <div class="sa"></div>
+    <div class="st co"><div class="who">日本の本社</div><h4>製造業（供給元）</h4><p>EUの輸入者から、生産地の位置情報や調達情報の提供を求められる</p><div class="tag"><span>情報を提供</span></div></div>
+    <div class="sa"></div>
+    <div class="st hl"><div class="who">operator</div><h4>EUの輸入者</h4><p>デューデリジェンスを行い、上市・輸出の前にDDSを提出。記録を5年間保存</p><div class="tag"><span>DDSを提出</span></div></div>
+    <div class="sa"></div>
+    <div class="st"><div class="who">川下事業者・トレーダー</div><h4>加工・流通・販売</h4><p>DDSは不要。仕入先・販売先の記録を5年間保存</p><div class="tag"><span>記録を保存</span></div></div>
+  </div>
+  <div class="memo">EU子会社が輸入する商流では、<b>子会社がoperator</b>になる。グループとしてDDSを提出する体制が必要</div>
+</section>
+
+<section class="fig" id="fig-hs-check">
+  <div class="ttl">対象かどうかはHSコードで判定</div>
+  <div class="sub">品目名で決めつけず、附属書Iと照合する。2026/2102の見直しで、3つに分けて考える必要がある</div>
+  <div class="src">EU向けの製品・部材のHSコード<small>附属書I（Annex I）と照合する</small></div>
+  <div class="down"></div>
+  <div class="grid g3">
+    <div class="card hl"><div class="k">2026年12月30日から適用</div><h4>対象</h4><ul><li>家具・木製パレット・紙などの木材製品</li><li>天然ゴム、新品タイヤ、ゴム手袋</li><li>パーム油・大豆・カカオ・コーヒー・牛とその製品</li></ul></div>
+    <div class="card"><div class="k">除外は発効時から</div><h4>対象から除外</h4><ul><li>その他の加硫ゴム製品（4016：シール・パッキン・マットなど）</li><li>コンベヤ・伝動ベルト（4010）</li><li>牛の皮・皮革、更生タイヤ・中古タイヤ など</li></ul></div>
+    <div class="card acc"><div class="k">2027年12月30日から適用</div><h4>新たに追加</h4><ul><li>インスタントコーヒー</li><li>パーム油誘導体の一部（石けんなど）</li><li>冷凍の牛タン</li></ul></div>
+  </div>
+  <div class="foot">廃棄物、中古品、サンプル、通信物、一定の包装材・販促物が対象外であることも明記された</div>
+</section>
+</body></html>

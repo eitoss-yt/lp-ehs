@@ -8,9 +8,11 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', 'G-199DLM16MH');
+  try { sessionStorage.setItem('eitoss_dl_page', location.pathname); sessionStorage.removeItem('eitoss_dl_form'); } catch (_) {}
   window.addEventListener('message', function(e){
     var d = e.data;
     if (!d || d.type !== 'hsFormCallback' || d.eventName !== 'onFormSubmitted') return;
+    try { sessionStorage.setItem('eitoss_dl_form', d.id); } catch (_) {}
     var isContact = d.id === 'de61c417-f176-4c76-af10-c59923cdfd79';
     gtag('event', isContact ? 'contact_submit' : 'document_request', { form_id: d.id });
     if (typeof fbq === 'function') fbq('track', isContact ? 'Contact' : 'Lead', { form_id: d.id });
@@ -25,7 +27,15 @@
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://eitoss.com/document/ehs-research/">
 <meta property="og:url" content="https://eitoss.com/document/ehs-research/">
-<link rel="icon" type="image/svg+xml" href='data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"%3E%3Cpath d="M50 8 a42 42 0 1 0 29.7 12.3 l-12.7 12.7 a24 24 0 1 1 -17 -7 z" fill="%23106878"/%3E%3C/svg%3E'>
+<meta property="og:image" content="https://eitoss.com/assets/doc-ehs.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:site_name" content="エイトス株式会社">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
@@ -91,7 +101,7 @@ header.gh{position:fixed;top:0;left:0;right:0;background:rgba(255,255,255,.96);b
 .breadcrumb a:hover{color:var(--teal-700)}
 main.section{padding:56px 0 80px}
 .doc-section{margin-bottom:56px}
-.doc-section > h2{font-size:23.5px;font-weight:500;padding-left:14px;border-left:5px solid var(--teal-500);margin-bottom:6px}
+.doc-section > h2{font-size:23.5px;font-weight:700;color:var(--teal-900);margin-bottom:6px}
 .doc-section > p.note{font-size:15px;color:var(--gray);margin-bottom:22px;padding-left:19px}
 .doc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
 .doc-card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 10px 26px rgba(16,104,120,.10);transition:transform .15s ease,box-shadow .15s ease;display:flex;flex-direction:column}
@@ -106,12 +116,12 @@ main.section{padding:56px 0 80px}
 .doc-detail{display:grid;grid-template-columns:1fr 400px;gap:40px;align-items:start}
 .doc-info .cover{border-radius:14px;overflow:hidden;box-shadow:0 14px 34px rgba(16,104,120,.14);margin-bottom:26px}
 .doc-info .desc{font-size:16.5px;color:var(--ink)}
-.doc-info h3{font-size:20.5px;font-weight:500;margin:32px 0 12px;padding-left:12px;border-left:4px solid var(--teal-500)}
+.doc-info h3{font-size:20.5px;font-weight:500;margin:32px 0 12px}
 .doc-info ol,.doc-info ul{margin:0 0 1.3em;padding-left:1.5em}
 .doc-info li{margin-bottom:.4em;font-size:16px}
 .doc-info li p{margin:0}
 .form-card{background:#fff;border-radius:16px;box-shadow:0 16px 40px rgba(16,104,120,.16);padding:28px 26px;position:sticky;top:140px}
-.form-card h2{font-size:19.5px;font-weight:500;margin-bottom:4px;color:var(--teal-900)}
+.form-card h2{word-break:auto-phrase;text-wrap:balance;font-size:19.5px;font-weight:500;margin-bottom:4px;color:var(--teal-900)}
 .form-card p.note{font-size:14px;color:var(--gray);margin-bottom:18px}
 .form-wrap{min-height:320px}
 .thanks-box{max-width:640px;margin:0 auto;text-align:center;background:#fff;border-radius:16px;box-shadow:0 16px 40px rgba(16,104,120,.12);padding:50px 30px}
@@ -161,6 +171,7 @@ footer .copy{font-size:12.5px;color:rgba(255,255,255,.55);text-align:center;marg
             <a href="../../cayzen/ehsresearch/">EHS Research</a>
             <a href="../../cayzen/chemicalmanagement/">EHS Research｜化学物質管理</a>
             <a href="../../cayzen/overseasregulation/">EHS Research｜海外法規制</a>
+            <a href="../../cayzen/riskassessment/">EHS Research｜労働安全リスクアセスメント</a>
             <a href="../../cayzen/knowledgemanagement/">Knowledge Management</a>
             <a href="../../cayzen/iso/">ISO Support</a>
           </div></div>
@@ -227,6 +238,7 @@ footer .copy{font-size:12.5px;color:rgba(255,255,255,.55);text-align:center;marg
         <a href="../../cayzen/ehsresearch/">Cayzen EHS Research</a>
         <a href="../../cayzen/chemicalmanagement/">Cayzen EHS Research｜化学物質管理</a>
         <a href="../../cayzen/overseasregulation/">Cayzen EHS Research｜海外法規制</a>
+        <a href="../../cayzen/riskassessment/">Cayzen EHS Research｜労働安全リスクアセスメント</a>
         <a href="../../cayzen/knowledgemanagement/">Cayzen Knowledge Management</a>
         <a href="../../cayzen/iso/">Cayzen ISO Support</a>
       </nav>

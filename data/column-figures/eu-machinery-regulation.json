@@ -1,0 +1,32 @@
+[
+ {
+  "after": "受注日や製造日ではなく、EU市場への上市日で判断します。</p>",
+  "src": "/assets/column/eu-machinery-regulation/placing-date.jpg",
+  "width": 1280,
+  "height": 719,
+  "srcSp": "/assets/column/eu-machinery-regulation/placing-date-sp.jpg",
+  "widthSp": 720,
+  "heightSp": 1069,
+  "alt": "上市日で適用が分かれることを示す図。旧指令で型式認証を受けた同じ型式の機械でも、個体ごとに上市日を確認する。2027年1月20日より前に上市するものは機械指令（Directive 2006/42/EC）の旧指令品として管理し、2027年1月20日以降に上市するものは機械規則（Regulation (EU) 2023/1230）の対象で、旧指令の宣言書は使えない。判断の基準は受注日や製造日ではなく、EU市場への上市日。",
+  "caption": "図1　同じ型式でも、個体の上市日で適用が分かれる"
+ },
+ {
+  "after": "製造者の義務を負います（17条）。</p>",
+  "src": "/assets/column/eu-machinery-regulation/manufacturer.jpg",
+  "width": 1280,
+  "height": 831,
+  "srcSp": "/assets/column/eu-machinery-regulation/manufacturer-sp.jpg",
+  "widthSp": 720,
+  "heightSp": 1459,
+  "alt": "製造者の義務を負う者を示す図。自社の機械をEU市場に出す日本の本社は製造者。EU子会社は商流によって輸入者、販売者、認定代理人のいずれかになる。次の場合は製造者の義務を負う：自社ブランドで上市する場合（17条）、機械の適合性に影響する改造をした場合（17条）、上市後に新たな危険を生じさせる変更などの大幅な改造をした場合（3条(16)・18条、ソフトウェアの更新も対象になり得る）。EU子会社が輸入者になる場合は、子会社の名称と連絡先を機械に表示する（13条(3)）。",
+  "caption": "図2　EU子会社の役割と、製造者の義務を負う場面"
+ },
+ {
+  "before": "<h3>接続機に求められること（1.1.9・1.2.1）</h3>",
+  "src": "/assets/column/eu-machinery-regulation/robot-cell-photo.jpg",
+  "width": 1280,
+  "height": 800,
+  "alt": "安全柵で囲まれた産業用ロボットとマシニングセンタの自動加工セル",
+  "caption": "ネットワークに接続する機械には、改ざんからの保護などの要求が加わる（写真はイメージ）"
+ }
+]

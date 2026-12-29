@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<!-- コラム「EUのEPR（拡大生産者責任）とは？」の本文に入れる図。render.mjs で1枚ずつJPGにして assets/column/eu-epr-extended-producer-responsibility/ に置く -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../base.css">
+<style>
+.nw{display:inline-block;white-space:nowrap}
+/* 図1 ルールが決まる仕組み */
+.tier{display:grid;grid-template-columns:190px 1fr;gap:20px;align-items:stretch}
+.tier .lv{border-radius:16px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:14px 10px;font-size:22px;font-weight:700;line-height:1.4}
+.tier .lv small{display:block;font-size:17px;font-weight:400;margin-top:4px}
+.lv.a{background:var(--t9);color:#fff}.lv.a small{color:#d8eef1}
+.lv.b{background:var(--t7);color:#fff}.lv.b small{color:#e0f1f3}
+.lv.c{background:var(--accbg);color:#8a5200}.lv.c small{color:var(--gray)}
+.tier .bx{background:var(--t05);border-radius:16px;padding:20px 24px;font-size:20px;line-height:1.6;word-break:auto-phrase}
+.tier .bx b{color:var(--t9)}
+.tier .g4 .card{background:var(--t05);padding:16px 18px}
+.tier .g4 .card h4{font-size:22px;margin-bottom:2px}
+.tier .g4 .card p{font-size:17px;line-height:1.5;word-break:auto-phrase}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.chips span{background:#fff;border-radius:999px;padding:6px 16px;font-size:19px;font-weight:700;color:var(--t7)}
+.down{display:grid;grid-template-columns:190px 1fr;gap:20px}
+.down .arr{justify-self:center;margin:8px 0}
+/* 図2 認定代理人 */
+.prop{background:var(--t05);border-radius:16px;padding:18px 26px;font-size:20px;line-height:1.6;margin-bottom:22px;word-break:auto-phrase}
+.prop b{color:var(--t9)}
+.vs .card{padding:28px 28px 30px}
+.vs .card .k{font-family:"Noto Sans JP",sans-serif;font-size:20px}
+.vs .card h4{font-size:27px;margin-bottom:14px}
+.vs .res{border-radius:12px;background:#fff;padding:14px 18px;font-size:22px;font-weight:700;color:var(--t9);margin-bottom:12px;word-break:auto-phrase}
+.vs .card.acc .res{color:#8a5200}
+.vs .card p{word-break:auto-phrase}
+/* スマホ */
+.sp .tier,.sp .down{grid-template-columns:1fr;gap:12px}
+.sp .down{gap:0}
+.sp .down>div:first-child{display:none}
+.sp .tier .lv{font-size:25px;padding:14px;flex-direction:row;align-items:baseline;justify-content:center}
+.sp .tier .lv small{font-size:20px;display:inline;margin-left:8px}
+.sp .tier .bx{font-size:22px;padding:18px 18px}
+.sp .tier .g4{grid-template-columns:1fr 1fr;gap:12px}
+.sp .tier .g4 .card h4{font-size:24px}
+.sp .tier .g4 .card p{font-size:20px}
+.sp .chips span{font-size:21px}
+.sp .prop{font-size:22px;padding:16px 18px}
+.sp .vs .card h4{font-size:27px}
+.sp .vs .res{font-size:23px}
+</style></head><body>
+
+<section class="fig" id="fig-rule-structure">
+  <div class="ttl">EPRのルールが決まる仕組み</div>
+  <div class="sub">8a条は加盟国向けの最低要件。企業の具体的な義務は、品目別のEU法と各国の国内法で決まる</div>
+  <div class="tier">
+    <div class="lv a">EU共通ルール<small>加盟国向け</small></div>
+    <div class="bx"><b>廃棄物枠組み指令 8a条</b>：役割の明確化、生産者の平等な扱い、報告の仕組み、料金の調整（エコモジュレーション）、認定代理人</div>
+  </div>
+  <div class="down"><div></div><div class="arr"></div></div>
+  <div class="tier">
+    <div class="lv b">品目別のEU法<small>品目ごと</small></div>
+    <div class="grid g4">
+      <div class="card"><h4>包装</h4><p>PPWR 44条・45条</p></div>
+      <div class="card"><h4>電気電子機器</h4><p>WEEE指令 16条</p></div>
+      <div class="card"><h4>電池</h4><p>電池規則 55条・56条</p></div>
+      <div class="card"><h4>繊維・履物</h4><p>改正廃棄物枠組み指令</p></div>
+    </div>
+  </div>
+  <div class="down"><div></div><div class="arr"></div></div>
+  <div class="tier">
+    <div class="lv c">各国の国内法<small>国ごと</small></div>
+    <div class="bx" style="background:var(--accbg)">登録先、報告の頻度、料金の計算方法は国ごとに異なる。販売する国ごとに手続きが必要
+      <div class="chips"><span>登録簿への登録</span><span>PROへの加入</span><span>量の報告</span><span>EPR料金</span><span>認定代理人</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="fig" id="fig-representative">
+  <div class="ttl">認定代理人の義務停止は誰が対象か</div>
+  <div class="sub">環境オムニバス法案は審議中で、内容は確定していない（2026年10月時点）</div>
+  <div class="prop"><b>提案の内容（2025年12月10日）</b>：電池・包装（COM(2025)982）と、廃棄物枠組み指令・WEEE指令など（COM(2025)983）で、他の加盟国で販売する場合の認定代理人の指名義務を<span class="nw">2035年1月1日まで</span>停止する</div>
+  <div class="grid g2 vs">
+    <div class="card"><div class="k">EU域内に拠点がある生産者</div><h4>停止の対象（案）</h4><div class="res">他の加盟国での代理人指名が不要になる可能性</div><p>理事会は停止に慎重な立場と報じられている</p></div>
+    <div class="card acc"><div class="k">EU域外に拠点がある生産者（日本企業など）</div><h4>停止の対象外</h4><div class="res">代理人の指名は引き続き必要</div><p>法案の行方にかかわらず、代理人の選任を前提に準備する</p></div>
+  </div>
+</section>
+</body></html>

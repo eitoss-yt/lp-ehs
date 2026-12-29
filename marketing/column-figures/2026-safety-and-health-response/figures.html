@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<!-- コラム「2026年に向けて、企業の安全衛生対応はどう変わるのか」の本文に入れる図。render.mjs で1枚ずつJPGにして assets/column/2026-safety-and-health-response/ に置く -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../base.css">
+<style>
+.cmp2{display:grid;grid-template-columns:1fr 80px 1fr;align-items:stretch}
+.cmp2 .mid{display:flex;align-items:center;justify-content:center}
+.cmp2 .mid::after{content:"";border-top:22px solid transparent;border-bottom:22px solid transparent;border-left:28px solid var(--t3)}
+.cmp2 .col h3{margin-bottom:22px}
+.it{background:#fff;border-radius:14px;padding:16px 20px;font-size:22px;line-height:1.5;margin-bottom:12px;word-break:auto-phrase}
+.it:last-child{margin-bottom:0}
+.col.new .it{background:#fff}
+.it b{color:var(--t7)}
+.tl3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.tl3 .card{display:flex;flex-direction:column}
+.tl3 .dt{font-family:Poppins,"Noto Sans JP",sans-serif;font-size:30px;font-weight:700;color:var(--t9);margin-bottom:4px}
+.tl3 .lb{font-size:20px;font-weight:700;color:var(--t5);margin-bottom:16px}
+.tl3 ul{list-style:none;padding:0}
+.tl3 li{background:#fff;border-radius:10px;padding:12px 14px;font-size:19px;line-height:1.5;margin-bottom:10px;word-break:auto-phrase}
+.tl3 .pt{margin-top:auto;padding-top:8px;font-size:19px;font-weight:700;color:#8a5200;line-height:1.5;word-break:auto-phrase}
+.tl3 .pt span{display:block;background:var(--accbg);border-radius:10px;padding:12px 14px}
+.sp .cmp2{grid-template-columns:1fr;gap:0}
+.sp .cmp2 .mid{height:60px}
+.sp .cmp2 .mid::after{border-left:22px solid transparent;border-right:22px solid transparent;border-top:28px solid var(--t3);border-bottom:0}
+.sp .it{font-size:24px}
+.sp .tl3{grid-template-columns:1fr;gap:18px}
+.sp .tl3 .dt{font-size:32px}
+.sp .tl3 .lb{font-size:23px}
+.sp .tl3 li,.sp .tl3 .pt{font-size:22px}
+
+.tl3 .tag{display:inline-block;align-self:flex-start;font-size:16px;font-weight:700;border-radius:999px;padding:4px 12px;margin-bottom:12px;background:#fff;color:var(--t5)}
+.tl3 .card.fut{background:var(--accbg)}
+.tl3 .card.fut .lb{color:#b26b00}
+.tl3 .card.fut .tag{color:#b26b00}
+.pl .card h4{font-size:23px}
+.pl .card p{font-size:18px}
+.sp .pl{grid-template-columns:1fr}
+.sp .pl .card h4{font-size:26px}
+.sp .pl .card p{font-size:22px}
+.sp .tl3 .tag{font-size:19px}
+</style></head><body>
+
+<section class="fig" id="fig-pillars">
+  <div class="ttl">2025年改正の6つの柱</div>
+  <div class="sub">労働者と同じ場所で働く個人事業者等も、保護の対象と義務の主体に加わった</div>
+  <div class="grid g3 pl">
+    <div class="card hl"><div class="k">01</div><h4>個人事業者等の安全衛生対策</h4><p>混在作業場所での措置の対象拡大、業務上災害の報告制度、個人事業者等自身への義務付け</p></div>
+    <div class="card"><div class="k">02</div><h4>職場のメンタルヘルス対策</h4><p>50人未満の事業場でもストレスチェックを義務化</p></div>
+    <div class="card"><div class="k">03</div><h4>化学物質による健康障害の防止</h4><p>SDSの通知義務違反への罰則、営業秘密の成分の代替化学名での通知、個人ばく露測定の精度担保</p></div>
+    <div class="card"><div class="k">04</div><h4>機械等による労働災害の防止</h4><p>ボイラー・クレーンなどの検査の民間機関への拡大、特定自主検査・技能講習の不正防止</p></div>
+    <div class="card"><div class="k">05</div><h4>高年齢労働者の労働災害防止</h4><p>特性に配慮した作業環境の改善などが事業者の努力義務に</p></div>
+    <div class="card"><div class="k">06</div><h4>治療と仕事の両立支援</h4><p>両立のための措置が事業者の努力義務に</p></div>
+  </div>
+</section>
+
+<section class="fig" id="fig-calendar">
+  <div class="ttl">施行日は2026年から段階的に</div>
+  <div class="sub">2026年の施行分はすでに始まっている。2027年以降の施行分も早めに準備する</div>
+  <div class="tl3">
+    <div class="card"><div class="dt">2026.1.1</div><div class="tag">施行済み</div><div class="lb">機械等の不正防止</div>
+      <ul><li>特定自主検査の基準</li><li>技能講習の不正防止</li></ul></div>
+    <div class="card"><div class="dt">2026.4.1</div><div class="tag">施行済み</div><div class="lb">多くの項目が施行</div>
+      <ul><li>混在作業の措置の対象を個人事業者等に拡大</li><li>特定機械等の検査の見直し</li><li>高年齢労働者・治療と仕事の両立（努力義務）</li></ul></div>
+    <div class="card"><div class="dt">2026.10.1</div><div class="tag">施行済み</div><div class="lb">個人ばく露測定</div>
+      <ul><li>作業環境測定の一部に位置づけ</li><li>有資格者による実施を義務化</li></ul></div>
+    <div class="card fut"><div class="dt">2027.1.1</div><div class="tag">これから</div><div class="lb">業務上災害の報告</div>
+      <ul><li>個人事業者等の業務上災害の報告制度</li></ul></div>
+    <div class="card fut"><div class="dt">2027.4.1</div><div class="tag">これから</div><div class="lb">個人事業者等への義務</div>
+      <ul><li>個人事業者等自身への義務付け</li><li>作業場所管理事業者の連絡調整</li></ul></div>
+    <div class="card fut"><div class="dt">公布後3〜5年</div><div class="tag">これから</div><div class="lb">政令で定める日</div>
+      <ul><li>50人未満の事業場のストレスチェック（3年以内）</li><li>SDSの通知義務違反への罰則（5年以内）</li></ul></div>
+  </div>
+</section>
+</body></html>

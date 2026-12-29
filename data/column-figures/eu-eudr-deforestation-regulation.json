@@ -1,0 +1,32 @@
+[
+ {
+  "after": "EU向けの製品・部材のHSコードを附属書Iと照合することが出発点です。</p>",
+  "src": "/assets/column/eu-eudr-deforestation-regulation/hs-check.jpg",
+  "width": 1280,
+  "height": 737,
+  "srcSp": "/assets/column/eu-eudr-deforestation-regulation/hs-check-sp.jpg",
+  "widthSp": 720,
+  "heightSp": 1324,
+  "alt": "対象かどうかはHSコードで判定する流れの図。EU向けの製品・部材のHSコードを附属書Iと照合し、3つに分ける。対象（2026年12月30日から適用）：家具・木製パレット・紙などの木材製品、天然ゴム・新品タイヤ・ゴム手袋、パーム油・大豆・カカオ・コーヒー・牛とその製品。対象から除外（発効時から）：その他の加硫ゴム製品（4016：シール・パッキン・マットなど）、コンベヤ・伝動ベルト（4010）、牛の皮・皮革、更生タイヤ・中古タイヤなど。新たに追加（2027年12月30日から適用）：インスタントコーヒー、パーム油誘導体の一部（石けんなど）、冷凍の牛タン。廃棄物、中古品、サンプル、通信物、一定の包装材・販促物は対象外であることも明記された。",
+  "caption": "図1　HSコードで対象・除外・追加に分ける"
+ },
+ {
+  "after": "グループとしてDDSを提出する体制を整える必要があります。</p>",
+  "src": "/assets/column/eu-eudr-deforestation-regulation/roles-flow.jpg",
+  "width": 1280,
+  "height": 605,
+  "srcSp": "/assets/column/eu-eudr-deforestation-regulation/roles-flow-sp.jpg",
+  "widthSp": 720,
+  "heightSp": 1317,
+  "alt": "日本企業の立場を示す流れ図。原材料の生産地（農園・森林）では位置情報（緯度・経度）と生産時期が必要で、加工した工場の所在地では足りない。日本の本社（製造業）はEUの輸入者から位置情報や調達情報の提供を求められる。EUの輸入者（operator）はデューデリジェンスを行い、上市・輸出の前にDDSを提出し、記録を5年間保存する。川下事業者・トレーダーはDDS不要で、仕入先・販売先の記録を5年間保存する。EU子会社が輸入する商流では子会社がoperatorになり、グループとしてDDSを提出する体制が必要。",
+  "caption": "図2　商流の中での日本企業の立場と義務"
+ },
+ {
+  "before": "<h3>まず取り組むべき3つのこと</h3>",
+  "src": "/assets/column/eu-eudr-deforestation-regulation/timber-photo.jpg",
+  "width": 1280,
+  "height": 800,
+  "alt": "木工工場の棚に積まれた製材と木製の家具部材",
+  "caption": "木製の家具・部材も、木材の伐採地までさかのぼった情報が求められる（写真はイメージ）"
+ }
+]

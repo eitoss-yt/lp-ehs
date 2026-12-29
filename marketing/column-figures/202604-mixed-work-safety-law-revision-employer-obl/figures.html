@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<!-- コラム「混在作業で元方・注文者の義務はどこまで？」の本文に入れる図。render.mjs で1枚ずつJPGにして assets/column/202604-mixed-work-safety-law-revision-employer-obl/ に置く -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../base.css">
+<style>
+.top{background:var(--t9);color:#fff;border-radius:18px;padding:24px 28px;text-align:center}
+.top h4{font-size:28px;font-weight:700}
+.top p{font-size:19px;color:#d8eef1;margin-top:4px;word-break:auto-phrase}
+.down{display:flex;justify-content:center;padding:12px 0}
+.down::after{content:"";border-left:22px solid transparent;border-right:22px solid transparent;border-top:26px solid var(--t3)}
+.site{background:var(--t05);border-radius:20px;padding:26px 28px 30px}
+.site .lb{font-size:21px;font-weight:700;color:var(--t7);text-align:center;margin-bottom:18px}
+.site .grid{gap:16px}
+.site .card{background:#fff;text-align:center;padding:22px 18px}
+.site .card.acc{background:var(--accbg)}
+.site .card p{word-break:auto-phrase}
+.tag{display:inline-block;margin-top:12px;border-radius:999px;padding:6px 18px;font-size:18px;font-weight:700;background:var(--t05);color:var(--t7)}
+.card.acc .tag{background:var(--acc);color:#fff}
+.zone{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.zn{border-radius:18px;padding:28px 28px 30px;display:flex;flex-direction:column}
+.zn.a{background:var(--t7);color:#fff}
+.zn.b{background:var(--t05)}
+.zn .q{font-size:20px;font-weight:700;margin-bottom:10px}
+.zn.a .q{color:#d8eef1}.zn.b .q{color:var(--t5)}
+.zn h4{font-size:27px;font-weight:700;line-height:1.45;margin-bottom:18px;word-break:auto-phrase}
+.zn.b h4{color:var(--t9)}
+.zn p{font-size:20px;line-height:1.6;word-break:auto-phrase;margin-bottom:18px}
+.zn .who{margin-top:auto;border-radius:12px;padding:14px 18px;font-size:21px;font-weight:700;background:#fff}
+.zn.a .who{color:var(--t9)}.zn.b .who{color:var(--t9)}
+.contract{margin-top:22px;background:var(--accbg);border-radius:16px;padding:20px 26px;font-size:21px;line-height:1.6;word-break:auto-phrase}
+.contract b{color:#8a5200}
+.sp .top h4{font-size:30px}.sp .top p{font-size:22px}
+.sp .site{padding:24px 18px}
+.sp .site .lb{font-size:23px}
+.sp .tag{font-size:21px}
+.sp .zone{grid-template-columns:1fr;gap:16px}
+.sp .zn .q{font-size:22px}.sp .zn h4{font-size:28px}.sp .zn p{font-size:22px}.sp .zn .who{font-size:23px}
+.sp .contract{font-size:23px}
+</style></head><body>
+
+<section class="fig" id="fig-scope">
+  <div class="ttl">混在作業の保護対象が広がる</div>
+  <div class="sub">2026年4月1日から、元方事業者や注文者の措置義務は個人事業者等も対象になる</div>
+  <div class="top"><h4>元方事業者</h4><p>作業間の連絡調整、安全衛生教育の指導・援助、作業場所の巡視、協議組織の設置・運営</p></div>
+  <div class="down"></div>
+  <div class="site">
+    <div class="lb">同じ作業場所で作業する人（混在作業）</div>
+    <div class="grid g3">
+      <div class="card"><h4>元方事業者の労働者</h4><span class="tag">これまでも対象</span></div>
+      <div class="card"><h4>請負人の労働者</h4><span class="tag">これまでも対象</span></div>
+      <div class="card acc"><h4>個人事業者等</h4><p>一人親方・フリーランスなど</p><span class="tag">改正で追加</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="fig" id="fig-boundary">
+  <div class="ttl">どこまでが自社の責任か</div>
+  <div class="sub">リスクの種類で考える。ただし現場の状況で変わりうるため、契約段階で明確にしておく</div>
+  <div class="zone">
+    <div class="zn a"><div class="q">混在作業によって生じるリスク</div><h4>複数の事業者が同じ場所で作業して、初めて発生する危険</h4><p>例：クレーン作業と同じ区画で別の業者が地上作業</p><div class="who">元方事業者が調整・管理する</div></div>
+    <div class="zn b"><div class="q">個々の作業に固有のリスク</div><h4>個々の請負人が自身の作業で抱える危険</h4><div class="who">当該請負人が一義的に管理する</div></div>
+  </div>
+  <div class="contract"><b>契約で明確にする：</b>責任範囲、個人事業者を配置する際の事前届出、安全衛生教育の受講、保護具、事故時の連絡体制と責任分担</div>
+</section>
+</body></html>

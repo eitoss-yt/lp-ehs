@@ -1,0 +1,32 @@
+[
+ {
+  "before": "<h3>50トン基準は輸入者ごとに全品目を合算</h3>",
+  "src": "/assets/column/eu-cbam-carbon-border-adjustment/steel-bolts-photo.jpg",
+  "width": 1280,
+  "height": 800,
+  "alt": "金属加工工場の棚に積まれた鋼材の束とアルミ形材、ボルト・ナットを入れたコンテナ",
+  "caption": "鉄鋼・アルミは、ボルトや形材などの加工品も対象になる（写真はイメージ）"
+ },
+ {
+  "after": "早めの手配が必要とみられます。</p>",
+  "src": "/assets/column/eu-cbam-carbon-border-adjustment/data-flow.jpg",
+  "width": 1280,
+  "height": 606,
+  "srcSp": "/assets/column/eu-cbam-carbon-border-adjustment/data-flow-sp.jpg",
+  "widthSp": 720,
+  "heightSp": 1236,
+  "alt": "実測値の排出量データが渡る流れの図。第三国の施設の運営者である日本の工場が、前駆体の排出量に自社の工程の排出を足して製品別の埋込排出量を算定する。認定・登録を受けた検証機関が実測値を検証して検証報告を作成する。CBAM登録簿に施設を登録し、検証済みの情報を開示する（8条・10条）。認定CBAM申告者であるEUの顧客が、その情報を年次申告に使い、CBAM証書を購入・引き渡す。実測値を出せないと輸出国の平均に上乗せをした既定値が使われ、鉄鋼・アルミの上乗せは2026年10%、2027年20%、2028年以降30%と段階的に増える。",
+  "caption": "図1　排出量データが日本の工場からEUの顧客に渡る流れ"
+ },
+ {
+  "after": "（第4四半期は2027年1月に公表予定）。</p>",
+  "src": "/assets/column/eu-cbam-carbon-border-adjustment/certificate-cost.jpg",
+  "width": 1280,
+  "height": 726,
+  "srcSp": "/assets/column/eu-cbam-carbon-border-adjustment/certificate-cost-sp.jpg",
+  "widthSp": 720,
+  "heightSp": 1518,
+  "alt": "EUの顧客が負担するコストの式。埋込排出量から、EU域内の工場への無償割当に相当する分と、第三国で支払った炭素価格を差し引いたものが証書の数。証書の数にEU ETSに連動する証書の価格を掛けたものがEUの顧客のコスト。証書1枚は埋込排出量1トン（CO2換算）。2026年の輸入分の証書の価格は1枚あたり第1四半期75.36ユーロ、第2四半期75.28ユーロ、第3四半期82.32ユーロで、第4四半期は2027年1月に公表予定。2026年の輸入分は2027年2月1日から証書を購入し、2027年9月30日までに初回の申告と引渡しを行う。",
+  "caption": "図2　CBAMのコストは「証書の数」と「証書の価格」で決まる"
+ }
+]

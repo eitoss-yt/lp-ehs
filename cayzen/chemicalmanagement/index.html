@@ -8,9 +8,11 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', 'G-199DLM16MH');
+  try { sessionStorage.setItem('eitoss_dl_page', location.pathname); sessionStorage.removeItem('eitoss_dl_form'); } catch (_) {}
   window.addEventListener('message', function(e){
     var d = e.data;
     if (!d || d.type !== 'hsFormCallback' || d.eventName !== 'onFormSubmitted') return;
+    try { sessionStorage.setItem('eitoss_dl_form', d.id); } catch (_) {}
     var isContact = d.id === 'de61c417-f176-4c76-af10-c59923cdfd79';
     gtag('event', isContact ? 'contact_submit' : 'document_request', { form_id: d.id });
     if (typeof fbq === 'function') fbq('track', isContact ? 'Contact' : 'Lead', { form_id: d.id });
@@ -25,7 +27,15 @@
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://eitoss.com/cayzen/chemicalmanagement/">
 <meta property="og:url" content="https://eitoss.com/cayzen/chemicalmanagement/">
-<link rel="icon" type="image/svg+xml" href='data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"%3E%3Cpath d="M50 8 a42 42 0 1 0 29.7 12.3 l-12.7 12.7 a24 24 0 1 1 -17 -7 z" fill="%23106878"/%3E%3C/svg%3E'>
+<meta property="og:image" content="https://eitoss.com/assets/og-default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="エイトス株式会社">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
@@ -427,6 +437,7 @@ footer .copy{font-size:12.5px;color:rgba(255,255,255,.55);text-align:center;marg
           <a href="../../cayzen/ehsresearch/">EHS Research</a>
           <a href="../../cayzen/chemicalmanagement/">EHS Research｜化学物質管理</a>
           <a href="../../cayzen/overseasregulation/">EHS Research｜海外法規制</a>
+          <a href="../../cayzen/riskassessment/">EHS Research｜労働安全リスクアセスメント</a>
           <a href="../../cayzen/knowledgemanagement/">Knowledge Management</a>
           <a href="../../cayzen/iso/">ISO Support</a>
           </div></div>
@@ -987,6 +998,7 @@ footer .copy{font-size:12.5px;color:rgba(255,255,255,.55);text-align:center;marg
         <a href="../../cayzen/ehsresearch/">Cayzen EHS Research</a>
         <a href="../../cayzen/chemicalmanagement/">Cayzen EHS Research｜化学物質管理</a>
         <a href="../../cayzen/overseasregulation/">Cayzen EHS Research｜海外法規制</a>
+        <a href="../../cayzen/riskassessment/">Cayzen EHS Research｜労働安全リスクアセスメント</a>
         <a href="../../cayzen/knowledgemanagement/">Cayzen Knowledge Management</a>
         <a href="../../cayzen/iso/">Cayzen ISO Support</a>
       </nav>

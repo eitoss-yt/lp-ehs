@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<!-- コラム「米国大気浄化法とは」の本文に入れる図。render.mjs で1枚ずつJPGにし、assets/column/us-clean-air-act/ に置く -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../base.css">
+<style>
+.layers{display:flex;flex-direction:column;gap:14px}
+.ly{display:grid;grid-template-columns:90px 1fr 250px;align-items:center;border-radius:16px;padding:22px 28px;gap:24px}
+.ly .no{font-family:Poppins,sans-serif;font-size:40px;font-weight:700;text-align:center}
+.ly .nm{font-size:26px;font-weight:700}
+.ly .ds{font-size:19px;margin-top:4px;line-height:1.55;word-break:auto-phrase}
+.ly .bd{border-radius:999px;padding:10px 0;text-align:center;font-size:20px;font-weight:700}
+.l1{background:var(--t9);color:#fff}.l1 .ds{color:#d8eef1}.l1 .bd{background:#fff;color:var(--t9)}
+.l2{background:var(--t7);color:#fff}.l2 .ds{color:#e0f1f3}.l2 .bd{background:#fff;color:var(--t7)}
+.l3{background:var(--t05);color:var(--ink)}.l3 .no{color:var(--t5)}.l3 .nm{color:var(--t9)}.l3 .ds{color:var(--gray)}.l3 .bd{background:#fff;color:var(--t7)}
+.tip{margin-top:22px;border-radius:14px;padding:18px 24px;background:var(--accbg);font-size:20px;line-height:1.6;word-break:auto-phrase}
+.nw{white-space:nowrap}
+.tip b{color:#8a5200;white-space:nowrap}
+.st .ex{margin-top:12px;border-radius:10px;background:#fff;padding:10px 10px;font-size:16px;line-height:1.5;color:var(--gray);word-break:auto-phrase}
+.st.acc{background:var(--accbg)}.st.acc .n{background:var(--acc)}.st.acc h4{color:#8a5200}
+.sp .ly{grid-template-columns:56px 1fr;gap:14px;padding:22px 20px}
+.sp .ly .no{font-size:38px}
+.sp .ly .nm{font-size:27px;line-height:1.4}
+.sp .ly .ds{font-size:22px}
+.sp .ly .bd{grid-column:2;justify-self:start;padding:8px 22px;font-size:21px}
+.sp .tip{font-size:22px;padding:16px 18px}
+.sp .st .ex{font-size:20px}
+</style></head><body>
+
+<section class="fig" id="fig-three-tiers">
+  <div class="ttl">連邦・州・地域の3層で確認する</div>
+  <div class="sub">EPAが基準を定め、州が許可や監督の実務を担う。州や地域は連邦より厳しい規則を持てる</div>
+  <div class="layers">
+    <div class="ly l1"><div class="no">1</div><div><div class="nm">連邦（EPA）</div><div class="ds">NAAQS、NSPS、NESHAPなど全国一律の基準を定める</div></div><div class="bd">基準を決める</div></div>
+    <div class="ly l2"><div class="no">2</div><div><div class="nm">州の環境部局</div><div class="ds">州実施計画（SIP）を作りEPAの承認を受ける。許可の発行、立入検査<span class="nw">（例：テキサス州TCEQ）</span></div></div><div class="bd">許可・監督</div></div>
+    <div class="ly l3"><div class="no">3</div><div><div class="nm">地域の大気管理区</div><div class="ds">塗料・溶剤のVOC含有量、ボイラーのNOxなどの独自規則<span class="nw">（例：カリフォルニア州SCAQMD）</span></div></div><div class="bd">より厳しい規則も</div></div>
+  </div>
+  <div class="tip">連邦の基準が緩和されても、<b>州の規制、SIPの要件、発行済みの許可条件</b>はそれだけでは変わらない</div>
+</section>
+
+<section class="fig" id="fig-rule-stages">
+  <div class="ttl">見直しは「確定するまで現行ルール」</div>
+  <div class="sub">EPAの見直しは段階ごとに扱いが違う。対応を緩めるのは、発効と訴訟、許可条件の変更を確かめてから</div>
+  <div class="steps">
+    <div class="st"><div class="n">1</div><h4>見直し案の公表</h4><p>提案の段階では現行の基準が有効</p><div class="ex">例：EtO滅菌施設のNESHAP、GHGRP</div></div>
+    <div class="sa"></div>
+    <div class="st"><div class="n">2</div><h4>最終化・発効</h4><p>最終規則が発効するまでは現行の基準が有効</p><div class="ex">例：危険性認定の撤回（2026年4月20日発効）</div></div>
+    <div class="sa"></div>
+    <div class="st acc"><div class="n">3</div><h4>訴訟</h4><p>取り消されれば元に戻る可能性がある</p><div class="ex">例：危険性認定の撤回は、州や環境団体が提訴済み</div></div>
+    <div class="sa"></div>
+    <div class="st"><div class="n">4</div><h4>許可条件の変更</h4><p>許可に残る要件は、変更手続を経るまで守る</p></div>
+  </div>
+</section>
+</body></html>

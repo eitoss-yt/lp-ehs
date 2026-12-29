@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<!-- コラム「個人ばく露測定の測定精度担保（2026年10月1日施行）」の本文に入れる図。render.mjs で1枚ずつJPGにして assets/column/202610-kojin-bakuro-sokutei-anei-law-revision/ に置く -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../base.css">
+<style>
+.st{display:flex;flex-direction:column;padding:20px 14px}
+.st .n{width:auto;border-radius:999px;padding:0 14px;font-size:18px;height:38px}
+.st h4{font-size:21px;line-height:1.4}
+.st p{font-size:17px}
+.st.hl{background:var(--t7)}.st.hl h4,.st.hl p{color:#fff}.st.hl .n{background:#fff;color:var(--t7)}
+.sa{flex:0 0 26px}
+.br{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+.bx{border-radius:16px;padding:20px 22px;background:var(--t05)}
+.bx.acc{background:var(--accbg)}
+.bx .q{font-size:19px;font-weight:700;color:var(--t5);margin-bottom:6px}
+.bx.acc .q{color:#b26b00}
+.bx p{font-size:19px;line-height:1.6;word-break:auto-phrase}
+.bx ol{margin-top:6px;padding-left:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.bx ol li{background:#fff;border-radius:999px;padding:5px 14px;font-size:17px;font-weight:700;color:var(--t9)}
+.bx ol li:last-child{color:#8a5200}
+.who{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.ph{border-radius:18px;padding:24px 22px 26px;display:flex;flex-direction:column}
+.ph.d{background:var(--t9);color:#fff}.ph.s{background:var(--t7);color:#fff}.ph.a{background:var(--t05)}
+.ph .k{font-size:19px;font-weight:700;margin-bottom:6px}
+.ph.d .k,.ph.s .k{color:#d8eef1}.ph.a .k{color:var(--t5)}
+.ph h4{font-size:26px;font-weight:700;margin-bottom:14px}
+.ph.a h4{color:var(--t9)}
+.ph .m{background:#fff;color:var(--ink);border-radius:12px;padding:14px 16px;font-size:19px;line-height:1.55;word-break:auto-phrase}
+.ph .m b{color:var(--t9)}
+.ph .sub2{margin-top:10px;border-radius:12px;padding:12px 16px;font-size:17px;line-height:1.55;background:rgba(255,255,255,.14);word-break:auto-phrase}
+.ph.a .sub2{background:#fff}
+.chk{margin-top:22px;background:var(--accbg);border-radius:16px;padding:18px 24px;font-size:20px;line-height:1.6;word-break:auto-phrase}
+.chk b{color:#8a5200}
+.sp .st{padding:18px 20px}
+.sp .st h4{font-size:26px}.sp .st p{font-size:22px}
+.sp .st .n{font-size:21px;height:42px}
+.sp .br{grid-template-columns:1fr}
+.sp .bx .q{font-size:23px}.sp .bx p{font-size:22px}.sp .bx ol li{font-size:21px}
+.sp .who{grid-template-columns:1fr}
+.sp .ph .k{font-size:22px}.sp .ph h4{font-size:28px}.sp .ph .m{font-size:22px}.sp .ph .sub2{font-size:21px}
+.sp .chk{font-size:22px}
+</style></head><body>
+
+<section class="fig" id="fig-flow">
+  <div class="ttl">確認測定が必要かの判断フロー</div>
+  <div class="sub">推定値は濃度基準値の1/2と、実測値は濃度基準値そのもの（100％）と比べる</div>
+  <div class="steps">
+    <div class="st"><div class="n">前提</div><h4>3条件の確認</h4><p>濃度基準値設定物質を、屋内作業場で、製造・取り扱っている</p></div>
+    <div class="sa"></div>
+    <div class="st"><div class="n">Step1</div><h4>推定ばく露濃度を算出</h4><p>CREATE-SIMPLEなど3つの方法がある</p></div>
+    <div class="sa"></div>
+    <div class="st hl"><div class="n">Step2</div><h4>基準値の1/2と比較</h4><p>超えたら確認測定が法的義務</p></div>
+    <div class="sa"></div>
+    <div class="st"><div class="n">Step3</div><h4>確認測定を実施</h4><p>SEGごとに呼吸域で8h-TWAを算出</p></div>
+    <div class="sa"></div>
+    <div class="st hl"><div class="n">Step4</div><h4>基準値（100％）と比較</h4><p>超過したらリスク低減措置</p></div>
+  </div>
+  <div class="br">
+    <div class="bx"><div class="q">Step2で1/2以下のとき</div><p>確認測定は義務ではない。ただし推定には誤差があるため、一度は実測して確認することが強く推奨される</p></div>
+    <div class="bx acc"><div class="q">Step4で超過したとき：措置の優先順位</div>
+      <ol><li>①発散源の密閉化</li><li>②局所排気装置</li><li>③全体換気</li><li>④作業方法の変更</li><li>⑤呼吸用保護具（最後の手段）</li></ol>
+      <p style="margin-top:10px">超過の間は少なくとも6月に1回の測定を継続し、記録して衛生委員会で審議</p></div>
+  </div>
+</section>
+
+<section class="fig" id="fig-qualification">
+  <div class="ttl">令和8年10月以降、誰が測るのか</div>
+  <div class="sub">個人ばく露測定は、工程ごとに実施できる資格者が決まっている</div>
+  <div class="who">
+    <div class="ph d"><div class="k">工程1</div><h4>デザイン</h4><div class="m"><b>個人ばく露測定の登録</b>を受けた第一種または第二種作業環境測定士</div></div>
+    <div class="ph s"><div class="k">工程2</div><h4>サンプリング</h4><div class="m"><b>個人ばく露測定の登録</b>を受けた第一種または第二種作業環境測定士</div><div class="sub2">補助者：登録講習（サンプリング補助者講習）修了者が、測定士の指定する方法の範囲内で補助</div></div>
+    <div class="ph a"><div class="k">工程3</div><h4>分析</h4><div class="m">分析方法に<b>対応する登録区分</b>の第一種作業環境測定士</div><div class="sub2">補助者：一級化学分析技能士（所属事業場の試料に限る）</div></div>
+  </div>
+  <div class="chk"><b>委託前の確認：</b>登録証が「個人ばく露測定実施可」に書換え済みか。分析担当者の登録区分が、用いる分析方法に対応しているか</div>
+</section>
+</body></html>

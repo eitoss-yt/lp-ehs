@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<!-- コラム「PPWRの輸送包装再使用40%とは？」の本文に入れる図。render.mjs で1枚ずつJPGにし、assets/column/ppwr-reuse-transport-packaging/ に置く -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../base.css">
+<style>
+/* 図1 再使用包装の条件 */
+.req{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:22px}
+.req div{border-radius:16px;padding:20px 24px;background:var(--t05)}
+.req div.sys{background:var(--t7)}
+.req .ar{display:inline-block;font-size:18px;font-weight:700;border-radius:999px;padding:3px 14px;background:var(--t7);color:#fff;margin-bottom:8px}
+.req .sys .ar{background:#fff;color:var(--t7)}
+.req h4{font-size:24px;font-weight:700;color:var(--t9);margin-bottom:6px}
+.req .sys h4{color:#fff}
+.req p{font-size:18px;line-height:1.6;word-break:auto-phrase}
+.req .sys p{color:#d8eef1}
+.plus{display:none}
+.lp{font-size:19px;font-weight:700;color:var(--t7);margin-bottom:12px}
+.st{background:#e2f0f2}
+.back{margin-top:12px;background:var(--t05);border-radius:999px;padding:10px;text-align:center;font-size:19px;font-weight:700;color:var(--t7)}
+.ng{margin-top:22px;background:var(--accbg);border-radius:12px;padding:16px 22px;font-size:20px;line-height:1.6;word-break:auto-phrase}
+.ng b{color:#8a5200}
+/* 図2 対象区間 */
+.rt{display:grid;grid-template-columns:170px 150px 1fr;align-items:center}
+.nd{background:var(--t05);border-radius:14px;padding:18px 14px;text-align:center;font-size:22px;font-weight:700;color:var(--t9);line-height:1.4;word-break:auto-phrase}
+.nd small{display:block;font-size:16px;font-weight:400;color:var(--gray);margin-top:4px}
+.nd.dk{background:var(--t9);color:#fff}
+.nd.wh{background:var(--t7);color:#fff}
+.nd.wh small{color:#d8eef1}
+.nd.w{background:#fff}
+.ia{display:flex;flex-direction:column;align-items:center;gap:8px;padding:0 10px}
+.ia .lb{font-size:16px;font-weight:700;color:var(--gray);text-align:center;line-height:1.4}
+.ia .ln{width:100%;height:6px;background:var(--t1);position:relative}
+.ia .ln::after{content:"";position:absolute;right:-4px;top:-9px;border-top:12px solid transparent;border-bottom:12px solid transparent;border-left:16px solid var(--t1)}
+.eu{background:#e2f0f2;border-radius:20px;padding:22px 24px 24px}
+.eu .eh{font-size:20px;font-weight:700;color:var(--t9);margin-bottom:16px}
+.eu .eh span{color:var(--t7)}
+.eg{display:grid;grid-template-columns:150px 54px 1fr;align-items:center;row-gap:16px}
+.eg .wh{grid-row:1/3}
+.br{display:flex;align-items:center;gap:0}
+.sm{width:54px;display:flex;justify-content:center}
+.sm::after{content:"";border-top:12px solid transparent;border-bottom:12px solid transparent;border-left:16px solid var(--t3)}
+.lane{display:grid;grid-template-columns:1fr 40px 1.1fr;align-items:center;gap:0}
+.lane .sm{width:40px}
+.res{border-radius:12px;padding:12px 16px;font-size:18px;line-height:1.5;word-break:auto-phrase;margin-top:8px}
+.res.ok{background:#fff}
+.res.hot{background:var(--accbg)}
+.res.hot b{color:#8a5200}
+.bx{display:flex;flex-direction:column}
+.ft{margin-top:20px;font-size:19px;color:var(--gray);line-height:1.6}
+/* スマホ */
+.sp .req{grid-template-columns:1fr}
+.sp .req h4{font-size:27px}.sp .req p{font-size:21px}.sp .req .ar{font-size:20px}
+.sp .lp{font-size:22px}
+.sp .back{font-size:21px;border-radius:14px}
+.sp .ng{font-size:22px}
+.sp .rt{grid-template-columns:1fr}
+.sp .nd{font-size:25px}.sp .nd small{font-size:19px}
+.sp .ia{flex-direction:row;justify-content:flex-start;padding:12px 0 12px 40px;gap:16px}
+.sp .ia .ln{width:6px;height:40px;order:-1}
+.sp .ia .ln::after{right:auto;top:auto;left:-9px;bottom:-12px;border-left:12px solid transparent;border-right:12px solid transparent;border-top:16px solid var(--t1);border-bottom:0}
+.sp .ia .lb{font-size:20px;text-align:left}
+.sp .eu{padding:22px 18px}
+.sp .eu .eh{font-size:23px;line-height:1.5}
+.sp .eg{grid-template-columns:1fr;row-gap:0}
+.sp .eg .wh{grid-row:auto}
+.sp .eg>.sm{display:none}
+.sp .lane{grid-template-columns:1fr;margin-top:14px;background:rgba(255,255,255,.5);border-radius:14px;padding:14px}
+.sp .lane .sm{width:auto;height:40px;align-items:center}
+.sp .sm::after{border-left:12px solid transparent;border-right:12px solid transparent;border-top:16px solid var(--t3);border-bottom:0}
+.sp .res{font-size:21px}
+.sp .ft{font-size:21px}
+</style></head><body>
+
+<section class="fig" id="fig-reuse-system">
+  <div class="ttl">再使用包装として数えられる条件</div>
+  <div class="sub">丈夫な容器であるだけでは足りない。設計の要件と、回収から再投入までの運用の両方が必要</div>
+  <div class="req">
+    <div><span class="ar">11条</span><h4>再使用を前提にした設計</h4><p>複数回の使用を目的に設計され、繰り返しの使用・荷卸し・再充填・再調整ができ、最終的にリサイクル可能</p></div>
+    <div class="sys"><span class="ar">27条・Annex VI</span><h4>再使用システムへの参加</h4><p>回収から再投入までの運用と記録が回っていること</p></div>
+  </div>
+  <div class="lp">再使用システムに含まれる運用</div>
+  <div class="steps">
+    <div class="st"><div class="n">1</div><h4>回収</h4><p>回収の拠点や方法、容器の所有権を整理</p></div>
+    <div class="sa"></div>
+    <div class="st"><div class="n">2</div><h4>再調整</h4><p>洗浄・検査・部品交換</p></div>
+    <div class="sa"></div>
+    <div class="st"><div class="n">3</div><h4>再投入</h4><p>再び製品を詰めて使う</p></div>
+    <div class="sa"></div>
+    <div class="st"><div class="n">4</div><h4>記録</h4><p>トレーサビリティを残す</p></div>
+  </div>
+  <div class="back">この流れを繰り返す</div>
+  <div class="ng">顧客工場で空になった容器が<b>顧客側で廃棄されている</b>なら、丈夫な通い箱でも29条の再使用実績には数えられない</div>
+</section>
+
+<section class="fig" id="fig-eu-scope">
+  <div class="ttl">日本から輸出する場合の対象区間</div>
+  <div class="sub">29条が問題になるのは、輸入・上市後の最初のEU倉庫から最終仕向地まで</div>
+  <div class="rt">
+    <div class="nd dk">日本の工場</div>
+    <div class="ia"><div class="lb">国際輸送<br>（直接の対象外）</div><div class="ln"></div></div>
+    <div class="eu">
+      <div class="eh">EU域内：<span>29条の対象区間</span></div>
+      <div class="eg">
+        <div class="nd wh">最初のEU倉庫<small>輸入・上市後</small></div>
+        <div class="sm"></div>
+        <div class="lane">
+          <div class="bx"><div class="nd w">単一の最終仕向地へ<small>開梱・再梱包をしない</small></div></div>
+          <div class="sm"></div>
+          <div class="res ok">再使用包装へ<br><b>詰め替える必要はない</b></div>
+        </div>
+        <div class="sm"></div>
+        <div class="lane">
+          <div class="bx"><div class="nd w">物流センター・ハブ<small>保管・仕分けして再配送</small></div></div>
+          <div class="sm"></div>
+          <div class="res hot">その後のEU域内の区間で<br><b>40%、場合によっては100%</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="ft">物流センターやハブは最終目的地とはみなされない。EUの顧客への直送比率を把握することが、包装材の変更と同じくらい重要になる</div>
+</section>
+</body></html>

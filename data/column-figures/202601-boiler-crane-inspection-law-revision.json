@@ -1,0 +1,32 @@
+[
+ {
+  "after": "使用開始前に構造や性能が法令基準を満たしているかを確認し、事故の未然防止を図ることを目的としています。</p>",
+  "src": "/assets/column/202601-boiler-crane-inspection-law-revision/crane-photo.jpg",
+  "width": 1280,
+  "height": 800,
+  "alt": "天井クレーンが設置された工場の建屋。床にはボイラーの胴体や大型の機械部品が置かれている。",
+  "caption": "天井クレーンとボイラーがある工場（写真はイメージ）"
+ },
+ {
+  "after": "特に、移動式クレーンやゴンドラについては、登録を受けた民間機関（登録設計審査等機関）が製造時等検査を実施することとなります。</p>",
+  "src": "/assets/column/202601-boiler-crane-inspection-law-revision/inspection-body.jpg",
+  "width": 1280,
+  "height": 763,
+  "srcSp": "/assets/column/202601-boiler-crane-inspection-law-revision/inspection-body-sp.jpg",
+  "widthSp": 720,
+  "heightSp": 1134,
+  "alt": "製造時等検査の実施主体の変化。これまでは一部の検査に国や公的機関が関与していた。2026年4月1日からは、原則として民間の登録機関が検査を実施し、移動式クレーンとゴンドラは登録設計審査等機関が行う。民間の役割が広がる一方、委託する企業側の管理責任がより重くなる。",
+  "caption": "図1　製造時等検査の実施主体の見直し"
+ },
+ {
+  "after": "これにより「検査は外部に任せているから安心」という考え方は通用しなくなります。</p>",
+  "src": "/assets/column/202601-boiler-crane-inspection-law-revision/outsourcing.jpg",
+  "width": 1280,
+  "height": 637,
+  "srcSp": "/assets/column/202601-boiler-crane-inspection-law-revision/outsourcing-sp.jpg",
+  "widthSp": 720,
+  "heightSp": 1273,
+  "alt": "検査を委託しても管理するのは事業者であることを示す図。特定機械を保有・使用する事業者が民間の検査機関（登録検査機関・登録設計審査等機関）に検査を委託し、検査結果と是正事項を受け取る。事業者に求められる管理は、委託先の把握、契約内容の明確化、結果と是正の管理の3つ。",
+  "caption": "図2　検査を委託する事業者に求められる管理"
+ }
+]

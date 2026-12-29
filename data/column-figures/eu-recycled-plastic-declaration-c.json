@@ -1,0 +1,32 @@
+[
+ {
+  "after": "伝える役割を持ちます。</p>",
+  "src": "/assets/column/eu-recycled-plastic-declaration-c/c-position.jpg",
+  "width": 1280,
+  "height": 463,
+  "srcSp": "/assets/column/eu-recycled-plastic-declaration-c/c-position-sp.jpg",
+  "widthSp": 720,
+  "heightSp": 991,
+  "alt": "宣言Cの位置づけを示す図。リサイクル（宣言A、脱汚染した再生プラスチック）、加工（宣言B、シート・プリフォーム）、成形・販売（宣言C、トレー・容器・食器）、食品事業者（宣言Cを受け取って充填）の流れ。宣言Cを出せるのは、宣言A・Bを受け取った事業者か、同じ内容の記録を社内で保管している事業者。",
+  "caption": "図1　宣言Cの位置づけ（第29条第4項）"
+ },
+ {
+  "after": "加工事業者として宣言Bを出す側になります。</p>",
+  "src": "/assets/column/eu-recycled-plastic-declaration-c/c-points.jpg",
+  "width": 1280,
+  "height": 513,
+  "srcSp": "/assets/column/eu-recycled-plastic-declaration-c/c-points-sp.jpg",
+  "widthSp": 720,
+  "heightSp": 838,
+  "alt": "宣言Cで押さえる3つのルール。新しいバッチ番号を付けず、元の宣言A・Bの情報を引き継ぐ。組成を意図的に変えない（変える加工をしたら宣言Bを出す側になる）。加える物質は合計1%以内なら変更とみなされず、加えた量は宣言Cに書く。2027年5月18日で経過措置が終わり、5月19日からは宣言Cが必要。",
+  "caption": "図2　宣言Cで押さえる3つのルール"
+ },
+ {
+  "before": "<h2>記入例｜再生PETトレーの場合</h2>",
+  "src": "/assets/column/eu-recycled-plastic-declaration-c/photo.jpg",
+  "width": 1280,
+  "height": 800,
+  "alt": "食品容器の工場の熱成形ライン。透明なPETシートが連続して食品用トレーに成形され、手前に成形済みのトレーが積み重ねられている。",
+  "caption": "再生PETシートから成形したトレーには、宣言Cを添える（写真はイメージ）"
+ }
+]

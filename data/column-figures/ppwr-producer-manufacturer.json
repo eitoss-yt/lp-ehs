@@ -1,0 +1,32 @@
+[
+ {
+  "after": "包装の材質や寸法、構造を指定して発注している会社が、メーカーに当たり得ます。</p>",
+  "src": "/assets/column/ppwr-producer-manufacturer/maker-cases.jpg",
+  "width": 1280,
+  "height": 531,
+  "srcSp": "/assets/column/ppwr-producer-manufacturer/maker-cases-sp.jpg",
+  "widthSp": 720,
+  "heightSp": 1042,
+  "alt": "PPWRのメーカーに当たり得る3つのケース。1、樹脂の種類や寸法、構造を指定して製造を委託する会社。成形した会社ではなく発注側がメーカーになり得る。2、段ボール箱や緩衝材を自社の出荷場で組み合わせて輸送包装を最終形にする会社。3、自社の名称や商標で上市する、または上市済みの包装を改変する輸入者・販売者はメーカーとみなされる（21条）。メーカーの義務は、適合性評価、技術文書とEU適合宣言書（15条・39条）、識別情報の表示（22条）。",
+  "caption": "図1　PPWRの「メーカー」に当たり得る3つのケース"
+ },
+ {
+  "before": "<h3>輸送包装は「最終形にする者」が原則メーカー</h3>",
+  "src": "/assets/column/ppwr-producer-manufacturer/trays-photo.jpg",
+  "width": 1280,
+  "height": 800,
+  "alt": "作業台の上で、電子部品を収めた透明な樹脂製の専用トレーと、寸法を確かめるノギス",
+  "caption": "仕様を指定して発注する専用容器（写真はイメージ）"
+ },
+ {
+  "after": "<li><strong>producer</strong>：EUの顧客工場へ直販していれば、その加盟国で最初に提供する者になる（44・45条）</li>\n</ul>",
+  "src": "/assets/column/ppwr-producer-manufacturer/three-roles.jpg",
+  "width": 1280,
+  "height": 629,
+  "srcSp": "/assets/column/ppwr-producer-manufacturer/three-roles-sp.jpg",
+  "widthSp": 720,
+  "heightSp": 1388,
+  "alt": "1社が3つの役割を兼ねる例。日本で容器の仕様を決め、自社工場で詰めて、EUの顧客工場へ直販する電子部品メーカーの場合。1、専用容器の材質・寸法・品質仕様を指定して発注するのでメーカー（設計・材料、書類とラベル。5・6・7・10・11・12・15・39条）。2、自社工場で製品を詰め、外箱に入れてパレットに積むので包装を充填する者（詰め方と繰り返し使うか。24・27・29条）。3、EUの顧客工場へ直販し、その加盟国で最初に提供するのでproducer（登録とEPRの費用負担。44・45条）。メーカーだから15条だけ見ればよいとはならない。",
+  "caption": "図2　1社がメーカー・充填者・producerを兼ねる例"
+ }
+]

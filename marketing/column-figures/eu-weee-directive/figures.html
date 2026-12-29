@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<!-- コラム「WEEE指令とは？」の本文に入れる図。render.mjs で1枚ずつJPGにして assets/column/eu-weee-directive/ に置く -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../base.css">
+<style>
+.nw{display:inline-block;white-space:nowrap}
+/* 図1 生産者 */
+.col .node{font-size:23px}
+.col .note{word-break:auto-phrase}
+.node.cust{background:#fff;color:var(--ink)}
+.foot2{margin-top:22px;border-radius:14px;background:var(--accbg);padding:18px 24px;font-size:20px;line-height:1.6;word-break:auto-phrase}
+.foot2 b{color:#8a5200}
+/* 図2 判定の流れ */
+.q{display:grid;grid-template-columns:72px 1fr;align-items:center;gap:18px;background:var(--t9);color:#fff;border-radius:16px;padding:18px 24px}
+.q .qn{font-family:Poppins,sans-serif;font-size:28px;font-weight:700;background:#fff;color:var(--t9);border-radius:50%;width:56px;height:56px;display:flex;align-items:center;justify-content:center}
+.q .qt{font-size:24px;font-weight:700}
+.q .qt small{display:block;font-size:18px;font-weight:400;color:#d8eef1;margin-top:2px;word-break:auto-phrase}
+.ctr{display:flex;justify-content:center}
+.ctr .arr{margin:10px 0}
+.yn .card{position:relative;padding:22px 24px}
+.yn .tag{display:inline-block;border-radius:999px;background:#fff;color:var(--t7);font-size:18px;font-weight:700;padding:4px 16px;margin-bottom:10px}
+.yn .card.hl .tag{color:var(--t7)}
+.yn .card p{word-break:auto-phrase}
+/* スマホ */
+.sp .col .node{font-size:25px}
+.sp .foot2{font-size:22px;padding:16px 18px}
+.sp .q{grid-template-columns:52px 1fr;gap:14px;padding:18px 18px}
+.sp .q .qn{width:48px;height:48px;font-size:24px}
+.sp .q .qt{font-size:25px;word-break:auto-phrase}
+.sp .q .qt small{font-size:20px}
+.sp .yn .tag{font-size:20px}
+</style></head><body>
+
+<section class="fig" id="fig-producer">
+  <div class="ttl">商流で変わる「生産者」</div>
+  <div class="sub">生産者は、その国の市場に最初に供給した者。日本本社でもEUの顧客へ直接売れば生産者になり得る</div>
+  <div class="cmp">
+    <div class="col">
+      <h3>EUの輸入子会社を通す</h3><div class="en">輸入型</div>
+      <div class="flow">
+        <div class="node mid">日本本社</div>
+        <div class="stem"></div><div class="arr"></div>
+        <div class="node co">EUの輸入子会社<small>輸入して初めて上市する生産者</small></div>
+        <div class="stem"></div><div class="arr"></div>
+        <div class="node cust">EUの顧客</div>
+      </div>
+      <div class="note">子会社があっても、日本本社の義務が<b>当然に消えるとは限らない</b></div>
+    </div>
+    <div class="col new">
+      <h3>EUの顧客へ直接販売</h3><div class="en">遠隔販売型</div>
+      <div class="flow">
+        <div class="node co">日本本社<small>遠隔販売型の生産者</small></div>
+        <div class="stem" style="height:110px"></div><div class="arr"></div>
+        <div class="node cust">EUの顧客</div>
+      </div>
+      <div class="note">販売先の国で<b>認定代理人を選任</b>する<span class="nw">（17条(2)）</span></div>
+    </div>
+  </div>
+  <div class="foot2"><b>契約上の売主やインコタームズでは決まらない。</b><span class="nw">製品・商流ごと、</span><span class="nw">加盟国ごとに判定する</span></div>
+</section>
+
+<section class="fig" id="fig-classification">
+  <div class="ttl">製品の分類：判定の流れ</div>
+  <div class="sub">販売先が企業かどうかではなく、製品の性質で判定する。判定の根拠はSKUごとに台帳に残す</div>
+  <div class="q"><div class="qn">1</div><div class="qt">除外に当たるか<small>LSFI・LSSITなどは要件をすべて確認。判定できなければ対象として扱う</small></div></div>
+  <div class="ctr"><div class="arr"></div></div>
+  <div class="q"><div class="qn">2</div><div class="qt">家庭でも使われ得る機器か<small>家庭と業務の両方で使われ得る機器の廃棄物は、必ず家庭由来</small></div></div>
+  <div class="ctr"><div class="arr"></div></div>
+  <div class="grid g2 yn">
+    <div class="card hl"><div class="tag">はい</div><h4>家庭由来のWEEE</h4><p>回収施設以降の費用を負担し、上市時に保証を示す（12条）</p></div>
+    <div class="card"><div class="tag">いいえ</div><h4>業務用のWEEE</h4><p>回収・処理の費用を負担。契約で別の資金負担の方法も認められ得る（13条）</p></div>
+  </div>
+  <div class="ctr"><div class="arr"></div></div>
+  <div class="q"><div class="qn">3</div><div class="qt">6つのカテゴリに分ける<small>計測・制御機器は、外寸50cm超ならカテゴリ4（大型）、すべて50cm以下ならカテゴリ5（小型）が多い</small></div></div>
+</section>
+</body></html>

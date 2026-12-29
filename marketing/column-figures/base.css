@@ -1,0 +1,119 @@
+:root{--t9:#0b4e5b;--t7:#106878;--t5:#308098;--t3:#58a0b0;--t1:#80c0c8;--t05:#eef6f7;--ink:#2b3338;--gray:#505050;--acc:#e8a13d;--accbg:#fdf3e4}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Noto Sans JP",sans-serif;color:var(--ink);background:#fff}
+.fig{width:1280px;padding:56px 64px;background:#fff}
+.ttl{font-size:34px;font-weight:700;color:var(--t9);margin-bottom:10px;letter-spacing:.02em}
+.sub{font-size:21px;color:var(--gray);margin-bottom:40px}
+/* 図1 指令と規則 */
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.col{background:var(--t05);border-radius:20px;padding:34px 36px 38px}
+.col.new{background:#e2f0f2}
+.col h3{font-size:30px;font-weight:700;color:var(--t9);text-align:center;margin-bottom:6px}
+.col .en{font-size:18px;color:var(--t5);text-align:center;margin-bottom:28px;font-family:Poppins,sans-serif}
+.flow{display:flex;flex-direction:column;align-items:center;gap:0}
+.node{width:100%;border-radius:14px;padding:18px 20px;text-align:center;font-size:24px;font-weight:700;background:#fff;color:var(--t9)}
+.node small{display:block;font-size:18px;font-weight:400;color:var(--gray);margin-top:4px}
+.node.eu{background:var(--t7);color:#fff}.node.eu small{color:#d8eef1}
+.node.co{background:var(--t9);color:#fff}.node.co small{color:#d8eef1}
+.node.mid{background:#fff;color:var(--ink)}
+.arr{width:0;height:0;border-left:16px solid transparent;border-right:16px solid transparent;border-top:20px solid var(--t3);margin:10px 0}
+.stem{width:6px;height:22px;background:var(--t3);margin-top:10px}
+.stem+.arr{margin-top:0}
+.note{margin-top:26px;border-radius:12px;padding:16px 20px;font-size:21px;line-height:1.6;background:#fff}
+.note b{color:var(--t7)}
+.col.new .note{background:var(--accbg)}
+.col.new .note b{color:#b26b00}
+/* 図2 4つの階層 */
+.layers{display:flex;flex-direction:column;gap:14px}
+.ly{display:grid;grid-template-columns:90px 1fr 210px;align-items:center;border-radius:16px;padding:22px 28px;gap:24px}
+.ly .no{font-family:Poppins,sans-serif;font-size:40px;font-weight:700;text-align:center}
+.ly .nm{font-size:26px;font-weight:700}
+.ly .ds{font-size:19px;margin-top:4px;line-height:1.55}
+.ly .bd{border-radius:999px;padding:10px 0;text-align:center;font-size:20px;font-weight:700}
+.l1{background:var(--t9);color:#fff}.l1 .ds{color:#d8eef1}.l1 .bd{background:#fff;color:var(--t9)}
+.l2{background:var(--t7);color:#fff}.l2 .ds{color:#e0f1f3}.l2 .bd{background:#fff;color:var(--t7)}
+.l3{background:var(--t05);color:var(--ink)}.l3 .no{color:var(--t5)}.l3 .nm{color:var(--t9)}.l3 .ds{color:var(--gray)}.l3 .bd{background:#fff;color:var(--gray)}
+.l4{background:var(--accbg);color:var(--ink)}.l4 .no{color:#c98419}.l4 .nm{color:#8a5200}.l4 .ds{color:var(--gray)}.l4 .bd{background:#fff;color:#b26b00}
+.foot{margin-top:22px;font-size:19px;color:var(--gray)}
+/* 図3 スケジュール */
+.tl{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:14px;padding-top:4px}
+.bar{position:absolute;left:0;right:0;top:63px;height:8px;border-radius:4px;background:linear-gradient(90deg,var(--t7) 0 33%,var(--t1) 33% 100%)}
+.ev{position:relative;display:flex;flex-direction:column;align-items:center}
+.ev .y{font-family:Poppins,sans-serif;font-size:26px;font-weight:700;color:var(--t9);height:44px}
+.ev .dot{width:30px;height:30px;border-radius:50%;background:#fff;border:7px solid var(--t5);margin:2px 0 20px;z-index:1}
+.ev.now .dot{border-color:var(--acc);width:36px;height:36px;margin-top:-1px;margin-bottom:17px}
+.ev .card{width:100%;flex:1;min-height:250px;border-radius:14px;padding:16px 12px;background:var(--t05)}
+.ev.now .card{background:var(--accbg)}
+.ev .d{font-size:17px;white-space:nowrap;font-weight:700;color:var(--t7);margin-bottom:8px}
+.ev.now .d{color:#b26b00}
+.ev .c{font-size:18px;line-height:1.55;word-break:auto-phrase}
+.ev .c li{list-style:none;margin-bottom:6px}
+.lg{display:flex;gap:28px;margin-top:24px;font-size:18px;color:var(--gray)}
+.lg span{display:inline-flex;align-items:center;gap:8px}
+.lg i{display:inline-block;width:18px;height:18px;border-radius:50%}
+/* スマホ用（body.sp、幅720pxで書き出す） */
+.sp .fig{width:720px;padding:40px 32px}
+.sp .ttl{font-size:36px;line-height:1.4;word-break:auto-phrase}
+.sp .sub{font-size:24px;line-height:1.55;margin-bottom:30px;word-break:auto-phrase}
+.sp .cmp{gap:18px}
+.sp .col{padding:26px 16px 24px}
+.sp .col h3{font-size:27px;line-height:1.35;word-break:auto-phrase}
+.sp .col .en{font-size:17px;margin-bottom:20px}
+.sp .node{padding:16px 10px;font-size:26px}
+.sp .node small{font-size:20px;line-height:1.45;word-break:auto-phrase}
+.sp .note{font-size:22px;padding:14px 14px;word-break:auto-phrase}
+.sp .ly{grid-template-columns:56px 1fr;gap:14px;padding:22px 20px}
+.sp .ly .no{font-size:38px}
+.sp .ly .nm{font-size:27px;line-height:1.4}
+.sp .ly .ds{font-size:22px}
+.sp .ly .bd{grid-column:2;justify-self:start;padding:8px 22px;font-size:21px}
+.sp .foot{font-size:22px;line-height:1.55}
+.sp .tl{grid-template-columns:1fr;gap:16px}
+.sp .bar{left:52px;right:auto;top:20px;bottom:20px;width:8px;height:auto;background:linear-gradient(180deg,var(--t7) 0 30%,var(--t1) 30% 100%)}
+.sp .ev{display:grid;grid-template-columns:112px 1fr;align-items:start}
+.sp .ev .y{grid-column:1;grid-row:1;font-size:24px;height:auto;margin-top:46px;text-align:left;padding-left:0;display:none}
+.sp .ev .dot{grid-column:1;grid-row:1;justify-self:start;margin:22px 0 0 41px}
+.sp .ev.now .dot{margin:19px 0 0 38px}
+.sp .ev .card{grid-column:2;grid-row:1;min-height:0;padding:18px 20px}
+.sp .ev .d{font-size:23px;white-space:normal}
+.sp .ev .d::before{content:attr(data-y)"年 ";font-family:Poppins,sans-serif}
+.sp .ev .c{font-size:23px}
+.sp .ev .c li{margin-bottom:4px}
+.sp .lg{flex-direction:column;gap:10px;font-size:22px;line-height:1.55}
+
+/* ===== 汎用部品（どの記事でも使える） ===== */
+/* カードの格子：.grid.g2 / .g3 / .g4 > .card（.card.hl で強調、.card.acc でオレンジ） */
+.grid{display:grid;gap:18px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--t05);border-radius:16px;padding:24px 24px 26px}
+.card .k{font-family:Poppins,sans-serif;font-size:20px;font-weight:700;color:var(--t5);margin-bottom:6px}
+.card h4{font-size:24px;font-weight:700;color:var(--t9);line-height:1.4;margin-bottom:8px;word-break:auto-phrase}
+.card p,.card li{font-size:19px;line-height:1.6;color:var(--ink)}
+.card ul{padding-left:1.2em}
+.card.hl{background:var(--t7)}.card.hl h4,.card.hl p,.card.hl li{color:#fff}.card.hl .k{color:#d8eef1}
+.card.acc{background:var(--accbg)}.card.acc h4{color:#8a5200}.card.acc .k{color:#c98419}
+/* 横の手順：.steps > .st（間に矢印が入る） */
+.steps{display:flex;align-items:stretch;gap:0}
+.st{flex:1;background:var(--t05);border-radius:16px;padding:22px 18px;text-align:center}
+.st .n{font-family:Poppins,sans-serif;font-size:22px;font-weight:700;color:#fff;background:var(--t7);width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+.st h4{font-size:22px;font-weight:700;color:var(--t9);margin-bottom:6px;word-break:auto-phrase}
+.st p{font-size:18px;line-height:1.55;word-break:auto-phrase}
+.sa{flex:0 0 34px;display:flex;align-items:center;justify-content:center}
+.sa::after{content:"";border-top:14px solid transparent;border-bottom:14px solid transparent;border-left:18px solid var(--t3)}
+/* 対応表：.tbl（罫線は全周、片側だけの線にしない） */
+.tbl{width:100%;border-collapse:separate;border-spacing:0 10px;font-size:20px}
+.tbl th{background:var(--t7);color:#fff;font-weight:700;padding:14px 16px;text-align:left}
+.tbl th:first-child{border-radius:12px 0 0 12px}.tbl th:last-child{border-radius:0 12px 12px 0}
+.tbl td{background:var(--t05);padding:14px 16px;line-height:1.5}
+.tbl td:first-child{border-radius:12px 0 0 12px;font-weight:700;color:var(--t9)}.tbl td:last-child{border-radius:0 12px 12px 0}
+/* 大きな数字：.big */
+.big{font-family:Poppins,sans-serif;font-size:56px;font-weight:700;color:var(--t7);line-height:1.1}
+.big small{font-size:24px;margin-left:4px}
+
+/* スマホ用（汎用部品） */
+.sp .g2,.sp .g3,.sp .g4{grid-template-columns:1fr}
+.sp .card h4{font-size:27px}.sp .card p,.sp .card li{font-size:22px}
+.sp .steps{flex-direction:column}
+.sp .st{padding:20px}.sp .st h4{font-size:26px}.sp .st p{font-size:22px}
+.sp .sa{flex:0 0 30px}.sp .sa::after{border-left:14px solid transparent;border-right:14px solid transparent;border-top:18px solid var(--t3);border-bottom:0}
+.sp .tbl{font-size:22px}
+.sp .big{font-size:52px}

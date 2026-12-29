@@ -25,7 +25,15 @@
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://eitoss.com/resources/">
 <meta property="og:url" content="https://eitoss.com/resources/">
-<link rel="icon" type="image/svg+xml" href='data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"%3E%3Cpath d="M50 8 a42 42 0 1 0 29.7 12.3 l-12.7 12.7 a24 24 0 1 1 -17 -7 z" fill="%23106878"/%3E%3C/svg%3E'>
+<meta property="og:image" content="https://eitoss.com/assets/og-default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="エイトス株式会社">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
@@ -91,33 +99,29 @@ header.gh{position:fixed;top:0;left:0;right:0;background:rgba(255,255,255,.96);b
 .breadcrumb a:hover{color:var(--teal-700)}
 main.section{padding:56px 0 80px}
 .doc-section{margin-bottom:56px}
-.doc-section > h2{font-size:23.5px;font-weight:500;padding-left:14px;border-left:5px solid var(--teal-500);margin-bottom:6px}
+.doc-section > h2{font-size:23.5px;font-weight:700;color:var(--teal-900);margin-bottom:6px}
 .doc-section > p.note{font-size:15px;color:var(--gray);margin-bottom:22px;padding-left:19px}
-.doc-grid{display:flex;flex-direction:column;gap:14px;max-width:840px;margin:0 auto}
-.doc-card{position:relative;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 10px 26px rgba(16,104,120,.10);transition:transform .15s ease,box-shadow .15s ease;display:flex;flex-direction:row;align-items:stretch}
-.doc-card:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(16,104,120,.16)}
-.doc-card .thumb{flex:0 0 232px;aspect-ratio:16/9;background:linear-gradient(135deg,var(--teal-050),#dcebee);overflow:hidden}
-.doc-card .thumb img{width:100%;height:100%;object-fit:cover}
-.doc-card .body{padding:12px 250px 12px 26px;display:flex;flex-direction:column;gap:3px;flex:1;justify-content:center}
-.doc-card h3{font-size:18px;font-weight:500;line-height:1.45;color:var(--ink)}
-.doc-card p.sub{font-size:13.5px;color:var(--gray);flex:none;line-height:1.6}
-.doc-card .cta{position:absolute;right:28px;bottom:16px;font-size:15.5px;font-weight:500;color:var(--teal-700);white-space:nowrap}
-@media(max-width:700px){
-  .doc-card{flex-direction:column}
-  .doc-card .thumb{flex:none}
-  .doc-card .body{padding:18px 22px 22px}
-  .doc-card .cta{position:static;transform:none;margin-top:6px}
-}
+.doc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,340px));justify-content:center;gap:28px;max-width:1080px;margin:0 auto}
+.doc-card{position:relative;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 10px 26px rgba(16,104,120,.10);transition:transform .15s ease,box-shadow .15s ease;display:flex;flex-direction:column}
+.doc-card:hover{transform:translateY(-4px);box-shadow:0 18px 38px rgba(16,104,120,.16)}
+.doc-card .thumb{aspect-ratio:4/3;background:var(--thumb-bg,linear-gradient(135deg,var(--teal-050),#dcebee));overflow:hidden}
+.doc-card .thumb img{width:100%;height:100%;object-fit:var(--fit,cover);object-position:var(--pos,50% 50%);transform:scale(var(--zoom,1));transform-origin:var(--zoom-origin,50% 50%);transition:transform .3s ease}
+.doc-card:hover .thumb img{transform:scale(calc(var(--zoom,1) * 1.04))}
+.doc-card .body{padding:20px 24px 24px;display:flex;flex-direction:column;gap:6px;flex:1}
+.doc-card h3{font-size:17px;font-weight:500;line-height:1.55;color:var(--ink);word-break:auto-phrase}
+.doc-card p.sub{font-size:13.5px;color:var(--gray);line-height:1.6}
+.doc-card .cta{margin-top:auto;padding-top:14px;font-size:15px;font-weight:500;color:var(--teal-700);white-space:nowrap}
 .doc-card .cta::after{content:" →"}
+@media(max-width:640px){.doc-grid{grid-template-columns:minmax(0,420px)}}
 .doc-detail{display:grid;grid-template-columns:1fr 400px;gap:40px;align-items:start}
 .doc-info .cover{border-radius:14px;overflow:hidden;box-shadow:0 14px 34px rgba(16,104,120,.14);margin-bottom:26px}
 .doc-info .desc{font-size:16.5px;color:var(--ink)}
-.doc-info h3{font-size:20.5px;font-weight:500;margin:32px 0 12px;padding-left:12px;border-left:4px solid var(--teal-500)}
+.doc-info h3{font-size:20.5px;font-weight:500;margin:32px 0 12px}
 .doc-info ol,.doc-info ul{margin:0 0 1.3em;padding-left:1.5em}
 .doc-info li{margin-bottom:.4em;font-size:16px}
 .doc-info li p{margin:0}
 .form-card{background:#fff;border-radius:16px;box-shadow:0 16px 40px rgba(16,104,120,.16);padding:28px 26px;position:sticky;top:140px}
-.form-card h2{font-size:19.5px;font-weight:500;margin-bottom:4px;color:var(--teal-900)}
+.form-card h2{word-break:auto-phrase;text-wrap:balance;font-size:19.5px;font-weight:500;margin-bottom:4px;color:var(--teal-900)}
 .form-card p.note{font-size:14px;color:var(--gray);margin-bottom:18px}
 .form-wrap{min-height:320px}
 .thanks-box{max-width:640px;margin:0 auto;text-align:center;background:#fff;border-radius:16px;box-shadow:0 16px 40px rgba(16,104,120,.12);padding:50px 30px}
@@ -134,7 +138,6 @@ main.section{padding:56px 0 80px}
 @media(max-width:900px){
   .page-head h1{font-size:27.5px}
   .page-head::before{font-size:64px;top:122px}
-  .doc-grid{grid-template-columns:1fr}
   .doc-detail{grid-template-columns:1fr}
   .form-card{position:static}
   main.section{padding:40px 0 60px}
@@ -167,6 +170,7 @@ footer .copy{font-size:12.5px;color:rgba(255,255,255,.55);text-align:center;marg
             <a href="../cayzen/ehsresearch/">EHS Research</a>
             <a href="../cayzen/chemicalmanagement/">EHS Research｜化学物質管理</a>
             <a href="../cayzen/overseasregulation/">EHS Research｜海外法規制</a>
+            <a href="../cayzen/riskassessment/">EHS Research｜労働安全リスクアセスメント</a>
             <a href="../cayzen/knowledgemanagement/">Knowledge Management</a>
             <a href="../cayzen/iso/">ISO Support</a>
           </div></div>
@@ -200,7 +204,7 @@ footer .copy{font-size:12.5px;color:rgba(255,255,255,.55);text-align:center;marg
     <div class="doc-section">
       <div class="doc-grid">
       <a class="doc-card" href="../document/ppwr/">
-        <div class="thumb"><img src="../assets/doc-ppwr.jpg" alt="" loading="lazy"></div>
+        <div class="thumb" style="--zoom:1.3;--zoom-origin:42% 48%"><img src="../assets/doc-ppwr.jpg" alt="" loading="lazy"></div>
         <div class="body">
           <h3>「EU PPWR 対応 要点まとめ」包装・包装廃棄物規則の対応ガイド</h3>
           <p class="sub">EUへ製品を輸出する日本企業向け 対応ガイド</p>
@@ -216,10 +220,114 @@ footer .copy{font-size:12.5px;color:rgba(255,255,255,.55);text-align:center;marg
         </div>
       </a>
       <a class="doc-card" href="../document/ISO14001_2026-revision/">
-        <div class="thumb"><img src="../assets/cms/7befeb27a2c3.jpg" alt="" loading="lazy"></div>
+        <div class="thumb" style="--fit:contain;--thumb-bg:#1f4e2c"><img src="../assets/cms/7befeb27a2c3.jpg" alt="" loading="lazy"></div>
         <div class="body">
           <h3>「ISO14001」2026年 改訂ポイント解説</h3>
           <p class="sub">環境管理担当者向け 実務ガイド</p>
+          <span class="cta">資料ダウンロードする</span>
+        </div>
+      </a>
+      <a class="doc-card" href="../document/ra-substances-2027/">
+        <div class="thumb"><img src="../assets/doc-ra-substances-2027.jpg" alt="" loading="lazy"></div>
+        <div class="body">
+          <h3>「リスクアセスメント対象物の追加 対応ガイド」155物質の一覧と779物質の漏れ確認</h3>
+          <p class="sub">2027年4月・2026年4月施行の追加物質、CAS番号・裾切値つき</p>
+          <span class="cta">資料ダウンロードする</span>
+        </div>
+      </a>
+      <a class="doc-card" href="../document/eudr/">
+        <div class="thumb"><img src="../assets/doc-eudr.jpg" alt="" loading="lazy"></div>
+        <div class="body">
+          <h3>「EUDR 対応 要点まとめ」EU森林破壊防止規則の対応ガイド</h3>
+          <p class="sub">木材・紙・ゴムを使う製品をEUに出す日本企業向け 対応ガイド</p>
+          <span class="cta">資料ダウンロードする</span>
+        </div>
+      </a>
+      <a class="doc-card" href="../document/eu-battery-regulation/">
+        <div class="thumb"><img src="../assets/doc-eu-battery-regulation.jpg" alt="" loading="lazy"></div>
+        <div class="body">
+          <h3>「EU電池規則 対応 要点まとめ」電池及び廃電池に関する規則の対応ガイド</h3>
+          <p class="sub">EUへ電池・電池入りの製品を出す日本企業向け 対応ガイド</p>
+          <span class="cta">資料ダウンロードする</span>
+        </div>
+      </a>
+      <a class="doc-card" href="../document/eu-battery-checklist/">
+        <div class="thumb"><img src="../assets/doc-eu-battery-checklist.jpg" alt="" loading="lazy"></div>
+        <div class="body">
+          <h3>「EU電池規則 対応チェックリスト」2027年2月施行に向けた確認版</h3>
+          <p class="sub">役割・対象電池・部門別の確認項目を8ページのチェックリストに</p>
+          <span class="cta">資料ダウンロードする</span>
+        </div>
+      </a>
+      <a class="doc-card" href="../document/eu-recycled-plastic-declaration-example/">
+        <div class="thumb"><img src="../assets/doc-eu-recycled-plastic-declaration-example.jpg" alt="" loading="lazy"></div>
+        <div class="body">
+          <h3>「EU再生プラスチック規則 適合宣言書の記入例」宣言P・A・B・Cの書き分けと日英記入例</h3>
+          <p class="sub">4つの宣言の違いと、宣言Cの日英の記入例を8ページに</p>
+          <span class="cta">資料ダウンロードする</span>
+        </div>
+      </a>
+      <a class="doc-card" href="../document/eu-bpa-declaration-example/">
+        <div class="thumb"><img src="../assets/doc-eu-bpa-declaration-example.jpg" alt="" loading="lazy"></div>
+        <div class="body">
+          <h3>「食品接触材のBPA規制 適合宣言書の記入例」必須項目の解説と日英記入例</h3>
+          <p class="sub">附属書IIIの必須6項目と、日英の記入例を8ページに</p>
+          <span class="cta">資料ダウンロードする</span>
+        </div>
+      </a>
+      <a class="doc-card" href="../document/eu-battery-declaration-example/">
+        <div class="thumb"><img src="../assets/doc-eu-battery-declaration-example.jpg" alt="" loading="lazy"></div>
+        <div class="body">
+          <h3>「EU電池規則 適合宣言書の記入例」型式・適用規格・署名欄の日英記入例</h3>
+          <p class="sub">必須8項目の書き方と、電池パスポートの入力準備を8ページに</p>
+          <span class="cta">資料ダウンロードする</span>
+        </div>
+      </a>
+      <a class="doc-card" href="../document/eu-machinery-declaration-update/">
+        <div class="thumb"><img src="../assets/doc-eu-machinery-declaration-update.jpg" alt="" loading="lazy"></div>
+        <div class="body">
+          <h3>「EU機械規則 適合宣言書の更新ガイド」新旧対照表と日英記入例</h3>
+          <p class="sub">現行の宣言書をどこまで直すかを、新旧対照表と記入例で8ページに</p>
+          <span class="cta">資料ダウンロードする</span>
+        </div>
+      </a>
+      <a class="doc-card" href="../document/eu-machinery-regulation/">
+        <div class="thumb"><img src="../assets/doc-eu-machinery-regulation.jpg" alt="" loading="lazy"></div>
+        <div class="body">
+          <h3>「EU機械規則 対応 要点まとめ」機械指令からの切り替えガイド</h3>
+          <p class="sub">EUへ機械・設備を輸出する日本企業向け 対応ガイド</p>
+          <span class="cta">資料ダウンロードする</span>
+        </div>
+      </a>
+      <a class="doc-card" href="../document/csrd/">
+        <div class="thumb"><img src="../assets/doc-csrd.jpg" alt="" loading="lazy"></div>
+        <div class="body">
+          <h3>「CSRD 対応 要点まとめ」企業サステナビリティ報告指令の対応ガイド</h3>
+          <p class="sub">EUに子会社や売上を持つ日本企業向け 対応ガイド</p>
+          <span class="cta">資料ダウンロードする</span>
+        </div>
+      </a>
+      <a class="doc-card" href="../document/cbam/">
+        <div class="thumb"><img src="../assets/doc-cbam.jpg" alt="" loading="lazy"></div>
+        <div class="body">
+          <h3>「CBAM 対応 要点まとめ」炭素国境調整メカニズムの対応ガイド</h3>
+          <p class="sub">EUへ鉄鋼・アルミ製品を輸出する日本企業向け 対応ガイド</p>
+          <span class="cta">資料ダウンロードする</span>
+        </div>
+      </a>
+      <a class="doc-card" href="../document/weee/">
+        <div class="thumb"><img src="../assets/doc-weee.jpg" alt="" loading="lazy"></div>
+        <div class="body">
+          <h3>「WEEE指令 対応 要点まとめ」廃電気電子機器指令の対応ガイド</h3>
+          <p class="sub">EUへ電気電子機器を出す日本企業向け 対応ガイド</p>
+          <span class="cta">資料ダウンロードする</span>
+        </div>
+      </a>
+      <a class="doc-card" href="../document/korea-ehs-sample/">
+        <div class="thumb"><img src="../assets/doc-korea-ehs-sample.jpg" alt="" loading="lazy"></div>
+        <div class="body">
+          <h3>「韓国 EHS 法令の解説」サンプル版</h3>
+          <p class="sub">日本の法令と比べてわかる 韓国の環境・安全衛生の法令</p>
           <span class="cta">資料ダウンロードする</span>
         </div>
       </a>
@@ -240,6 +348,7 @@ footer .copy{font-size:12.5px;color:rgba(255,255,255,.55);text-align:center;marg
         <a href="../cayzen/ehsresearch/">Cayzen EHS Research</a>
         <a href="../cayzen/chemicalmanagement/">Cayzen EHS Research｜化学物質管理</a>
         <a href="../cayzen/overseasregulation/">Cayzen EHS Research｜海外法規制</a>
+        <a href="../cayzen/riskassessment/">Cayzen EHS Research｜労働安全リスクアセスメント</a>
         <a href="../cayzen/knowledgemanagement/">Cayzen Knowledge Management</a>
         <a href="../cayzen/iso/">Cayzen ISO Support</a>
       </nav>
