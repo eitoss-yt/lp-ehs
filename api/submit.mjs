@@ -56,10 +56,14 @@ export function createHandler({ env = process.env, saveImpl = save, postImpl = p
     };
 
     try {
-      const { duplicate, mail } = await saveImpl(record, { url: env.GAS_URL, secret: env.GAS_SECRET });
+      const { duplicate, mail, contact } = await saveImpl(record, { url: env.GAS_URL, secret: env.GAS_SECRET });
       if (!duplicate && !record.spam) {
         const sent = await postImpl(env.SLACK_WEBHOOK_URL, message('新しい送信がありました', form, record));
         if (!sent && env.SLACK_WEBHOOK_URL) console.error('Slack通知に失敗', record.id);
+      }
+      if (contact?.startsWith('コンタクト更新失敗')) {
+        console.error(contact, record.id);
+        await postImpl(env.SLACK_ERROR_WEBHOOK_URL, message(`【要対応】${contact}\n送信履歴には保存済み。コンタクトを手で直してください`, form, record));
       }
       if (mail?.startsWith('お礼メール失敗')) {
         console.error(mail, record.id);
