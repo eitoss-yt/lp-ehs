@@ -4,9 +4,14 @@ import { SITE_URL, hasCountryPage } from "@/lib/constants";
 
 export const revalidate = 600;
 
+// 先頭から順に、日付として読める最初の値を返す（読めない値は飛ばす。不正な日付があるとサイトマップ全体がエラーになるため）
 const last = (...d: (string | undefined)[]) => {
-  const v = d.find(Boolean);
-  return v ? new Date(v) : undefined;
+  for (const v of d) {
+    if (!v) continue;
+    const t = new Date(v);
+    if (!Number.isNaN(t.getTime())) return t;
+  }
+  return undefined;
 };
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
