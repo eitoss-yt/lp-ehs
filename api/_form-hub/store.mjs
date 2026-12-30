@@ -27,7 +27,7 @@ export async function save(record, { url, secret, fetchImpl = fetch, attempts = 
       const raw = await res.text();
       let json;
       try { json = JSON.parse(raw); } catch { throw new Error(`GASの応答がJSONではない (HTTP ${res.status})`); }
-      if (json.ok) return { duplicate: Boolean(json.duplicate), mail: String(json.mail || ''), contact: String(json.contact || '') };
+      if (json.ok) return { duplicate: Boolean(json.duplicate), mail: String(json.mail || ''), contact: String(json.contact || ''), blocked: Boolean(json.blocked) };
       throw new Error(`GAS: ${json.error || '不明なエラー'}`);
     } catch (e) { last = e; }
   }

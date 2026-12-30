@@ -47,6 +47,7 @@ export function createHandler({ env = process.env, saveImpl = save, postImpl = p
       receivedAt: new Date().toISOString(),
       formId: body.formId,
       formTitle: form.title,
+      formType: form.type,
       values: checked.values,
       extra: extraText(form, checked.values),
       page: text(body.page, 500),
@@ -57,7 +58,8 @@ export function createHandler({ env = process.env, saveImpl = save, postImpl = p
     };
 
     try {
-      const { duplicate, mail, contact } = await saveImpl(record, { url: env.GAS_URL, secret: env.GAS_SECRET });
+      const { duplicate, mail, contact, blocked } = await saveImpl(record, { url: env.GAS_URL, secret: env.GAS_SECRET });
+      if (blocked) return send(res, 422, { ok: false, errors: { email: '申し訳ありませんが、このメールアドレスではお申し込みいただけません' } });
       if (!duplicate && !record.spam) {
         const sent = await postImpl(env.SLACK_WEBHOOK_URL, message('新しい送信がありました', form, record));
         if (!sent && env.SLACK_WEBHOOK_URL) console.error('Slack通知に失敗', record.id);

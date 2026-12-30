@@ -115,7 +115,8 @@
       }).then(function (r) { return r.json(); }).then(function (r) {
         if (r.ok) return done();
         busy(false);
-        if (r.errors) showErrors(r.errors); else msg.textContent = r.error || '送信できませんでした。もう一度お試しください';
+        if (r.errors) { submissionId = uuid(); showErrors(r.errors); } // 直した内容は、別の送信として扱う
+        else msg.textContent = r.error || '送信できませんでした。もう一度お試しください';
       }).catch(function () {
         busy(false);
         msg.textContent = '送信できませんでした。通信環境を確認して、もう一度お試しください';
