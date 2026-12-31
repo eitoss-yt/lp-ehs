@@ -48,7 +48,7 @@ const survey = (name) => ({
   type: 'survey',
   fields: [
     ...pick('lastname', 'firstname', 'company', 'email'),
-    { name: 'satisfaction', label: '本日のセミナーはお役に立ちましたか？', type: 'radio', required: true, options: ['5：非常に参考に立った', '4：参考に立った', '3：どちらともいえない', '2：あまり参考にならなかった', '1：役に立たなかった'] },
+    { name: 'satisfaction', label: '本日のセミナーはお役に立ちましたか？', type: 'radio', required: true, options: ['5：非常に参考になった', '4：参考になった', '3：どちらともいえない', '2：あまり参考にならなかった', '1：役に立たなかった'] },
     { name: 'concerns', label: '法令対応においてのお悩みを聞かせてください。', type: 'checkbox', required: true, options: ['法改正の情報収集・内容の把握', '改正の影響範囲の確認・調査', '社内への周知・教育', '設備導入・工事に伴う法令調査', '食品ラベル表示の確認', '海外の法令調査', '対応業務の属人化', '特になし'] },
     { name: 'themes', label: '気になる法令規制のテーマを聞かせてください。', type: 'checkbox', required: true, options: ['労働安全衛生', '化学物質について（SDS・ラベル・リスクアセスメント）', '大気・水質・騒音・振動の規制について', '廃棄物処理・産業廃棄物について', '化審法・PRTR法などの規制について', '消防法・危険物取扱について', '地球温暖化対策・カーボンニュートラル関連', 'REACH・RoHSなどの海外規制について', '地方条例（特定の地域の規制対応）について', '海外の法令について'] },
   ],
