@@ -159,6 +159,7 @@ EU規制ページと資料の比較
 
 新しいものを上に追記する。
 
+- 2027-01-01 海外法規制ポータルのフッターの郵便番号を471-0034に修正。PR #180 をマージし本番反映（ https://github.com/eitoss-yt/lp-ehs/pull/180 ）。ポータル（Vercelの ehs-overseas-portal）はマージだけでは自動で公開されなかったため、Vercelで本番のデプロイを手動で実行した。プライバシーポリシーの追記は下書きの PR #181（ https://github.com/eitoss-yt/lp-ehs/pull/181 ）で社内の確認待ち（Web/LP）
 - 2026-12-29 サイト全ページの会社の郵便番号を471-0031から正しい471-0034に修正。PR #177 をマージし本番反映（ https://github.com/eitoss-yt/lp-ehs/pull/177 ）。残り：海外法規制ポータルのフッター（overseas-portal/components/Footer.tsx）が471-0031のまま（Web/LP）
 - 2026-12-29 資料PDF 8件（ https://eitoss.com/dl/ で始まるもの）の実体を、HubSpotからサイトの assets/dl/ に移設。PR #176 をマージし本番反映（ https://github.com/eitoss-yt/lp-ehs/pull/176 ）。URLは同じ。HubSpotのお礼メール2通（PPWR適合宣言書 作成ガイド、Cayzen）のリンク先もサイトのURLに変更し、Cayzenの件名は「Cayzen ナレッジマネジメント」に変更（Web/LP）
 - 2026-12-29 海外法規制ポータルのサイトマップで、日付として読めない値が1件でもあると全体がエラーになる問題を修正。PR #175 をマージし本番反映（ https://github.com/eitoss-yt/lp-ehs/pull/175 ）（Web/LP）
