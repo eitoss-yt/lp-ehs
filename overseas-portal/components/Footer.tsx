@@ -27,7 +27,7 @@ export default function Footer() {
         <div className="ft-grid">
           <div>
             <b>eitoss</b>
-            <p>本社：〒471-0031 愛知県豊田市小坂本町1-5-5 YAMATO BLDG2F<br />営業拠点：〒170-6012 東京都豊島区東池袋3-1-1 サンシャイン60 12F</p>
+            <p>本社：〒471-0034 愛知県豊田市小坂本町1-5-5 YAMATO BLDG2F<br />営業拠点：〒170-6012 東京都豊島区東池袋3-1-1 サンシャイン60 12F</p>
           </div>
           <div>
             <h4>コンテンツ</h4>
