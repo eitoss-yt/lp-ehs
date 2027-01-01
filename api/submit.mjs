@@ -8,6 +8,8 @@ import { post, message } from './_form-hub/slack.mjs';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const MAX_BODY = 20000;
+// プレビューで会社名にこれを入れて送ると、台帳に保存せず、エラー用Slackの通知だけを試せる。本番では効かない
+const ERROR_TEST = 'エラー通知テスト';
 
 async function readJson(req) {
   // Vercelは本文を解析済みで渡す。壊れたJSONのときは、参照した時点で例外になる
@@ -58,6 +60,7 @@ export function createHandler({ env = process.env, saveImpl = save, postImpl = p
     };
 
     try {
+      if (env.VERCEL_ENV === 'preview' && record.values.company === ERROR_TEST) throw new Error('エラー通知のテスト。対応は不要');
       const { duplicate, mail, contact, blocked } = await saveImpl(record, { url: env.GAS_URL, secret: env.GAS_SECRET });
       if (blocked) return send(res, 422, { ok: false, errors: { email: '申し訳ありませんが、このメールアドレスではお申し込みいただけません' } });
       if (!duplicate && !record.spam) {
