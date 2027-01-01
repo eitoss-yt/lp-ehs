@@ -61,9 +61,10 @@ export function createHandler({ env = process.env, saveImpl = save, postImpl = p
 
     try {
       if (env.VERCEL_ENV === 'preview' && record.values.company === ERROR_TEST) throw new Error('エラー通知のテスト。対応は不要');
-      const { duplicate, mail, contact, blocked } = await saveImpl(record, { url: env.GAS_URL, secret: env.GAS_SECRET });
+      const { duplicate, mail, contact, blocked, alert, full } = await saveImpl(record, { url: env.GAS_URL, secret: env.GAS_SECRET });
       if (blocked) return send(res, 422, { ok: false, errors: { email: '申し訳ありませんが、このメールアドレスではお申し込みいただけません' } });
-      if (!duplicate && !record.spam) {
+      // 1日の上限を超えたあとは、大量送信の可能性があるので1件ずつは知らせない。申し込みは台帳に残っている
+      if (!duplicate && !record.spam && !full) {
         const sent = await postImpl(env.SLACK_WEBHOOK_URL, message('新しい送信がありました', form, record));
         if (!sent && env.SLACK_WEBHOOK_URL) console.error('Slack通知に失敗', record.id);
       }
@@ -74,6 +75,11 @@ export function createHandler({ env = process.env, saveImpl = save, postImpl = p
       if (mail?.startsWith('お礼メール失敗')) {
         console.error(mail, record.id);
         await postImpl(env.SLACK_ERROR_WEBHOOK_URL, message(`【要対応】${mail}\n資料を手で送ってください`, form, record));
+      }
+      if (alert && mail?.startsWith('お礼メール保留')) {
+        console.error(mail, record.id);
+        const note = full ? '今日の申し込みは台帳に残りますが、お礼メールと1件ずつの通知は0時まで止まります。いたずらでないか「送信履歴」を見てください' : '申し込みは台帳に残っています。いたずらでなければ、資料を手で送ってください';
+        await postImpl(env.SLACK_ERROR_WEBHOOK_URL, message(`【要確認】${mail}\n${note}`, form, record));
       }
       return send(res, 200, { ok: true });
     } catch (e) {
