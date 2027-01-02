@@ -38,6 +38,12 @@
   ],
   "redirects": [
     {
+      "source": "/form-test/",
+      "has": [{ "type": "host", "value": "eitoss.com" }],
+      "destination": "/",
+      "permanent": false
+    },
+    {
       "source": "/overseas-portal",
       "destination": "/",
       "permanent": false
