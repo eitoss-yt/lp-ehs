@@ -1,4 +1,6 @@
 // form-hub から書き出したファイル。ここでは直接書き換えない
+import { isFreeMail } from './free-mail.mjs';
+
 const EMAIL = /^[^\s@<>(),;:"\\[\]]+@[^\s@<>(),;:"\\[\]]+\.[^\s@.<>(),;:"\\[\]]{2,}$/;
 
 const clean = (v) => (typeof v === 'string' ? v.normalize('NFC').replace(/[\u0000-\u001f\u007f]+/g, ' ').trim() : '');
@@ -29,6 +31,8 @@ export function validate(form, input) {
       errors[f.name] = `${f.label}は${f.max}文字以内で入力してください`;
     } else if (f.type === 'email' && !EMAIL.test(v)) {
       errors[f.name] = 'メールアドレスの形式を確認してください';
+    } else if (f.business && isFreeMail(v)) {
+      errors[f.name] = '会社のメールアドレスを入力してください（Gmailなどのフリーメールは使えません）';
     } else if (f.type === 'tel') {
       const digits = v.replace(/\D/g, '').length;
       if (!/^[\d+\-() ]+$/.test(v) || digits < 7 || digits > 20) errors[f.name] = '電話番号の形式を確認してください';

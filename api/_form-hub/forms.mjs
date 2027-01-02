@@ -13,12 +13,15 @@ const DOCUMENT_FIELDS = [
 
 const PRIVACY = { text: 'お客様のプライバシー保護に関しては、', linkText: 'プライバシーポリシー', url: 'https://eitoss.com/privacy-policy/', after: 'をご覧ください。' };
 
+// 資料DLとセミナー申込は、会社のメールアドレスだけ受け付ける。お問い合わせとアンケートは制限しない
+const business = (fields) => fields.map((f) => (f.name === 'email' ? { ...f, business: true, hint: '会社のメールアドレスをご入力ください' } : f));
+
 const doc = (name, legacyId) => ({
   title: `資料DL_${name}`,
   type: 'document',
   // 計測とお礼ページの資料の出し分けが、このIDを見ている。変えない
   legacyId,
-  fields: DOCUMENT_FIELDS,
+  fields: business(DOCUMENT_FIELDS),
   submitText: '資料をダウンロードする',
   redirect: '/document/thanks/',
   privacy: PRIVACY,
@@ -31,12 +34,12 @@ const seminar = (id, name) => ({
   title: `セミナー申込_${name}`,
   type: 'seminar',
   legacyId: id,
-  fields: [
+  fields: business([
     ...pick('lastname', 'firstname', 'company', 'jobtitle'),
     { name: 'position', label: '役職・職種', max: 100, autocomplete: 'organization-title' },
     ...pick('phone', 'email'),
     { name: 'question', label: '専門家に聞きたいこと', type: 'textarea', max: 2000 },
-  ],
+  ]),
   submitText: '申し込む →',
   redirect: '/seminar/thanks/',
   privacy: PRIVACY,

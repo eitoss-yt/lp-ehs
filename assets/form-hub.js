@@ -17,6 +17,7 @@
     + '.fh input:focus,.fh textarea:focus{outline:2px solid #308098;outline-offset:1px;border-color:#308098}'
     + '.fh input[aria-invalid=true],.fh textarea[aria-invalid=true]{border-color:#c0392b;background:#fdf5f4}'
     + '.fh-e{color:#b03224;font-size:13px;line-height:1.5;margin-top:4px}.fh-e:empty{display:none}'
+    + '.fh-h{color:#52646a;font-size:13px;line-height:1.5;margin-top:4px}'
     + '.fh-w{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}'
     + '.fh-p{grid-column:1/-1;font-size:13px;line-height:1.7;margin:0}.fh-p a{text-decoration:underline}'
     + '.fh button{grid-column:1/-1;min-height:54px;padding:12px 20px;border:0;border-radius:8px;font:inherit;font-weight:600;color:#fff;background:#106878;cursor:pointer}'
@@ -64,12 +65,13 @@
         return;
       }
       var area = f.type === 'textarea';
-      var input = el(area ? 'textarea' : 'input', { id: id, name: f.name, type: area ? null : f.type || 'text', required: !!f.required, maxLength: f.max, placeholder: f.placeholder || '', autocomplete: f.autocomplete || 'off', 'aria-describedby': id + '-e' });
+      var input = el(area ? 'textarea' : 'input', { id: id, name: f.name, type: area ? null : f.type || 'text', required: !!f.required, maxLength: f.max, placeholder: f.placeholder || '', autocomplete: f.autocomplete || 'off', 'aria-describedby': (f.hint ? id + '-h ' : '') + id + '-e' });
       var err = el('div', { id: id + '-e', className: 'fh-e' });
       input.addEventListener('input', function () { setError(f.name, ''); });
       inputs[f.name] = input; errs[f.name] = err;
       form.append(el('div', { className: 'fh-f' + (f.half ? ' fh-half' : '') }, [
-        el('label', { htmlFor: id }, [f.label, f.required ? el('span', { className: 'fh-req', textContent: '*' }) : null]), input, err]));
+        el('label', { htmlFor: id }, [f.label, f.required ? el('span', { className: 'fh-req', textContent: '*' }) : null]), input,
+        f.hint ? el('div', { id: id + '-h', className: 'fh-h', textContent: f.hint }) : null, err]));
     });
     var trap = el('input', { type: 'text', name: 'website', tabIndex: -1, autocomplete: 'off' });
     form.append(el('div', { className: 'fh-w', 'aria-hidden': 'true' }, [trap]));
